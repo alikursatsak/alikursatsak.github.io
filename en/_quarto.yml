@@ -8,7 +8,7 @@ lang: en
 
 website:
   title: "Your Name"
-  site-url: "https://aliksak.github.io/alikursatsak/en"
+  site-url: "https://alikursatsak.github.io/en"
   search: true
   navbar:
     left:
