@@ -1,0 +1,47 @@
+project:
+  type: website
+  output-dir: ../_site/en
+  resources:
+    - files/*
+
+lang: en
+
+website:
+  title: "Your Name"
+  site-url: "https://aliksak.github.io/alikursatsak/en"
+  search: true
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - href: lecture-notes/index.qmd
+        text: Lecture notes
+      - href: writing/index.qmd
+        text: Writing
+      - href: publications.qmd
+        text: Publications
+      - href: cv.qmd
+        text: CV
+    right:
+      - text: Türkçe
+        href: ../tr/index.html
+      - icon: rss
+        href: writing/index.xml
+        aria-label: RSS
+  page-footer:
+    left: "© 2026 Your Name"
+    right: "Lecture notes and writing are licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)."
+
+format:
+  html:
+    theme:
+      light: [cosmo, ../shared/theme.scss]
+      dark: [cosmo, ../shared/theme-dark.scss]
+    respect-user-color-scheme: true
+    include-in-header: ../shared/fonts.html
+    toc: true
+    code-copy: true
+    highlight-style: github
+
+execute:
+  freeze: auto

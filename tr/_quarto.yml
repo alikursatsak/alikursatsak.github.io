@@ -1,0 +1,48 @@
+project:
+  type: website
+  output-dir: ../_site/tr
+  resources:
+    - files/*
+
+lang: tr
+
+website:
+  title: "Ad Soyad"
+  site-url: "https://aliksak.github.io/alikursatsak/tr"
+  search: true
+  navbar:
+    left:
+      - href: index.qmd
+        text: Ana sayfa
+      - href: ders-notlari/index.qmd
+        text: Ders notları
+      - href: yazilar/index.qmd
+        text: Yazılar
+      - href: yayinlar.qmd
+        text: Yayınlar
+      - href: ozgecmis.qmd
+        text: Özgeçmiş
+    right:
+      - text: English
+        href: ../en/index.html
+      - icon: rss
+        href: yazilar/index.xml
+        aria-label: RSS
+  page-footer:
+    left: "© 2026 Ad Soyad"
+    right: "Ders notları ve yazılar [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.tr) lisanslıdır."
+
+format:
+  html:
+    theme:
+      light: [cosmo, ../shared/theme.scss]
+      dark: [cosmo, ../shared/theme-dark.scss]
+    respect-user-color-scheme: true
+    include-in-header: ../shared/fonts.html
+    toc: true
+    toc-title: "Bu sayfada"
+    code-copy: true
+    highlight-style: github
+
+execute:
+  freeze: auto

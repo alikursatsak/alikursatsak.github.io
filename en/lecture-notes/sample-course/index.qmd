@@ -1,0 +1,20 @@
+---
+title: "Sample course: Introduction to data analysis"
+description: "Weekly notes, code and exercises. (Sample content)"
+categories: [Python, R, Julia]
+toc: false
+listing:
+  contents: "[0-9]*.qmd"
+  type: table
+  fields: [title, date, reading-time]
+  sort: "filename"
+  date-format: "D MMM YYYY"
+  filter-ui: false
+  sort-ui: false
+---
+
+**Term:** Fall 2026 · **Level:** Undergraduate
+
+This page is a template for each course: a short introduction followed by the list of weekly notes. To add a week, drop a file such as `02-...qmd` into this folder.
+
+## Weekly notes

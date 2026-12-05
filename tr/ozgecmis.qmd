@@ -1,0 +1,29 @@
+---
+title: "Özgeçmiş"
+toc: false
+---
+
+::: {.note}
+Örnek içerik: gerçek bilgilerinle değiştirilecek.
+:::
+
+[Tam özgeçmiş (PDF)](files/cv.pdf){.btn .btn-dark}
+
+## Akademik görevler
+
+| Yıl | Görev |
+|:----|:------|
+| 2024– | Unvan, Bölüm, Kurum adı |
+| 2022–2024 | Doktora sonrası araştırmacı, Kurum adı |
+
+## Eğitim
+
+| Yıl | Derece |
+|:----|:-------|
+| 2022 | Doktora, Alan, Üniversite |
+| 2017 | Yüksek lisans, Alan, Üniversite |
+| 2015 | Lisans, Alan, Üniversite |
+
+## Verdiğim dersler
+
+- Örnek ders: Veri analizine giriş (lisans)

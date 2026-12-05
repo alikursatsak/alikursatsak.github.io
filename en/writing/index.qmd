@@ -1,0 +1,13 @@
+---
+title: "Writing"
+toc: false
+listing:
+  contents: posts
+  sort: "date desc"
+  type: default
+  categories: true
+  feed: true
+  date-format: "MMMM D, YYYY"
+---
+
+Short pieces on topics I care about, beyond the papers.

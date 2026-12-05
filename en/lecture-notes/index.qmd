@@ -1,0 +1,15 @@
+---
+title: "Lecture notes"
+toc: false
+listing:
+  contents: "*/index.qmd"
+  type: grid
+  fields: [title, description, categories]
+  sort: "title"
+  categories: false
+  sort-ui: false
+  filter-ui: false
+  grid-columns: 3
+---
+
+Notes, code and exercises from my courses. Code is written in Python, R and Julia; copy any block with the button at its top right.

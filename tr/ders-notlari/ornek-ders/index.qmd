@@ -1,0 +1,20 @@
+---
+title: "Örnek ders: Veri analizine giriş"
+description: "Haftalık notlar, kodlar ve alıştırmalar. (Örnek içerik)"
+categories: [Python, R, Julia]
+toc: false
+listing:
+  contents: "[0-9]*.qmd"
+  type: table
+  fields: [title, date, reading-time]
+  sort: "filename"
+  date-format: "D MMM YYYY"
+  filter-ui: false
+  sort-ui: false
+---
+
+**Dönem:** Güz 2026 · **Düzey:** Lisans
+
+Bu sayfa her ders için bir şablon: kısa bir tanıtım, ardından haftalık notların listesi. Yeni hafta eklemek için bu klasöre `02-...qmd` gibi bir dosya koymak yeterli.
+
+## Haftalık notlar
