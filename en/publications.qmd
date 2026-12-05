@@ -1,0 +1,18 @@
+---
+title: "Publications"
+toc: false
+---
+
+Work currently in the publication pipeline will be listed here once it is final.
+
+<!--
+Template (uncomment when ready):
+
+## Journal articles
+
+- **Article title.** Author A, Your Name. *Journal Name*, 2027, 12(3): 45–67. [PDF](files/article.pdf) · [DOI](https://doi.org/...)
+
+## Working papers
+
+- **Title.** Your Name. 2026.
+-->

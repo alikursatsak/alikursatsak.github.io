@@ -1,0 +1,53 @@
+/*-- scss:defaults --*/
+$font-family-sans-serif: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+$font-size-root: 17px;
+$body-bg: #ffffff;
+$body-color: #141414;
+$text-muted: #55554f;
+$primary: #1c3fd0;
+$link-color: #1c3fd0;
+$navbar-bg: #ffffff;
+$navbar-fg: #141414;
+$navbar-hl: #1c3fd0;
+$footer-bg: #e4e3de;
+$footer-fg: #55554f;
+$headings-font-weight: 600;
+$code-block-bg: #f4f3ef;
+$border-color: #d4d3cd;
+$plane: #e4e3de;
+$card: #f4f3ef;
+
+/*-- scss:rules --*/
+h1, h2, h3, .title { letter-spacing: -.02em; text-wrap: balance; }
+h1.title { font-size: clamp(34px, 4.6vw, 48px); }
+.navbar { border-bottom: 1px solid $border-color; }
+.navbar-title { font-weight: 700; }
+.nav-link { font-weight: 500; }
+a { text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.note { font-size: 14px; color: $text-muted; background: $plane; padding: 8px 14px; border-radius: 4px; }
+
+/* Ana sayfa kartviziti */
+.hero { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 64px); align-items: stretch; margin: 8px 0 40px; }
+.hero h1 { font-size: clamp(38px, 5vw, 54px); margin: 0 0 8px; line-height: 1.05; border: 0; }
+.hero .role { font-size: 20px; color: $text-muted; margin: 0 0 24px; }
+.hero dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 20px; padding: 18px 0; margin: 0 0 22px; border-block: 1px solid $border-color; font-size: 16px; }
+.hero dt { color: $text-muted; font-weight: 400; }
+.hero dd { margin: 0; overflow-wrap: anywhere; }
+.pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.pills a { border: 1px solid $border-color; border-radius: 999px; padding: 8px 16px; text-decoration: none; font-weight: 500; font-size: 15px; }
+.pills a:hover { border-color: $primary; }
+.photo { position: relative; background: $plane; border-radius: 4px; min-height: 360px; overflow: hidden; display: flex; align-items: flex-end; }
+.photo svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.photo span { position: relative; font-size: 14px; color: $text-muted; padding: 10px 14px; }
+.home-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 4vw, 56px); }
+.home-cols h2 { font-size: 26px; border: 0; margin-top: 8px; }
+.more { font-weight: 600; }
+@media (max-width: 760px) {
+  .hero, .home-cols { grid-template-columns: minmax(0, 1fr); }
+  .photo { order: -1; min-height: 260px; max-width: 340px; }
+}
+
+/* Listeler */
+.quarto-listing-default .listing-title, .quarto-grid-item .listing-title { font-weight: 600; letter-spacing: -.01em; }
+.quarto-grid-item.card { background: $card; border: 1px solid $border-color; }
+.panel-tabset .nav-link { font-weight: 600; }

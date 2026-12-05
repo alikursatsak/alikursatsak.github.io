@@ -1,0 +1,72 @@
+---
+title: "Ad Soyad"
+toc: false
+title-block-style: none
+listing:
+  - id: son-notlar
+    contents: "ders-notlari/*/[0-9]*.qmd"
+    type: table
+    fields: [date, title]
+    sort: "date desc"
+    max-items: 5
+    date-format: "D MMM YYYY"
+    filter-ui: false
+    sort-ui: false
+  - id: son-yazilar
+    contents: yazilar/posts
+    type: table
+    fields: [date, title]
+    sort: "date desc"
+    max-items: 5
+    date-format: "D MMM YYYY"
+    filter-ui: false
+    sort-ui: false
+---
+
+::: {.note}
+Taslak: isim, unvan, iletişim bilgileri, ders notu ve yazı örnek içeriktir.
+:::
+
+```{=html}
+<div class="hero">
+  <div>
+    <h1>Ad Soyad</h1>
+    <p class="role">Unvan, Bölüm<br>Kurum adı</p>
+    <dl>
+      <dt>E-posta</dt><dd>ad.soyad@ornek.edu.tr</dd>
+      <dt>Ofis</dt><dd>B Blok, Oda 214, Kurum adı, Şehir</dd>
+    </dl>
+    <div class="pills">
+      <a href="https://scholar.google.com/">Google Scholar</a>
+      <a href="https://orcid.org/">ORCID</a>
+    </div>
+  </div>
+  <div class="photo" aria-label="Fotoğraf alanı">
+    <svg viewBox="0 0 400 480" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <circle cx="200" cy="190" r="78" fill="currentColor" opacity=".18"/>
+      <path d="M60 480c0-96 63-170 140-170s140 74 140 170z" fill="currentColor" opacity=".18"/>
+    </svg>
+    <span>Fotoğrafın buraya gelecek</span>
+  </div>
+</div>
+```
+
+::: {.home-cols}
+::: {}
+## Son ders notları
+
+::: {#son-notlar}
+:::
+
+[Tüm ders notları →](ders-notlari/index.qmd){.more}
+:::
+
+::: {}
+## Son yazılar
+
+::: {#son-yazilar}
+:::
+
+[Tüm yazılar →](yazilar/index.qmd){.more}
+:::
+:::

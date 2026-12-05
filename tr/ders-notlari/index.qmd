@@ -1,0 +1,15 @@
+---
+title: "Ders notları"
+toc: false
+listing:
+  contents: "*/index.qmd"
+  type: grid
+  fields: [title, description, categories]
+  sort: "title"
+  categories: false
+  sort-ui: false
+  filter-ui: false
+  grid-columns: 3
+---
+
+Verdiğim derslerin notları, kodları ve alıştırmaları. Kodlar Python, R ve Julia ile yazılmıştır; her kod bloğunu sağ üstteki düğmeyle kopyalayabilirsiniz.

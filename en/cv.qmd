@@ -1,0 +1,29 @@
+---
+title: "CV"
+toc: false
+---
+
+::: {.note}
+Sample content, to be replaced with your details.
+:::
+
+[Full CV (PDF)](files/cv.pdf){.btn .btn-dark}
+
+## Positions
+
+| Years | Position |
+|:------|:---------|
+| 2024– | Title, Department, Institution |
+| 2022–2024 | Postdoctoral researcher, Institution |
+
+## Education
+
+| Year | Degree |
+|:-----|:-------|
+| 2022 | PhD, Field, University |
+| 2017 | MA, Field, University |
+| 2015 | BA, Field, University |
+
+## Teaching
+
+- Sample course: Introduction to data analysis (undergraduate)

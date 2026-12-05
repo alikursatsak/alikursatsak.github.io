@@ -1,0 +1,18 @@
+---
+title: "Yayınlar"
+toc: false
+---
+
+Yayın aşamasındaki çalışmalarım kesinleştiğinde burada listelenecek.
+
+<!--
+Şablon (kesinleşince açın):
+
+## Dergi makaleleri
+
+- **Makale başlığı.** Yazar A, Ad Soyad. *Dergi Adı*, 2027, 12(3): 45–67. [PDF](files/makale.pdf) · [DOI](https://doi.org/...)
+
+## Çalışma makaleleri
+
+- **Başlık.** Ad Soyad. 2026.
+-->

@@ -1,0 +1,66 @@
+---
+title: "Hafta 1: Basit doğrusal regresyon"
+date: 2026-12-05
+---
+
+::: {.note}
+Örnek ders notu: yapıyı göstermek için yazıldı.
+:::
+
+## Amaç
+
+Bir değişkenin bir diğerini nasıl açıkladığını en küçük kareler yöntemiyle tahmin edeceğiz. Model:
+
+$$
+y_i = \beta_0 + \beta_1 x_i + \varepsilon_i
+$$
+
+En küçük kareler tahmincisi $\hat\beta_1 = \dfrac{\sum (x_i-\bar x)(y_i-\bar y)}{\sum (x_i-\bar x)^2}$ olur.
+
+## Aynı işlem üç dilde
+
+::: {.panel-tabset group="dil"}
+## Python
+
+```python
+import numpy as np
+
+rng = np.random.default_rng(42)
+x = rng.normal(size=100)
+y = 1.5 + 2.0 * x + rng.normal(scale=0.5, size=100)
+
+b1 = np.cov(x, y, ddof=1)[0, 1] / np.var(x, ddof=1)
+b0 = y.mean() - b1 * x.mean()
+print(f"b0 = {b0:.3f}, b1 = {b1:.3f}")
+```
+
+## R
+
+```r
+set.seed(42)
+x <- rnorm(100)
+y <- 1.5 + 2.0 * x + rnorm(100, sd = 0.5)
+
+model <- lm(y ~ x)
+summary(model)
+```
+
+## Julia
+
+```julia
+using Random, Statistics
+
+Random.seed!(42)
+x = randn(100)
+y = 1.5 .+ 2.0 .* x .+ 0.5 .* randn(100)
+
+b1 = cov(x, y) / var(x)
+b0 = mean(y) - b1 * mean(x)
+println("b0 = $(round(b0, digits=3)), b1 = $(round(b1, digits=3))")
+```
+:::
+
+## Alıştırma
+
+1. Gürültünün standart sapmasını 0.5'ten 2'ye çıkarın. $\hat\beta_1$ nasıl değişiyor?
+2. Gözlem sayısını 20'ye indirip aynı deneyi 1000 kez tekrarlayın ve $\hat\beta_1$'in dağılımını çizin.
