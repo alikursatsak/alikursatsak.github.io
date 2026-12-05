@@ -33,8 +33,8 @@ Bir notta yalnızca tek motor kullan (Python, R veya Julia). Aynı konuyu üç d
 - PDF özgeçmişi `tr/files/cv.pdf` ve `en/files/cv.pdf` olarak koy.
 
 ## RSS
-Site adresi belli olunca her iki `_quarto.yml` içine `site-url:` ekle . Bu depoda ayarlı: https://aliksak.github.io/alikursatsak/
+Site adresi belli olunca her iki `_quarto.yml` içine `site-url:` ekle. Bu depoda ayarlı: https://alikursatsak.github.io/
 
 ## Yayın
-`main` dalına her gönderimde (push) GitHub Actions siteyi derleyip GitHub Pages'e yükler: https://aliksak.github.io/alikursatsak/
+`main` dalına her gönderimde (push) GitHub Actions siteyi derleyip GitHub Pages'e yükler: https://alikursatsak.github.io/
 Çalıştırılan kod içeren notlar için önce bilgisayarında `./build.sh` (veya `quarto render tr`) çalıştırıp oluşan `_freeze/` klasörlerini de gönder; sunucuda Python/R/Julia kurulu değil.
