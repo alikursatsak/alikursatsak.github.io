@@ -1,11 +1,8 @@
 ---
 title: "Özgeçmiş"
 toc: false
+body-classes: cv
 ---
-
-::: {.note}
-Taslak: PDF özgeçmiş ve dersler henüz örnek içeriktir.
-:::
 
 [Tam özgeçmiş (PDF)](files/cv.pdf){.btn .btn-dark}
 
@@ -13,10 +10,53 @@ Taslak: PDF özgeçmiş ve dersler henüz örnek içeriktir.
 
 | Yıl | Derece |
 |:----|:-------|
-| 2025 | Doktora, İktisat, İstanbul Teknik Üniversitesi |
-| 2017 | Yüksek lisans, İktisat, İstanbul Teknik Üniversitesi |
-| 2007 | Lisans, Ekonometri, Marmara Üniversitesi |
+| 2017–2025 | **Doktora, İktisat**, İstanbul Teknik Üniversitesi<br>Tez: *Türkiye'de Yapısal Değişim ve Enerji Üretkenliği*. Danışman: Prof. Dr. Bülent Güloğlu |
+| 2013–2016 | **Yüksek lisans, İktisat**, İstanbul Teknik Üniversitesi<br>Tez: *Türkiye'de Oy Verme Davranışının Belirleyicileri: 2012–2014 Dönemi için Mikroekonometrik Bir Analiz* |
+| 2006–2010 | **Lisans, Ekonometri**, Marmara Üniversitesi |
 
-## Verdiğim dersler
+## Akademik deneyim
 
-- Örnek ders: Veri analizine giriş (lisans)
+| Dönem | Görev |
+|:------|:------|
+| 2025–2026 | **Proje araştırmacısı**, University of Southern California, Marshall School of Business<br>*Makro Oynaklığın Firma Davranışlarına Etkisi* (yürütücü: Prof. Ayşe İmrohoroğlu; Dünya Bankası adına). Projenin Türkiye ayağında Girişimci Bilgi Sistemi verileriyle firma düzeyi analizler. |
+| 2022–2024 | **Misafir doktora araştırmacısı**, University of Southern California, Marshall School of Business<br>Ev sahibi danışman: Prof. Ayşe İmrohoroğlu |
+| 2013–2022 | **Araştırma görevlisi**, İstanbul Ticaret Üniversitesi, İktisat Bölümü<br>Ders asistanlığı: Matematik I–II, Makroiktisat I–II, Ekonometri I–II |
+
+## Burslar ve destekler
+
+| Yıl | |
+|:----|:--|
+| 2022–2023 | **TÜBİTAK 2214-A Uluslararası Doktora Araştırma Bursu**: USC Marshall School of Business'ta 1,5 yıllık misafir araştırma |
+| 2018 | **Uluslararası Genç Akademisyenler Tam Bursu**, Graduate School of Chinese Academy of Social Sciences (Pekin): Kalkınma İktisadı Genç Akademisyenler Uluslararası Semineri, 45 gün |
+
+## Yayınlar
+
+Makaleler, çalışma makaleleri, kitap bölümü ve çeviri için [Yayınlar](yayinlar.qmd) sayfasına bakın.
+
+## Sunumlar
+
+- "Structural Change and Energy Efficiency in the Turkish Economy", *Turkey Economy Workshop*, Ege Üniversitesi, Mayıs 2024.
+- "Structural Change and Labor Reallocation in Türkiye", *Macroeconomics Seminar Series*, University of California, Los Angeles, Nisan 2024.
+- "Structural Change and Energy Productivity in Türkiye", *Macroeconomics Seminar Series*, University of Southern California, Mart 2023.
+- "Economic Voting in Turkey", *International Conference on Interdisciplinary Issues in Economics*, Tokyo, 2019.
+- "The Impact of Education Level and Gender on Job Search Duration in Turkey", *Symposium on Educational Sciences in the Light of Economic, Business and Governance Sciences*, Kırklareli, Eylül 2017.
+
+## Verebileceğim dersler
+
+| | |
+|:--|:--|
+| Temel dersler | Olasılık, İstatistik, Lineer Cebir, Genel Ekonomi |
+| Veri analizi | Ekonometri, Zaman Serileri Analizi, Panel Veri Analizi |
+| Analitik ve programlama | Veri Analitiği, Veri Görselleştirme, Makine Öğrenmesine Giriş, Python, SQL |
+
+## Yaz okulları ve kurslar
+
+- Dinamik Stokastik Genel Denge (DSGE) Modelleri (25 saat), Türkiye Ekonomi Kurumu, Haziran 2021.
+- Makine Öğrenmesi (IMO2021) (28 saat), Mimar Sinan Güzel Sanatlar Üniversitesi, Ocak–Şubat 2020.
+
+## Beceriler
+
+| | |
+|:--|:--|
+| Diller | Türkçe (ana dil), İngilizce (ileri) |
+| Yazılım | Stata (ileri), MATLAB, EViews, SQL, Python (iyi), R (orta) |

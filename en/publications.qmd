@@ -1,18 +1,29 @@
 ---
 title: "Publications"
 toc: false
+body-classes: cv
 ---
 
-Work currently in the publication pipeline will be listed here once it is final.
+## Refereed journal articles
 
-<!--
-Template (uncomment when ready):
-
-## Journal articles
-
-- **Article title.** Author A, Your Name. *Journal Name*, 2027, 12(3): 45–67. [PDF](files/article.pdf) · [DOI](https://doi.org/...)
+- **Premature Deindustrialisation in Türkiye? Comparative Panel Evidence from the Economic Transformation Database.** A. K. Sak. *Journal of Economic Policy Researches*, 2027. (ESCI)
+- **Real Exchange Rate Undervaluation and Manufacturing Employment in Developing Economies: Panel Evidence and Implications for Türkiye.** A. K. Sak. *International Journal of Islamic Economics and Finance Studies*, forthcoming. (ESCI, EconLit)
+- **Priced Out Rather Than Rationed: Interest-Rate Discouragement Among Turkish Manufacturing Firms, 2013–2024, and Implications for Participation Finance.** A. K. Sak. *Turkish Journal of Islamic Economics*, forthcoming. (ESCI, EconLit)
+- **Measurement Choices and the Policy Reading of Energy Productivity: Evidence from 25 OECD Economies, 1980–2019.** A. K. Sak. *Energy Sources, Part B: Economics, Planning, and Policy*, forthcoming. (SCI)
+- **The Migration of External Vulnerability: Türkiye's Balance Sheets after Financial Opening, 1980–2025.** A. K. Sak. *İstanbul Ticaret Üniversitesi Dış Ticaret Dergisi*, 2026. (TR Dizin)
+- **Structural Change and Energy Productivity in Türkiye.** A. K. Sak, B. Güloğlu. *International Journal of Energy Economics and Policy*, 2025, 15(2): 701–714. (Scopus)
+- **The Impact of Education Level and Gender on Job Search Duration in Turkey.** E. A. Alp, S. Sefil, A. K. Sak. *Educational Sciences: Theory & Practice*, 2015, 15(2): 313–324. (SSCI)
 
 ## Working papers
 
-- **Title.** Your Name. 2026.
--->
+- **When Is Structural Change Measurable? Sign Identification and Sectoral Anatomy of Structural Energy Effects in Developing and Transition Economies.** A. K. Sak. Working paper.
+- **Accounting for Türkiye's 2021–2023 Expansion.** A. K. Sak. Working paper.
+- **Racing Against Automation: AI Diffusion Speed, Fiscal Policy Enactment Delays, and Aggregate Demand Dynamics in a Stock–Flow Consistent System Dynamics Model.** A. K. Sak. Work in progress.
+
+## Book chapter
+
+- **Information in the Age of Big Data.** A. K. Sak. In Ö. Yılmaz and G. Karakaya (eds.), *Information: Current Interdisciplinary Approaches*. Nobel Publishing, 2019.
+
+## Translation
+
+- Muhammad Al-Bashir Muhammad Al-Amine, *Risk Management in Islamic Finance: An Analysis of Derivatives Instruments in Commodity Markets*. Translated by A. K. Sak. Albaraka Publishing, 2020.
