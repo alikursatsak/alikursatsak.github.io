@@ -1,0 +1,35 @@
+---
+title: "A global electrification atlas, 1971–2021"
+date: 2026-12-21
+description: "An interactive 3D view of electricity's share of final energy use in 156 countries over 50 years (IEA data)."
+categories: [energy, data visualization]
+---
+
+How much of final energy use is met by electricity? The interactive atlas below shows this share for 156 countries and 9 regions from 1971 to 2021, built from the IEA World Energy Balances (WBIG 2023).
+
+Use the tabs at the top to switch between four views: a 3D globe, the 50-year trajectories, a scatter of countries by level and change, and a sectoral breakdown. Click a country to see its details in the side panel; the slider at the bottom changes the year.
+
+::: {.column-screen-inset}
+```{=html}
+<div class="viz-embed">
+  <iframe id="elec-atlas" src="../../../../viz/elektrifikasyon/?embed=1&theme=light&lang=en" title="Global electrification atlas (Three.js)" loading="lazy" allowfullscreen></iframe>
+</div>
+<p class="viz-fullscreen"><a href="../../../../viz/elektrifikasyon/?lang=en" target="_blank" rel="noopener">Open full screen ↗</a></p>
+<script>
+// Sitenin açık/koyu temasını gömülü atlasa iletir
+(function () {
+  var frame = document.getElementById('elec-atlas');
+  function send() {
+    var dark = document.body.classList.contains('quarto-dark');
+    frame.contentWindow.postMessage({ type: 'set-theme', theme: dark ? 'dark' : 'light' }, window.location.origin);
+  }
+  frame.addEventListener('load', send);
+  new MutationObserver(send).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+})();
+</script>
+```
+:::
+
+**TFC and TFEC.** The TFC rate uses total final consumption, including non-energy use (petrochemical feedstocks, bitumen and so on), as the denominator. The TFEC rate removes non-energy use and measures electrification of energy uses only.
+
+*Source:* IEA (2023), World Energy Balances.

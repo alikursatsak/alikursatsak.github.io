@@ -6,5 +6,7 @@ rm -rf _site
 quarto render tr
 quarto render en
 cp shared/root-index.html _site/index.html
+# Bağımsız etkileşimli görseller (Three.js vb.) olduğu gibi kopyalanır
+cp -r viz _site/viz
 touch _site/.nojekyll
 echo "Hazır: _site/"
