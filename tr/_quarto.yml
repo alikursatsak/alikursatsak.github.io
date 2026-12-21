@@ -14,8 +14,9 @@ website:
     left:
       - href: index.qmd
         text: Ana sayfa
-      - href: ders-notlari/index.qmd
-        text: Ders notları
+      # Ders notları şimdilik gizli (geri açmak için iki satırın başındaki # işaretini kaldırın)
+      # - href: ders-notlari/index.qmd
+      #   text: Ders notları
       - href: yazilar/index.qmd
         text: Yazılar
       - href: yayinlar.qmd

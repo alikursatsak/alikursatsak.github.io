@@ -14,8 +14,9 @@ website:
     left:
       - href: index.qmd
         text: Home
-      - href: lecture-notes/index.qmd
-        text: Lecture notes
+      # Lecture notes hidden for now (uncomment the two lines to restore)
+      # - href: lecture-notes/index.qmd
+      #   text: Lecture notes
       - href: writing/index.qmd
         text: Writing
       - href: publications.qmd
