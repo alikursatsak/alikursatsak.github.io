@@ -66,3 +66,8 @@ h2.edu-title { font-size: 26px; border: 0; margin: 0 0 8px; }
 
 .home #title-block-header { display: none; }
 .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+
+/* Özgeçmiş ve yayınlar */
+.cv #quarto-document-content table td:first-child, .cv #quarto-document-content table th:first-child { width: 1%; white-space: nowrap; color: $text-muted; padding-right: 28px; }
+.cv #quarto-document-content li + li { margin-top: 8px; }
+.cv #quarto-document-content table col { width: auto !important; }

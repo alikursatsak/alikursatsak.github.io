@@ -1,0 +1,232 @@
+\documentclass[a4paper,10pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}          % Palatino
+\usepackage[protrusion=true,expansion=true]{microtype}
+\usepackage[a4paper,top=1.3cm,bottom=1.5cm,left=2cm,right=2cm]{geometry}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{needspace}
+\usepackage[hidelinks]{hyperref}
+
+% --- COLOURS ---
+\definecolor{accent}{HTML}{1F3A5F}
+\definecolor{rulegray}{HTML}{9AA3AE}
+\definecolor{textgray}{HTML}{4A4F57}
+
+\hypersetup{
+  colorlinks=true, linkcolor=accent, urlcolor=accent,
+  pdftitle={Ali Kürşat Sak -- Curriculum Vitae},
+  pdfauthor={Ali Kürşat Sak}
+}
+
+% --- GENEL BİÇİM ---
+\raggedright
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.04}
+\widowpenalty=10000
+\clubpenalty=10000
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{\small\color{textgray}\thepage}
+
+% --- BÖLÜM BAŞLIKLARI ---
+\titleformat{\section}[block]
+  {\needspace{7\baselineskip}\color{accent}\bfseries\small\textls[120]}
+  {}{0pt}{}
+  [\vspace{2pt}{\color{rulegray}\titlerule[0.5pt]}]
+\titlespacing*{\section}{0pt}{11pt}{5pt}
+
+\titleformat{\subsection}
+  {\color{textgray}\itshape\small}
+  {}{0pt}{}
+\titlespacing*{\subsection}{0pt}{5pt}{3pt}
+
+% --- ÖZEL KOMUTLAR ---
+\newlength{\datecol}
+\setlength{\datecol}{3.3cm}
+
+% \cvrow{sol sütun}{sağ sütun}
+\newcommand{\cvrow}[2]{%
+  \noindent\begin{minipage}[t]{\datecol}\leavevmode\raggedright\textcolor{textgray}{\small #1}\end{minipage}%
+  \begin{minipage}[t]{\dimexpr\textwidth-\datecol\relax}\leavevmode\raggedright #2\end{minipage}\par\vspace{7pt}}
+
+\newcommand{\cvtitle}[1]{\textbf{#1}}
+\newcommand{\cvplace}[1]{\textit{#1}}
+
+\setlist[itemize]{leftmargin=1.1em, itemsep=2.5pt, topsep=2pt, parsep=0pt,
+  label=\textcolor{accent}{\textbullet}}
+
+% --- KİŞİSEL BİLGİLER ---
+\newcommand{\email}{alikursatsak@protonmail.com}
+
+\begin{document}
+
+% --- HEADER ---
+\begin{center}
+  {\color{accent}\LARGE\bfseries\textls[160]{ALİ KÜRŞAT SAK}}\\[7pt]
+  {\small\color{textgray}
+    Afyonkarahisar, Türkiye \quad$\cdot$\quad
+    \href{mailto:\email}{\email}\\[2pt]
+    \href{https://alikursatsak.github.io}{alikursatsak.github.io} \quad$\cdot$\quad
+    ORCID: \href{https://orcid.org/0000-0003-2630-1920}{0000-0003-2630-1920}}
+\end{center}
+\vspace{-4pt}
+
+% --- EDUCATION ---
+\section{EDUCATION}
+\cvrow{2017 -- 2025}{%
+  \cvtitle{Ph.D., Economics}\\
+  \cvplace{Istanbul Technical University, Istanbul, Türkiye}\\
+  \textbf{Dissertation:} \textit{Structural Change and Energy Productivity in Türkiye}\\
+  Advisor: Prof. Bülent Güloğlu}
+
+\cvrow{2013 -- 2016}{%
+  \cvtitle{M.Sc., Economics}\\
+  \cvplace{Istanbul Technical University, Istanbul, Türkiye}\\
+  \textbf{Thesis:} \textit{The Determinants of Voting Behavior in Turkey: A Micro-econometric
+  Analysis for the Period 2012--2014}}
+
+\cvrow{2006 -- 2010}{%
+  \cvtitle{B.A., Econometrics}\\
+  \cvplace{Marmara University, Istanbul, Türkiye}}
+
+% --- FELLOWSHIPS ---
+\section{FELLOWSHIPS, AWARDS AND GRANTS}
+\cvrow{2022 -- 2023}{%
+  \cvtitle{TÜBİTAK 2214-A International Doctoral Research Fellowship}\\
+  \cvplace{Scientific and Technological Research Council of Türkiye (TÜBİTAK)}\\
+  Competitive national fellowship funding an 18-month visiting doctoral research stay at
+  the University of Southern California (USC), Marshall School of Business.}
+
+\cvrow{2018}{%
+  \cvtitle{International Young Scholars Full Scholarship}\\
+  \cvplace{Graduate School of Chinese Academy of Social Sciences (GSCASS), Beijing, China}\\
+  Competitive international travel and research grant to attend the 45-day International
+  Seminar for Young Scholars on Development Economics.}
+
+% --- EXPERIENCE ---
+\section{ACADEMIC EXPERIENCE}
+\cvrow{Jan 2025 --\\Jan 2026}{%
+  \cvtitle{Project Researcher}\\
+  \cvplace{University of Southern California, Marshall School of Business, USA}\\
+  \textbf{Project:} \textit{The Effect of Macroeconomic Volatility on Firm Behavior}\\
+  \textbf{Principal Investigator:} Prof. Ayşe İmrohoroğlu (USC); conducted on behalf of
+  the World Bank.\\
+  Carried out the firm-level analysis for the Türkiye component of the project: compiled
+  firm data from the Entrepreneur Information System (Girişimci Bilgi Sistemi), built the
+  models, and reported the findings to the principal investigator.}
+
+\cvrow{Aug 2022 --\\Jan 2024}{%
+  \cvtitle{Visiting Doctoral Researcher}\\
+  \cvplace{University of Southern California, Marshall School of Business, USA}\\
+  Host advisor: Prof. Ayşe İmrohoroğlu}
+
+\cvrow{Apr 2013 --\\Aug 2022}{%
+  \cvtitle{Research Assistant}\\
+  \cvplace{Istanbul Commerce University, Department of Economics, Istanbul, Türkiye}\\
+  \textbf{Teaching assistant for:} Mathematics I--II, Macroeconomics I--II,
+  Econometrics I--II}
+% --- TEACHING ---
+\section{TEACHING COMPETENCIES}
+\cvrow{Core Courses}{Probability, Statistics, Linear Algebra, Principles of Economics}
+\cvrow{Data Analysis}{Econometrics, Time Series Analysis, Panel Data Analysis}
+\cvrow{Analytics and\\Programming}{Data Analytics, Data Visualization,
+  Introduction to Machine Learning, Python, SQL}
+% --- PUBLICATIONS ---
+\section{PUBLICATIONS}
+\subsection{Refereed Journal Articles}
+\begin{itemize}
+  \item Sak, A. K. (2027).
+    {Premature Deindustrialisation in Türkiye? Comparative Panel Evidence from the
+    Economic Transformation Database}.
+    \textit{{Journal of Economic Policy
+    Researches, ESCI}}.
+  \item Sak, A. K. (Forthcoming). Real Exchange Rate Undervaluation and Manufacturing
+    Employment in Developing Economies: Panel Evidence and Implications for Türkiye.
+    \textit{International Journal of Islamic Economics and Finance Studies, ESCI, ECONLIT}.
+  \item Sak, A. K. (Forthcoming). Priced Out Rather Than Rationed: Interest-Rate
+    Discouragement Among Turkish Manufacturing Firms, 2013--2024, and Implications for
+    Participation Finance. \textit{Turkish Journal of Islamic Economics, ESCI, ECONLIT}.
+  \item Sak, A. K. (Forthcoming). Measurement Choices and the Policy Reading of Energy
+    Productivity: Evidence from 25 OECD Economies, 1980--2019. \textit{Energy Sources,
+    Part B: Economics, Planning, and Policy, SCI}.
+  \item Sak, A. K. (2026).
+    {The Migration of External Vulnerability: Türkiye's Balance Sheets after Financial
+    Opening, 1980--2025}.
+    \textit{{İstanbul
+    Ticaret Üniversitesi Dış Ticaret Dergisi, TR Dizin}}.
+  \item Sak, A. K., \& Güloğlu, B. (2025). Structural Change and Energy Productivity in
+    Türkiye. \textit{International Journal of Energy Economics and Policy}, 15(2),
+    701--714. Scopus.
+  \item Alp, E. A., Sefil, S., \& Sak, A. K. (2015). The Impact of Education Level and
+    Gender on Job Search Duration in Turkey. \textit{Educational Sciences: Theory \&
+    Practice}, 15(2), 313--324. SSCI.
+\end{itemize}
+
+\subsection{Working Papers}
+\begin{itemize}
+  \item Sak, A. K. (Working paper). When Is Structural Change Measurable? Sign
+    Identification and Sectoral Anatomy of Structural Energy Effects in Developing and
+    Transition Economies.
+  \item Sak, A. K. (Working paper). Accounting for Türkiye's 2021--2023 Expansion.
+  \item Sak, A. K. (Work in progress). Racing Against Automation: AI Diffusion Speed,
+    Fiscal Policy Enactment Delays, and Aggregate Demand Dynamics in a Stock--Flow
+    Consistent System Dynamics Model.
+\end{itemize}
+
+\subsection{Book Chapter}
+\begin{itemize}
+  \item Sak, A. K. (2019). Information in the Age of Big Data. In Ö. Yılmaz \& G.
+    Karakaya (Eds.), \textit{Information: Current Interdisciplinary Approaches}. Nobel
+    Publishing.
+\end{itemize}
+
+\subsection{Translation}
+\begin{itemize}
+  \item Muhammad Al-Bashir Muhammad Al-Amine (2020). \textit{Risk Management in
+    Islamic Finance: An Analysis of Derivatives Instruments in Commodity Markets}.
+    (Trans. A. K. Sak). Albaraka Publishing.
+\end{itemize}
+
+% --- PRESENTATIONS ---
+\section{PRESENTATIONS}
+\begin{itemize}
+  \item ``Structural Change and Energy Efficiency in the Turkish Economy,''
+    \textit{Turkey Economy Workshop}, Ege University, May 2024.
+  \item ``Structural Change and Labor Reallocation in Türkiye,''
+    \textit{Macroeconomics Seminar Series}, University of California, Los Angeles,
+    April 2024.
+  \item ``Structural Change and Energy Productivity in Türkiye,''
+    \textit{Macroeconomics Seminar Series}, University of Southern California,
+    March 2023.
+  \item ``Economic Voting in Turkey,'' \textit{International Conference on
+    Interdisciplinary Issues in Economics}, Tokyo, Japan, 2019.
+  \item ``The Impact of Education Level and Gender on Job Search Duration in Turkey,''
+    \textit{Symposium on Educational Sciences in the Light of Economic, Business and
+    Governance Sciences}, Kırklareli, Turkey, September 2017.
+\end{itemize}
+
+% --- SUMMER SCHOOLS ---
+\section{SUMMER SCHOOLS AND COURSES}
+\begin{itemize}
+  \item \textbf{Dynamic Stochastic General Equilibrium (DSGE) Models} (25 hours),
+    \textit{Turkish Economic Association}, June 2021.
+  \item \textbf{Machine Learning (IMO2021)} (28 hours), \textit{Mimar Sinan Fine Arts University},
+    January--February 2020.
+\end{itemize}
+
+% --- SKILLS ---
+\section{SKILLS}
+\cvrow{Languages}{Turkish (native), English (advanced)}
+\cvrow{Software}{Stata (advanced), MATLAB (good), EViews (good), SQL (good), Python (good),
+  R (intermediate)}
+
+\end{document}

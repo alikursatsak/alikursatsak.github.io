@@ -1,22 +1,62 @@
 ---
 title: "CV"
 toc: false
+body-classes: cv
 ---
-
-::: {.note}
-Draft: the PDF CV and teaching are still sample content.
-:::
 
 [Full CV (PDF)](files/cv.pdf){.btn .btn-dark}
 
 ## Education
 
-| Year | Degree |
-|:-----|:-------|
-| 2025 | PhD in Economics, Istanbul Technical University |
-| 2017 | MSc in Economics, Istanbul Technical University |
-| 2007 | BA in Econometrics, Marmara University |
+| Years | Degree |
+|:------|:-------|
+| 2017–2025 | **PhD, Economics**, Istanbul Technical University<br>Dissertation: *Structural Change and Energy Productivity in Türkiye*. Advisor: Prof. Bülent Güloğlu |
+| 2013–2016 | **MSc, Economics**, Istanbul Technical University<br>Thesis: *The Determinants of Voting Behavior in Turkey: A Micro-econometric Analysis for the Period 2012–2014* |
+| 2006–2010 | **BA, Econometrics**, Marmara University |
 
-## Teaching
+## Academic experience
 
-- Sample course: Introduction to data analysis (undergraduate)
+| Years | Position |
+|:------|:---------|
+| 2025–2026 | **Project researcher**, University of Southern California, Marshall School of Business<br>*The Effect of Macroeconomic Volatility on Firm Behavior* (PI: Prof. Ayşe İmrohoroğlu; on behalf of the World Bank). Firm-level analysis for the Türkiye component using Entrepreneur Information System data. |
+| 2022–2024 | **Visiting doctoral researcher**, University of Southern California, Marshall School of Business<br>Host advisor: Prof. Ayşe İmrohoroğlu |
+| 2013–2022 | **Research assistant**, Istanbul Commerce University, Department of Economics<br>Teaching assistant for Mathematics I–II, Macroeconomics I–II, Econometrics I–II |
+
+## Fellowships and grants
+
+| Year | |
+|:-----|:--|
+| 2022–2023 | **TÜBİTAK 2214-A International Doctoral Research Fellowship**: 18-month visiting research stay at USC Marshall School of Business |
+| 2018 | **International Young Scholars Full Scholarship**, Graduate School of Chinese Academy of Social Sciences (Beijing): 45-day International Seminar for Young Scholars on Development Economics |
+
+## Publications
+
+See the [Publications](publications.qmd) page for journal articles, working papers, the book chapter and the translation.
+
+## Presentations
+
+- "Structural Change and Energy Efficiency in the Turkish Economy", *Turkey Economy Workshop*, Ege University, May 2024.
+- "Structural Change and Labor Reallocation in Türkiye", *Macroeconomics Seminar Series*, University of California, Los Angeles, April 2024.
+- "Structural Change and Energy Productivity in Türkiye", *Macroeconomics Seminar Series*, University of Southern California, March 2023.
+- "Economic Voting in Turkey", *International Conference on Interdisciplinary Issues in Economics*, Tokyo, 2019.
+- "The Impact of Education Level and Gender on Job Search Duration in Turkey", *Symposium on Educational Sciences in the Light of Economic, Business and Governance Sciences*, Kırklareli, September 2017.
+
+## Teaching competencies
+
+| | |
+|:--|:--|
+| Core courses | Probability, Statistics, Linear Algebra, Principles of Economics |
+| Data analysis | Econometrics, Time Series Analysis, Panel Data Analysis |
+| Analytics and programming | Data Analytics, Data Visualization, Introduction to Machine Learning, Python, SQL |
+
+## Summer schools and courses
+
+- Dynamic Stochastic General Equilibrium (DSGE) Models (25 hours), Turkish Economic Association, June 2021.
+- Machine Learning (IMO2021) (28 hours), Mimar Sinan Fine Arts University, January–February 2020.
+
+## Skills
+
+| | |
+|:--|:--|
+| Languages | Turkish (native), English (advanced) |
+| Software | Stata (advanced), MATLAB, EViews, SQL, Python (good), R (intermediate) |
