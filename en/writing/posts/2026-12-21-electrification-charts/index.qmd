@@ -1,0 +1,55 @@
+---
+title: "Fifty years of electrification in seven charts"
+date: 2026-12-21
+description: "Electrification worldwide and in Türkiye, 1971–2021, from IEA data: regions, countries, sectors and the choice of denominator."
+categories: [energy, data visualization]
+lightbox: true
+---
+
+How has electricity's share of final energy use changed from 1971 to 2021? The seven charts below look at the question from different angles. All of them are built from the IEA World Energy Balances (WBIG 2023). Click a chart to enlarge it. To explore the same data interactively, see the [global electrification atlas](../2026-12-21-electrification/index.qmd).
+
+## The global trend
+
+::: {.column-page}
+![Global electrification doubled in 50 years; China overtook the US and the EU](01-global.webp){fig-alt="Electrification rates of 156 countries, 1971–2021, with the World, China, the US, the EU-27, Türkiye and other large economies highlighted."}
+:::
+
+## Regions
+
+::: {.column-page}
+![A wide regional gap: East Asia climbed while Africa stayed below 10%](02-regions.webp){fig-alt="Small multiples for 9 IEA regions: regional average, world average and the countries in each region."}
+:::
+
+## Level and speed
+
+::: {.column-page}
+![Countries by 2021 electrification level and 2000–2021 change](03-level-and-speed.webp){fig-alt="Scatter plot: 2021 rate on the horizontal axis, 2000–2021 change on the vertical axis, circle area showing 2021 TFC."}
+:::
+
+## Large economies, 2000 → 2021
+
+::: {.column-page}
+![Large economies over the past 21 years: Vietnam, China and Bangladesh surged ahead](04-large-economies.webp){fig-alt="Dumbbell chart of 2000 and 2021 electrification rates for 25 economies and the World/EU-27 averages."}
+:::
+
+## Sectors
+
+::: {.column-page}
+![Commerce and buildings electrified; transport reached only 1.3% in 50 years](05-sectors.webp){fig-alt="Left: global sectoral electrification rates 1971–2021. Right: 2021 sectoral rates in selected economies."}
+:::
+
+## The denominator: TFC vs. TFEC
+
+::: {.column-page}
+![The denominator changes the ranking](06-denominator.webp){fig-alt="Country comparison of 2021 TFC and TFEC electrification rates and the gap between them."}
+:::
+
+The TFC rate uses total final consumption, including non-energy use (petrochemical feedstocks, asphalt and so on), as its denominator. The TFEC rate removes non-energy use, so the gap between the two is largest in chemical and refining hubs.
+
+## Türkiye
+
+::: {.column-page}
+![Türkiye's electrification profile](07-turkiye.webp){fig-alt="Left: Türkiye's electrification rate 1960–2021 with global benchmarks. Right: sectoral rates in Türkiye."}
+:::
+
+*Source:* IEA (2023), World Energy Balances.
