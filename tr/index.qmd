@@ -44,11 +44,11 @@ Taslak: fotoğraf henüz yer tutucudur.
 ## Eğitim {.edu-title}
 
 ::: {.edu}
-| | |
-|:--|:--|
-| 2025 | Doktora, İktisat, İstanbul Teknik Üniversitesi |
-| 2017 | Yüksek lisans, İktisat, İstanbul Teknik Üniversitesi |
-| 2007 | Lisans, Ekonometri, Marmara Üniversitesi |
+| |
+|:--|
+| Doktora, İktisat, İstanbul Teknik Üniversitesi |
+| Yüksek lisans, İktisat, İstanbul Teknik Üniversitesi |
+| Lisans, Ekonometri, Marmara Üniversitesi |
 :::
 
 ## Son yazılar {.edu-title}

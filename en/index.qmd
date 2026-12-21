@@ -44,11 +44,11 @@ Draft: the photo is still a placeholder.
 ## Education {.edu-title}
 
 ::: {.edu}
-| | |
-|:--|:--|
-| 2025 | PhD in Economics, Istanbul Technical University |
-| 2017 | MSc in Economics, Istanbul Technical University |
-| 2007 | BA in Econometrics, Marmara University |
+| |
+|:--|
+| PhD in Economics, Istanbul Technical University |
+| MSc in Economics, Istanbul Technical University |
+| BA in Econometrics, Marmara University |
 :::
 
 ## Latest writing {.edu-title}
