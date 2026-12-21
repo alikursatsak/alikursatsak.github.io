@@ -7,15 +7,16 @@ project:
 lang: tr
 
 website:
-  title: "Ad Soyad"
+  title: "Ali Kürşat Sak"
   site-url: "https://alikursatsak.github.io/tr"
   search: true
   navbar:
     left:
       - href: index.qmd
         text: Ana sayfa
-      - href: ders-notlari/index.qmd
-        text: Ders notları
+      # Ders notları şimdilik gizli (geri açmak için iki satırın başındaki # işaretini kaldırın)
+      # - href: ders-notlari/index.qmd
+      #   text: Ders notları
       - href: yazilar/index.qmd
         text: Yazılar
       - href: yayinlar.qmd
@@ -29,7 +30,7 @@ website:
         href: yazilar/index.xml
         aria-label: RSS
   page-footer:
-    left: "© 2026 Ad Soyad"
+    left: "© 2026 Ali Kürşat Sak"
     right: "Ders notları ve yazılar [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.tr) lisanslıdır."
 
 format:
