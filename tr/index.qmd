@@ -45,6 +45,16 @@ listing:
 | Lisans, Ekonometri, Marmara Üniversitesi |
 :::
 
+## Uluslararası deneyim {.edu-title}
+
+::: {.edu}
+| |
+|:--|
+| Proje araştırmacısı, University of Southern California, Marshall School of Business (Dünya Bankası projesi) |
+| Misafir doktora araştırmacısı, University of Southern California, Marshall School of Business (TÜBİTAK 2214-A bursu) |
+| Kalkınma İktisadı Genç Akademisyenler Uluslararası Semineri, Chinese Academy of Social Sciences, Pekin (tam burslu, 45 gün) |
+:::
+
 ## Son yazılar {.edu-title}
 
 ::: {#son-yazilar}

@@ -45,6 +45,16 @@ listing:
 | BA in Econometrics, Marmara University |
 :::
 
+## International experience {.edu-title}
+
+::: {.edu}
+| |
+|:--|
+| Project researcher, University of Southern California, Marshall School of Business (World Bank project) |
+| Visiting doctoral researcher, University of Southern California, Marshall School of Business (TÜBİTAK 2214-A fellowship) |
+| International Seminar for Young Scholars on Development Economics, Chinese Academy of Social Sciences, Beijing (full scholarship, 45 days) |
+:::
+
 ## Latest writing {.edu-title}
 
 ::: {#latest-writing}
