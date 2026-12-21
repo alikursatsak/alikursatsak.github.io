@@ -1,0 +1,31 @@
+.elec-viz { margin: 24px 0 32px; font-size: 15px; }
+.elec-viz .ev-loading { color: var(--bs-secondary-color); padding: 40px 0; }
+.ev-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 8px 24px; margin-bottom: 8px; }
+.ev-stat { display: flex; flex-direction: column; }
+.ev-stat-label { color: var(--bs-secondary-color); font-size: 14px; }
+.ev-stat-num { font-size: 40px; font-weight: 600; line-height: 1.1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.ev-hint { color: var(--bs-secondary-color); font-size: 13px; margin: 0; }
+.ev-stage { position: relative; width: 100%; border-radius: 4px; overflow: hidden; touch-action: none; }
+.ev-stage canvas { display: block; cursor: grab; }
+.ev-stage canvas:active { cursor: grabbing; }
+.ev-tip { position: absolute; pointer-events: none; background: var(--bs-body-bg); color: var(--bs-body-color);
+  border: 1px solid var(--bs-border-color); border-radius: 4px; padding: 6px 10px; font-size: 14px;
+  box-shadow: 0 2px 10px rgba(0,0,0,.12); display: flex; flex-direction: column; white-space: nowrap; }
+.ev-tip span { color: var(--bs-secondary-color); font-variant-numeric: tabular-nums; }
+.ev-controls { display: flex; align-items: center; gap: 14px; margin: 12px 0 10px; }
+.ev-play { min-width: 84px; padding: 6px 14px; border: 1px solid var(--bs-border-color); border-radius: 999px;
+  background: transparent; color: inherit; font: inherit; font-weight: 500; }
+.ev-play:hover, .ev-play:focus-visible { border-color: var(--bs-primary); }
+.ev-slider { flex: 1; accent-color: var(--bs-primary); min-width: 0; }
+.ev-year { font-weight: 600; font-variant-numeric: tabular-nums; min-width: 3em; text-align: right; }
+.ev-legend-title { display: block; color: var(--bs-secondary-color); font-size: 13px; margin-bottom: 4px; }
+.ev-legend ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; }
+.ev-legend li { display: flex; align-items: center; gap: 6px; }
+.ev-legend i { display: inline-block; width: 14px; height: 14px; border-radius: 3px; }
+.ev-legend i.ev-nodata { background: #c9c8c2; }
+body.quarto-dark .ev-legend i.ev-nodata { background: #4a4a46; }
+.ev-table { margin-top: 14px; }
+.ev-table summary { cursor: pointer; font-weight: 500; font-size: 14px; }
+.ev-table-body { max-height: 360px; overflow-y: auto; margin-top: 8px; }
+.ev-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+.ev-source { color: var(--bs-secondary-color); font-size: 13px; margin-top: 10px; }

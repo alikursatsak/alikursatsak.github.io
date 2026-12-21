@@ -6,5 +6,6 @@ rm -rf _site
 quarto render tr
 quarto render en
 cp shared/root-index.html _site/index.html
+cp -r shared/viz _site/viz
 touch _site/.nojekyll
 echo "Hazır: _site/"

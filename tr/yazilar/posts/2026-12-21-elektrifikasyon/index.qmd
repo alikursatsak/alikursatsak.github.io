@@ -1,0 +1,26 @@
+---
+title: "Dünyada elektriğe erişim, 2000–2024"
+date: 2026-12-21
+description: "Ülkelere göre elektriğe erişimi olan nüfusun payı, döndürülebilir bir küre üzerinde."
+categories: [enerji, veri görselleştirme]
+---
+
+2000 yılında dünya nüfusunun %78,2'sinin elektriğe erişimi vardı; 2024'te bu oran %91,9'a çıktı. Ama ilerleme her yerde aynı hızda olmadı. Aşağıdaki kürede her ülke, nüfusunun elektriğe erişimi olan yüzdesine göre boyanmıştır: koyu mavi neredeyse herkesin erişimi olduğunu, açık mavi ise erişimin düşük kaldığını gösterir. Yılı değiştirmek için kaydırıcıyı kullanabilir ya da **Oynat** düğmesiyle 2000'den 2024'e kadar olan değişimi izleyebilirsiniz.
+
+```{=html}
+<link rel="stylesheet" href="../../../../viz/electrification/globe.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<div class="elec-viz" data-lang="tr" data-src="../../../../viz/electrification/data.json"></div>
+<script type="module" src="../../../../viz/electrification/globe.js"></script>
+<noscript><p>Bu grafik için JavaScript gerekiyor.</p></noscript>
+```
+
+## Öne çıkanlar
+
+- **Güney Asya** en hızlı dönüşümü yaşayan bölge oldu: erişim 2000'de %56,8 iken 2024'te %99,8'e ulaştı. Hindistan'da oran %60,3'ten %99,9'a, Bangladeş'te %32'den %99,5'e çıktı.
+- **Sahra Altı Afrika** da yol aldı (%25,7'den %55,1'e), ancak bölge nüfusunun hâlâ neredeyse yarısının elektriği yok. Kenya'da erişim %15,2'den %77'ye yükselirken Demokratik Kongo Cumhuriyeti'nde %22,5'te kaldı.
+- 2024'te erişimin en düşük olduğu ülkeler Güney Sudan (%5,4), Çad (%13,4) ve Malavi'dir (%15,6).
+
+## Veri
+
+Veri, Dünya Bankası'nın Dünya Kalkınma Göstergeleri veri tabanındaki *Access to electricity (% of population)* (EG.ELC.ACCS.ZS) serisidir. Gri ülkeler için bu seride veri yoktur. Ülke sınırları Natural Earth'ün 1:110m ölçekli haritasından alınmıştır.

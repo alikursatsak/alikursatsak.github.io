@@ -1,0 +1,26 @@
+---
+title: "Access to electricity around the world, 2000–2024"
+date: 2026-12-21
+description: "The share of each country's population with access to electricity, on a globe you can spin."
+categories: [energy, data visualization]
+---
+
+In 2000, 78.2% of the world's population had access to electricity; by 2024 that share had risen to 91.9%. Progress was far from even, though. On the globe below, each country is shaded by the share of its population with access to electricity: dark blue means almost everyone has it, light blue means access is still low. Use the slider to pick a year, or press **Play** to watch the change from 2000 to 2024.
+
+```{=html}
+<link rel="stylesheet" href="../../../../viz/electrification/globe.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<div class="elec-viz" data-lang="en" data-src="../../../../viz/electrification/data.json"></div>
+<script type="module" src="../../../../viz/electrification/globe.js"></script>
+<noscript><p>This chart needs JavaScript.</p></noscript>
+```
+
+## Highlights
+
+- **South Asia** changed fastest: access went from 56.8% in 2000 to 99.8% in 2024. India rose from 60.3% to 99.9%, Bangladesh from 32% to 99.5%.
+- **Sub-Saharan Africa** also moved forward (from 25.7% to 55.1%), but almost half of the region's population still lacks electricity. Kenya climbed from 15.2% to 77%, while the Democratic Republic of the Congo stood at 22.5%.
+- In 2024 access was lowest in South Sudan (5.4%), Chad (13.4%) and Malawi (15.6%).
+
+## Data
+
+The data is the World Bank's *Access to electricity (% of population)* series (EG.ELC.ACCS.ZS) from the World Development Indicators. Countries in grey have no data in this series. Borders come from Natural Earth's 1:110m map.
