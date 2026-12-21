@@ -1,5 +1,6 @@
 ---
-title: "Your Name"
+title: "Ali Kürşat Sak"
+body-classes: home
 toc: false
 title-block-style: none
 listing:
@@ -24,17 +25,16 @@ listing:
 ---
 
 ::: {.note}
-Draft: name, title, contact details, the lecture note and the post are sample content.
+Draft: contact details and the sample lecture note are still placeholders.
 :::
 
 ```{=html}
 <div class="hero">
   <div>
-    <h1>Your Name</h1>
-    <p class="role">Title, Department<br>Institution</p>
+    <h1>Ali Kürşat Sak</h1>
+    <p class="role">Economist (PhD) working on macroeconomics, energy economics, and causal inference.</p>
     <dl>
       <dt>Email</dt><dd>name.surname@example.edu</dd>
-      <dt>Office</dt><dd>Building B, Room 214, Institution, City</dd>
     </dl>
     <div class="pills">
       <a href="https://scholar.google.com/">Google Scholar</a>
@@ -50,6 +50,16 @@ Draft: name, title, contact details, the lecture note and the post are sample co
   </div>
 </div>
 ```
+
+## Education {.edu-title}
+
+::: {.edu}
+| | |
+|:--|:--|
+| 2025 | PhD in Economics, Istanbul Technical University |
+| 2017 | Master's in Economics, Istanbul Technical University |
+| 2007 | Bachelor's in Econometrics, Marmara University |
+:::
 
 ::: {.home-cols}
 ::: {}

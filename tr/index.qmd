@@ -1,5 +1,6 @@
 ---
-title: "Ad Soyad"
+title: "Ali Kürşat Sak"
+body-classes: home
 toc: false
 title-block-style: none
 listing:
@@ -24,17 +25,16 @@ listing:
 ---
 
 ::: {.note}
-Taslak: isim, unvan, iletişim bilgileri, ders notu ve yazı örnek içeriktir.
+Taslak: iletişim bilgileri ve örnek ders notu henüz yer tutucudur.
 :::
 
 ```{=html}
 <div class="hero">
   <div>
-    <h1>Ad Soyad</h1>
-    <p class="role">Unvan, Bölüm<br>Kurum adı</p>
+    <h1>Ali Kürşat Sak</h1>
+    <p class="role">Makroekonomi, enerji ekonomisi ve nedensel çıkarım üzerine çalışan iktisatçı (doktora).</p>
     <dl>
       <dt>E-posta</dt><dd>ad.soyad@ornek.edu.tr</dd>
-      <dt>Ofis</dt><dd>B Blok, Oda 214, Kurum adı, Şehir</dd>
     </dl>
     <div class="pills">
       <a href="https://scholar.google.com/">Google Scholar</a>
@@ -50,6 +50,16 @@ Taslak: isim, unvan, iletişim bilgileri, ders notu ve yazı örnek içeriktir.
   </div>
 </div>
 ```
+
+## Eğitim {.edu-title}
+
+::: {.edu}
+| | |
+|:--|:--|
+| 2025 | Doktora, İktisat, İstanbul Teknik Üniversitesi |
+| 2017 | Yüksek lisans, İktisat, İstanbul Teknik Üniversitesi |
+| 2007 | Lisans, Ekonometri, Marmara Üniversitesi |
+:::
 
 ::: {.home-cols}
 ::: {}

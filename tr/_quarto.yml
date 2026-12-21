@@ -7,7 +7,7 @@ project:
 lang: tr
 
 website:
-  title: "Ad Soyad"
+  title: "Ali Kürşat Sak"
   site-url: "https://alikursatsak.github.io/tr"
   search: true
   navbar:
@@ -29,7 +29,7 @@ website:
         href: yazilar/index.xml
         aria-label: RSS
   page-footer:
-    left: "© 2026 Ad Soyad"
+    left: "© 2026 Ali Kürşat Sak"
     right: "Ders notları ve yazılar [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.tr) lisanslıdır."
 
 format:
