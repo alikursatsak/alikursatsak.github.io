@@ -1,0 +1,35 @@
+---
+title: "Küresel elektrifikasyon atlası, 1971–2021"
+date: 2026-12-21
+description: "156 ülkenin elektrifikasyon oranlarını 50 yıl boyunca gösteren etkileşimli 3B görsel (IEA verisi)."
+categories: [enerji, veri görselleştirme]
+---
+
+Nihai enerji tüketiminin ne kadarı elektrikle karşılanıyor? Aşağıdaki etkileşimli atlas, IEA World Energy Balances (WBIG 2023) verisiyle 156 ülke ve 9 bölge için bu oranı 1971'den 2021'e kadar gösteriyor.
+
+Üstteki sekmelerle dört görünüm arasında geçiş yapabilirsiniz: 3B küre, 50 yıllık seyir, ülkelerin seviye ve değişime göre dağılımı ve sektörel kırılım. Bir ülkeye tıklayınca sağdaki panelde ayrıntıları görünür; alttaki kaydırıcı yılı değiştirir.
+
+::: {.column-screen-inset}
+```{=html}
+<div class="viz-embed">
+  <iframe id="elec-atlas" src="../../../../viz/elektrifikasyon/?embed=1&theme=light" title="Küresel elektrifikasyon atlası (Three.js)" loading="lazy" allowfullscreen></iframe>
+</div>
+<p class="viz-fullscreen"><a href="../../../../viz/elektrifikasyon/" target="_blank" rel="noopener">Tam ekranda aç ↗</a></p>
+<script>
+// Sitenin açık/koyu temasını gömülü atlasa iletir
+(function () {
+  var frame = document.getElementById('elec-atlas');
+  function send() {
+    var dark = document.body.classList.contains('quarto-dark');
+    frame.contentWindow.postMessage({ type: 'set-theme', theme: dark ? 'dark' : 'light' }, window.location.origin);
+  }
+  frame.addEventListener('load', send);
+  new MutationObserver(send).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+})();
+</script>
+```
+:::
+
+**TFC ve TFEC.** TFC oranında payda, enerji dışı kullanım (petrokimya hammaddesi, bitüm vb.) dâhil toplam nihai tüketimdir. TFEC oranı bu kullanımı paydadan çıkarır ve yalnızca enerji amaçlı tüketimdeki elektrifikasyonu ölçer.
+
+*Kaynak:* IEA (2023), World Energy Balances.
