@@ -6,7 +6,11 @@ import {
   setGroupLabelsVisible,
   fmtPct,
   fmtSigned,
+  fmtTr,
+  fmtPoints,
+  pctLabel,
 } from './utils.js';
+import { t, groupLabel } from './i18n.js';
 
 const X_MIN = -5.5;
 const X_MAX = 5.5;
@@ -57,7 +61,7 @@ export function createGalaxyScene({ data, onSelectCountry }) {
   for (let pct = 0; pct <= 50; pct += 10) {
     const x = mapX(pct);
     boxPos.push(x, 0, Z_MIN, x, 0, Z_MAX);
-    const lbl = makeCssLabel(`%${pct}`, 'css2d-label axis');
+    const lbl = makeCssLabel(pctLabel(pct), 'css2d-label axis');
     lbl.position.set(x, -0.22, Z_MAX + 0.35);
     group.add(lbl);
   }
@@ -72,7 +76,7 @@ export function createGalaxyScene({ data, onSelectCountry }) {
   for (const chg of [-20, 0, 20]) {
     const y = mapY(chg);
     boxPos.push(X_MIN, y, Z_MIN, X_MAX, y, Z_MIN);
-    const lbl = makeCssLabel(`${chg > 0 ? '+' : chg < 0 ? '−' : ''}${Math.abs(chg)} p`, 'css2d-label axis');
+    const lbl = makeCssLabel(`${chg > 0 ? '+' : chg < 0 ? '−' : ''}${Math.abs(chg)} ${t('p', 'pts')}`, 'css2d-label axis');
     lbl.position.set(X_MIN - 0.58, y, Z_MIN);
     group.add(lbl);
   }
@@ -87,15 +91,15 @@ export function createGalaxyScene({ data, onSelectCountry }) {
   group.add(new THREE.LineSegments(boxGeo, boxMat));
 
   // Axis Title Labels
-  const xAxisLbl = makeCssLabel('2021 Oranı (%) →', 'css2d-label axis');
+  const xAxisLbl = makeCssLabel(t('2021 Oranı (%) →', '2021 rate (%) →'), 'css2d-label axis');
   xAxisLbl.position.set(0, -0.48, Z_MAX + 0.55);
   group.add(xAxisLbl);
 
-  const zAxisLbl = makeCssLabel('Payda Farkı (TFEC−TFC) →', 'css2d-label axis');
+  const zAxisLbl = makeCssLabel(t('Payda Farkı (TFEC−TFC) →', 'Denominator gap (TFEC−TFC) →'), 'css2d-label axis');
   zAxisLbl.position.set(X_MAX + 0.2, -0.35, 1.2);
   group.add(zAxisLbl);
 
-  const yAxisLbl = makeCssLabel('2000–21 Değişim (puan)', 'css2d-label axis');
+  const yAxisLbl = makeCssLabel(t('2000–21 Değişim (puan)', '2000–21 change (pts)'), 'css2d-label axis');
   yAxisLbl.position.set(X_MIN - 0.35, Y_MAX + 0.08, Z_MIN);
   group.add(yAxisLbl);
 
@@ -148,7 +152,7 @@ export function createGalaxyScene({ data, onSelectCountry }) {
 
     let labelObj = null;
     if (LANDMARK_ISOS.has(c.iso3)) {
-      const txt = c.iso3 === 'VEN' ? 'Venezuela*' : c.name_tr;
+      const txt = c.iso3 === 'VEN' ? 'Venezuela*' : c.name;
       labelObj = makeCssLabel(txt, c.iso3 === 'TUR' ? 'css2d-label hero' : 'css2d-label');
       group.add(labelObj);
     }
@@ -188,9 +192,9 @@ export function createGalaxyScene({ data, onSelectCountry }) {
 
   function recomputeTargets(instant = false) {
     wldXPlane.position.x = mapX(activeMetric === 'tfec' ? wld.tfec_2021 : wld.tfc_2021);
-    if (activeZMode === 'ind') zAxisLbl.element.textContent = 'Sanayi Elektrifikasyonu (%) →';
-    else if (activeZMode === 'buildings') zAxisLbl.element.textContent = 'Binalar Elektrifikasyonu (%) →';
-    else zAxisLbl.element.textContent = 'Payda Farkı (TFEC−TFC) →';
+    if (activeZMode === 'ind') zAxisLbl.element.textContent = t('Sanayi Elektrifikasyonu (%) →', 'Industry electrification (%) →');
+    else if (activeZMode === 'buildings') zAxisLbl.element.textContent = t('Binalar Elektrifikasyonu (%) →', 'Buildings electrification (%) →');
+    else zAxisLbl.element.textContent = t('Payda Farkı (TFEC−TFC) →', 'Denominator gap (TFEC−TFC) →');
 
     entries.forEach((e) => {
       const xVal = activeMetric === 'tfec' ? e.country.tfec_2021 : e.country.tfc_2021;
@@ -294,20 +298,20 @@ export function createGalaxyScene({ data, onSelectCountry }) {
       const c = e.country;
       const zLabel =
         activeZMode === 'ind'
-          ? ['2021 Sanayi', fmtPct(c.sectors_2021?.ind, 1)]
+          ? [t('2021 Sanayi', '2021 industry'), fmtPct(c.sectors_2021?.ind, 1)]
           : activeZMode === 'buildings'
-            ? ['2021 Binalar', fmtPct(c.sectors_2021?.buildings, 1)]
-            : ['Payda Farkı', `${fmtSigned(c.tfec_gap_2021, 1)} puan`];
+            ? [t('2021 Binalar', '2021 buildings'), fmtPct(c.sectors_2021?.buildings, 1)]
+            : [t('Payda farkı', 'Denominator gap'), fmtPoints(c.tfec_gap_2021, 1)];
       return {
         country: c,
         tooltip: {
-          title: c.name_tr,
-          sub: `${c.macro_group} · 2021`,
+          title: c.name,
+          sub: `${groupLabel(c.macro_group)} · 2021`,
           rows: [
-            [activeMetric === 'tfec' ? 'TFEC Oranı' : 'TFC Oranı', fmtPct(activeMetric === 'tfec' ? c.tfec_2021 : c.tfc_2021, 1)],
-            ['2000–21 Değişim', `${fmtSigned(c.chg_2000_2021, 1)} puan`],
+            [activeMetric === 'tfec' ? t('TFEC Oranı', 'TFEC rate') : t('TFC Oranı', 'TFC rate'), fmtPct(activeMetric === 'tfec' ? c.tfec_2021 : c.tfc_2021, 1)],
+            [t('2000–21 Değişim', '2000–21 change'), fmtPoints(c.chg_2000_2021, 1)],
             zLabel,
-            ['2021 TFC Hacmi', `${c.tfc_ej_2021.toFixed(2).replace('.', ',')} EJ`],
+            [t('2021 TFC hacmi', '2021 TFC volume'), `${fmtTr(c.tfc_ej_2021, 2)} EJ`],
           ],
         },
       };

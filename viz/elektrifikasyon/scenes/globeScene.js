@@ -7,7 +7,9 @@ import {
   setGroupLabelsVisible,
   getCountryMetricAtYear,
   fmtPct,
+  fmtPoints,
 } from './utils.js';
+import { t } from './i18n.js';
 
 const GLOBE_RADIUS = 2.4;
 const UP_VEC = new THREE.Vector3(0, 1, 0);
@@ -148,7 +150,7 @@ export function createGlobeScene({ data, coastlines, onSelectCountry }) {
 
     let labelObj = null;
     if (ANCHOR_ISOS.has(c.iso3)) {
-      labelObj = makeCssLabel(c.name_tr, c.iso3 === 'TUR' ? 'css2d-label hero' : 'css2d-label');
+      labelObj = makeCssLabel(c.name, c.iso3 === 'TUR' ? 'css2d-label hero' : 'css2d-label');
       group.add(labelObj);
     }
 
@@ -180,7 +182,7 @@ export function createGlobeScene({ data, coastlines, onSelectCountry }) {
         m.targetH = 0.008;
         tmpColor.setHex(0x554d46);
       } else {
-        m.targetH = 0.03 + Math.min(val, 62) * 0.021;
+        m.targetH = 0.03 + Math.min(val, 62) * 0.015;
         rateToColor(val, tmpColor);
       }
       if (m.country.iso3 === activeSelectedIso) {
@@ -189,7 +191,7 @@ export function createGlobeScene({ data, coastlines, onSelectCountry }) {
       spireInst.setColorAt(i, tmpColor);
       if (m.labelObj) {
         const valStr = val === null ? '—' : fmtPct(val, 1);
-        m.labelObj.element.textContent = `${m.country.name_tr} ${valStr}`;
+        m.labelObj.element.textContent = `${m.country.name} ${valStr}`;
       }
     }
     if (spireInst.instanceColor) spireInst.instanceColor.needsUpdate = true;
@@ -306,7 +308,8 @@ export function createGlobeScene({ data, coastlines, onSelectCountry }) {
       camera.updateMatrixWorld();
       group.updateMatrixWorld(true);
       camDir.copy(camera.position).normalize();
-      const inspCollapsed = document.getElementById('inspector-panel')?.classList.contains('collapsed');
+      const inspCollapsed =
+        window.innerWidth <= 760 || document.getElementById('inspector-panel')?.classList.contains('collapsed');
       const maxNdcX = inspCollapsed ? 0.88 : 0.38;
       for (const m of countryMeta) {
         if (!m.labelObj) continue;
@@ -343,12 +346,12 @@ export function createGlobeScene({ data, coastlines, onSelectCountry }) {
       return {
         country: c,
         tooltip: {
-          title: c.name_tr,
-          sub: `${c.region_tr} · ${1971 + activeYearIdx}`,
+          title: c.name,
+          sub: `${c.region_name} · ${1971 + activeYearIdx}`,
           rows: [
-            [activeMetric === 'tfec' ? 'TFEC Oranı' : 'TFC Oranı', val === null ? 'Veri yok' : fmtPct(val, 1)],
-            ['2021 Küresel Sıra', `#${c.rank_tfc_2021} / 156`],
-            ['2000–21 Değişim', c.chg_2000_2021 !== null ? `${c.chg_2000_2021 >= 0 ? '+' : '−'}${Math.abs(c.chg_2000_2021).toFixed(1).replace('.', ',')} puan` : '—'],
+            [activeMetric === 'tfec' ? t('TFEC Oranı', 'TFEC rate') : t('TFC Oranı', 'TFC rate'), val === null ? t('Veri yok', 'No data') : fmtPct(val, 1)],
+            [t('2021 küresel sıra', '2021 global rank'), activeMetric === 'tfec' ? `#${c.rank_tfec_2021} / ${count}` : `#${c.rank_tfc_2021} / ${count}`],
+            [t('2000–21 Değişim', '2000–21 change'), fmtPoints(c.chg_2000_2021, 1)],
           ],
         },
       };

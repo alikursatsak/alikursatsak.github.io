@@ -5,7 +5,9 @@ import {
   makeCssLabel,
   setGroupLabelsVisible,
   fmtPct,
+  pctLabel,
 } from './utils.js';
+import { t } from './i18n.js';
 
 const X_SPACING = 1.38;
 const Z_SPACING = 0.88;
@@ -62,7 +64,7 @@ export function createSectoralScene({ data, onSelectCountry }) {
   for (const pct of [0, 25, 50, 75, 100]) {
     const y = pct * Y_SCALE;
     gridPos.push(xLeft, y, zBack, xRight, y, zBack);
-    const lbl = makeCssLabel(`%${pct}`, 'css2d-label axis');
+    const lbl = makeCssLabel(pctLabel(pct), 'css2d-label axis');
     lbl.position.set(xRight + 0.42, y, zBack);
     group.add(lbl);
   }
@@ -98,7 +100,7 @@ export function createSectoralScene({ data, onSelectCountry }) {
     const isHero = code === 'TUR' || code === 'WLD' || code === 'CHN';
 
     const rowLbl = makeCssLabel(
-      entity.name_tr,
+      entity.name,
       isHero ? 'css2d-label hero' : 'css2d-label axis-row'
     );
     rowLbl.position.set(xLeft - 0.62, 0.08, z);
@@ -178,12 +180,12 @@ export function createSectoralScene({ data, onSelectCountry }) {
       return {
         country: entity.iso3 ? entity : null,
         tooltip: {
-          title: `${entity.name_tr} · ${sec.label}`,
-          sub: '2021 Sektörel Elektrifikasyon',
+          title: `${entity.name} · ${sec.label}`,
+          sub: t('2021 sektörel elektrifikasyon', '2021 sectoral electrification'),
           rows: [
-            ['Sektör Oranı', val === null ? 'Veri yok' : fmtPct(val, 1)],
-            ['Dünya Ortalaması', wldVal === null ? '—' : fmtPct(wldVal, 1)],
-            ['Ülke Genel TFC', fmtPct(entity.tfc_2021, 1)],
+            [t('Sektör oranı', 'Sector rate'), val === null ? t('Veri yok', 'No data') : fmtPct(val, 1)],
+            [t('Dünya ortalaması', 'World average'), wldVal === null ? '—' : fmtPct(wldVal, 1)],
+            [t('Ülke genel TFC', 'Country overall TFC'), fmtPct(entity.tfc_2021, 1)],
           ],
         },
       };

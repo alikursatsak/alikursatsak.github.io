@@ -12,12 +12,24 @@ Nihai enerji tüketiminin ne kadarı elektrikle karşılanıyor? Aşağıdaki et
 ::: {.column-screen-inset}
 ```{=html}
 <div class="viz-embed">
-  <iframe src="../../../../viz/elektrifikasyon/?embed=1&theme=light" title="Küresel elektrifikasyon atlası (Three.js)" loading="lazy" allowfullscreen></iframe>
+  <iframe id="elec-atlas" src="../../../../viz/elektrifikasyon/?embed=1&theme=light" title="Küresel elektrifikasyon atlası (Three.js)" loading="lazy" allowfullscreen></iframe>
 </div>
 <p class="viz-fullscreen"><a href="../../../../viz/elektrifikasyon/" target="_blank" rel="noopener">Tam ekranda aç ↗</a></p>
+<script>
+// Sitenin açık/koyu temasını gömülü atlasa iletir
+(function () {
+  var frame = document.getElementById('elec-atlas');
+  function send() {
+    var dark = document.body.classList.contains('quarto-dark');
+    frame.contentWindow.postMessage({ type: 'set-theme', theme: dark ? 'dark' : 'light' }, window.location.origin);
+  }
+  frame.addEventListener('load', send);
+  new MutationObserver(send).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+})();
+</script>
 ```
 :::
 
 **TFC ve TFEC.** TFC oranında payda, enerji dışı kullanım (petrokimya hammaddesi, bitüm vb.) dâhil toplam nihai tüketimdir. TFEC oranı bu kullanımı paydadan çıkarır ve yalnızca enerji amaçlı tüketimdeki elektrifikasyonu ölçer.
 
-*Kaynak:* IEA (2023), World Energy Balances. Görsel bir masaüstü tarayıcıda en iyi şekilde görünür.
+*Kaynak:* IEA (2023), World Energy Balances.

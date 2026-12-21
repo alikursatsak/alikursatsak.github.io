@@ -8,21 +8,52 @@ import {
   MACRO_GROUP_ORDER,
   SECTOR_DEFS,
   fmtPct,
-  fmtSigned,
   fmtTr,
+  fmtPoints,
   getCountryMetricAtYear,
 } from './scenes/utils.js';
+import { IS_EN, LANG, t, groupLabel, localizeData } from './scenes/i18n.js';
 import { createGlobeScene } from './scenes/globeScene.js';
 import { createRibbonScene } from './scenes/ribbonScene.js';
 import { createGalaxyScene } from './scenes/galaxyScene.js';
 import { createSectoralScene } from './scenes/sectoralScene.js';
 
 const SCENE_CAPTIONS = {
-  globe: 'Küreyi döndürün, bir ülke sütununa tıklayarak 50 yıllık yörüngesini inceleyin.',
-  ribbons: '16 seçili ekonomi ve bölgenin 1971–2021 seyri · Zaman kaydırıcısı kesit düzlemini hareket ettirir.',
-  galaxy: '2000 ve 2021 verisi bulunan 152 ülke · Yatay: 2021 seviyesi · Dikey: 21 yıllık değişim · Derinlik: seçili 3. boyut.',
-  sectoral: '14 ekonominin 2021 sektörel mimarisi · En öndeki kırmızı kanyon: Ulaştırmada küresel %1,3 darboğazı.',
+  globe: t(
+    'Küreyi döndürün, bir ülke sütununa tıklayarak 50 yıllık yörüngesini inceleyin.',
+    'Rotate the globe and click a country spire to explore its 50-year path.'
+  ),
+  ribbons: t(
+    '16 seçili ekonomi ve bölgenin 1971–2021 seyri · Zaman kaydırıcısı kesit düzlemini hareket ettirir.',
+    '1971–2021 paths of 16 selected economies and regions · The time slider moves the cross-section plane.'
+  ),
+  galaxy: t(
+    '2000 ve 2021 verisi bulunan 152 ülke · Yatay: 2021 seviyesi · Dikey: 21 yıllık değişim · Derinlik: seçili 3. boyut.',
+    '152 countries with 2000 and 2021 data · Horizontal: 2021 level · Vertical: 21-year change · Depth: chosen third dimension.'
+  ),
+  sectoral: t(
+    '14 ekonominin 2021 sektörel mimarisi · En öndeki kırmızı kanyon: Ulaştırmada küresel %1,3 darboğazı.',
+    'Sectoral make-up of 14 economies in 2021 · The red canyon at the front: the global 1.3% bottleneck in transport.'
+  ),
 };
+
+/** index.html içindeki data-en* öznitelikleriyle statik metni İngilizceye çevirir */
+function applyStaticText() {
+  document.documentElement.lang = LANG;
+  document.querySelectorAll('[data-lang]').forEach((el) => {
+    el.hidden = el.dataset.lang !== LANG;
+  });
+  if (!IS_EN) return;
+  document.title = 'Global Electrification Atlas · 1971–2021 (Three.js)';
+  document.querySelectorAll('[data-en]').forEach((el) => {
+    el.textContent = el.dataset.en;
+  });
+  for (const attr of ['title', 'placeholder', 'aria-label']) {
+    document.querySelectorAll(`[data-en-${attr}]`).forEach((el) => {
+      el.setAttribute(attr, el.getAttribute(`data-en-${attr}`));
+    });
+  }
+}
 
 const state = {
   sceneKey: 'globe',
@@ -35,6 +66,17 @@ const state = {
   autoRotateGlobe: true,
 };
 
+// Gömülü sayfadan tema mesajı: { type: 'set-theme', theme: 'light' | 'dark' }.
+// Sahne yüklenmeden gelirse başlangıç teması olarak saklanır.
+let themeHandler = (theme) => {
+  state.theme = theme;
+};
+window.addEventListener('message', (e) => {
+  if (e.origin !== window.location.origin) return;
+  const msg = e.data;
+  if (msg && msg.type === 'set-theme' && THEME_CONFIG[msg.theme]) themeHandler(msg.theme);
+});
+
 function parseQueryParams() {
   const params = new URLSearchParams(window.location.search);
   const s = params.get('scene');
@@ -43,6 +85,9 @@ function parseQueryParams() {
   if (t && ['dark', 'light'].includes(t)) state.theme = t;
   const m = params.get('metric');
   if (m && ['tfc', 'tfec'].includes(m)) state.metric = m;
+  if (params.get('theme') === 'auto') {
+    state.theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
   if (params.get('embed') === '1') {
     document.body.classList.add('embed-mode');
   }
@@ -59,6 +104,7 @@ function checkWebGL() {
 
 async function init() {
   parseQueryParams();
+  applyStaticText();
 
   if (!checkWebGL()) {
     document.getElementById('webgl-fallback').classList.remove('hidden');
@@ -70,16 +116,20 @@ async function init() {
     fetch('./data/world_coastlines.json'),
   ]);
   if (!dataResp.ok || !coastResp.ok) {
-    throw new Error('Veri dosyaları yüklenemedi.');
+    throw new Error(t('Veri dosyaları yüklenemedi.', 'Could not load data files.'));
   }
-  const [data, coastlines] = await Promise.all([dataResp.json(), coastResp.json()]);
+  const [rawData, coastlines] = await Promise.all([dataResp.json(), coastResp.json()]);
+  const data = localizeData(rawData);
 
   const stage = document.getElementById('canvas-stage');
   const width = stage.clientWidth || window.innerWidth;
   const height = stage.clientHeight || window.innerHeight;
 
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(44, width / height, 0.1, 120);
+  // Dikey (telefon) ekranlarda sahnenin yanlardan kesilmemesi için görüş açısını genişlet
+  const fovForAspect = (aspect) =>
+    aspect >= 1 ? 44 : Math.min(80, (2 * Math.atan(Math.tan((22 * Math.PI) / 180) / (aspect * 1.15)) * 180) / Math.PI);
+  const camera = new THREE.PerspectiveCamera(fovForAspect(width / height), width / height, 0.1, 120);
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -99,7 +149,7 @@ async function init() {
   controls.enableDamping = true;
   controls.dampingFactor = 0.07;
   controls.minDistance = 3.2;
-  controls.maxDistance = 24;
+  controls.maxDistance = 32;
 
   // Lighting
   const ambientLight = new THREE.AmbientLight(0xffffff, THEME_CONFIG.dark.ambientIntensity);
@@ -148,6 +198,11 @@ async function init() {
   });
 
   const byIso = new Map(data.countries.map((c) => [c.iso3, c]));
+  // Sıralamadaki ülke sayısı (2021 değeri olanlar), metriğe göre
+  const rankTotals = {
+    tfc: Math.max(...data.countries.map((c) => c.rank_tfc_2021 || 0)),
+    tfec: Math.max(...data.countries.map((c) => c.rank_tfec_2021 || 0)),
+  };
   const wldSeriesTfc = data.aggregates.WLD.tfc_series;
   const wldSeriesTfec = data.aggregates.WLD.tfec_series;
 
@@ -164,6 +219,17 @@ async function init() {
   const searchInput = document.getElementById('country-search');
   const searchResults = document.getElementById('search-results');
 
+  // Dikey ekranda geniş sahneler (küre dışındakiler) için kamerayı geri çek
+  function cameraDefaults(key) {
+    const def = scenes[key].getCameraDefaults();
+    if (key === 'globe' || camera.aspect >= 0.8) return def;
+    const pull = 1.55;
+    // Masaüstünde sağdaki panel için sahne sağa kaydırılmış; telefonda panel altta olduğundan ortala
+    const target = def.target.clone().setX(0);
+    const pos = target.clone().add(def.position.clone().sub(def.target).multiplyScalar(pull));
+    return { position: pos, target };
+  }
+
   function applyTheme(themeName) {
     state.theme = themeName;
     document.documentElement.setAttribute('data-theme', themeName);
@@ -171,7 +237,8 @@ async function init() {
     scene.background = new THREE.Color(cfg.bg);
     ambientLight.intensity = cfg.ambientIntensity;
     keyLight.intensity = cfg.dirIntensity;
-    document.getElementById('theme-label').textContent = themeName === 'dark' ? 'FT Kâğıt' : 'FT Gece';
+    document.getElementById('theme-label').textContent =
+      themeName === 'dark' ? t('Açık', 'Light') : t('Koyu', 'Dark');
     Object.values(scenes).forEach((s) => s.setTheme(themeName));
     renderInspector();
   }
@@ -179,20 +246,20 @@ async function init() {
   function renderLegend() {
     if (state.sceneKey === 'globe' || state.sceneKey === 'ribbons') {
       legendBox.innerHTML = `
-        <div class="legend-title">Elektrifikasyon Oranı (${state.metric.toUpperCase()}, %)</div>
+        <div class="legend-title">${t('Elektrifikasyon oranı', 'Electrification rate')} (${state.metric.toUpperCase()}, %)</div>
         <div class="legend-ramp"></div>
-        <div class="legend-ticks"><span>%0</span><span>%15</span><span>%30</span><span>%50+</span></div>
+        <div class="legend-ticks">${[0, 15, 30].map((n) => `<span>${IS_EN ? `${n}%` : `%${n}`}</span>`).join('')}<span>${IS_EN ? '50%+' : '%50+'}</span></div>
       `;
     } else if (state.sceneKey === 'galaxy') {
       const items = MACRO_GROUP_ORDER.map(
-        (g) => `<span class="legend-item"><i class="legend-swatch" style="background:${MACRO_GROUP_COLORS[g]}"></i>${g}</span>`
+        (g) => `<span class="legend-item"><i class="legend-swatch" style="background:${MACRO_GROUP_COLORS[g]}"></i>${groupLabel(g)}</span>`
       ).join('');
-      legendBox.innerHTML = `<div class="legend-title">Bölgeler (Daire hacmi = 2021 TFC EJ)</div><div class="legend-items">${items}</div>`;
+      legendBox.innerHTML = `<div class="legend-title">${t('Bölgeler (daire hacmi = 2021 TFC, EJ)', 'Regions (sphere volume = 2021 TFC, EJ)')}</div><div class="legend-items">${items}</div>`;
     } else {
       const items = SECTOR_DEFS.map(
         (s) => `<span class="legend-item"><i class="legend-swatch" style="background:${s.color}"></i>${s.short}</span>`
       ).join('');
-      legendBox.innerHTML = `<div class="legend-title">Sektör Sütunları (2021, %)</div><div class="legend-items">${items}</div>`;
+      legendBox.innerHTML = `<div class="legend-title">${t('Sektör sütunları (2021, %)', 'Sector columns (2021, %)')}</div><div class="legend-items">${items}</div>`;
     }
   }
 
@@ -200,27 +267,29 @@ async function init() {
     const c = byIso.get(state.selectedIso) || byIso.get('TUR');
     if (!c) return;
 
-    document.getElementById('insp-region-badge').textContent = c.region_tr;
+    document.getElementById('insp-region-badge').textContent = c.region_name;
     const rankVal = state.metric === 'tfec' ? c.rank_tfec_2021 : c.rank_tfc_2021;
-    document.getElementById('insp-rank-badge').textContent = `#${rankVal} / 156`;
-    document.getElementById('insp-name-tr').textContent = c.name_tr;
+    document.getElementById('insp-rank-badge').textContent = rankVal
+      ? `#${rankVal} / ${rankTotals[state.metric]}`
+      : '—';
+    document.getElementById('insp-name-tr').textContent = c.name;
     document.getElementById('insp-name-en').textContent = `${c.name_en} · ${c.iso3}`;
 
     const yr = 1971 + state.yearIdx;
     const liveVal = getCountryMetricAtYear(c, state.yearIdx, state.metric);
-    document.getElementById('insp-live-label').textContent = `${yr} ${state.metric.toUpperCase()} Oranı`;
+    const rateWord = t('Oranı', 'rate');
+    document.getElementById('insp-live-label').textContent = `${yr} ${state.metric.toUpperCase()} ${rateWord}`;
     document.getElementById('insp-live-val').textContent = fmtPct(liveVal, 1);
+    // İkinci kart da seçili yılı gösterir (önceden hep 2021'de kalıyordu)
     const otherMetric = state.metric === 'tfec' ? 'tfc' : 'tfec';
-    const otherCardLabel = document.querySelector('#insp-tfec-val').previousElementSibling;
-    if (otherCardLabel) {
-      otherCardLabel.textContent = `2021 ${otherMetric.toUpperCase()} Oranı`;
-    }
+    document.getElementById('insp-other-label').textContent = `${yr} ${otherMetric.toUpperCase()} ${rateWord}`;
     document.getElementById('insp-tfec-val').textContent = fmtPct(
-      otherMetric === 'tfec' ? c.tfec_2021 : c.tfc_2021,
+      getCountryMetricAtYear(c, state.yearIdx, otherMetric),
       1
     );
-    document.getElementById('insp-chg-val').textContent =
-      c.chg_2000_2021 !== null ? `${fmtSigned(c.chg_2000_2021, 1)} p` : '—';
+    document.getElementById('insp-chg-val').textContent = fmtPoints(c.chg_2000_2021, 1);
+    document.getElementById('mobile-insp-name').textContent = c.name;
+    document.getElementById('mobile-insp-val').textContent = fmtPct(liveVal, 1);
     document.getElementById('insp-ej-val').textContent = `${fmtTr(c.tfc_ej_2021, 2)} EJ`;
 
     // Inline SVG Sparkline
@@ -340,7 +409,7 @@ async function init() {
     galaxyZBox.classList.toggle('hidden', key !== 'galaxy');
     renderLegend();
 
-    const camDef = active.getCameraDefaults();
+    const camDef = cameraDefaults(key);
     if (instantCam) {
       camera.position.copy(camDef.position);
       controls.target.copy(camDef.target);
@@ -372,7 +441,7 @@ async function init() {
   });
 
   document.getElementById('reset-camera-btn').addEventListener('click', () => {
-    const camDef = scenes[state.sceneKey].getCameraDefaults();
+    const camDef = cameraDefaults(state.sceneKey);
     cameraController.tweenTo(camDef.position, camDef.target);
   });
 
@@ -426,19 +495,20 @@ async function init() {
       .filter(
         (c) =>
           c.name_tr.toLocaleLowerCase('tr').includes(q) ||
+          c.name.toLowerCase().includes(q) ||
           c.name_en.toLowerCase().includes(q) ||
           c.iso3.toLowerCase().includes(q)
       )
       .slice(0, 12);
 
     if (!matches.length) {
-      searchResults.innerHTML = `<div class="search-item"><span>Sonuç bulunamadı</span></div>`;
+      searchResults.innerHTML = `<div class="search-item"><span>${t('Sonuç bulunamadı', 'No results')}</span></div>`;
     } else {
       searchResults.innerHTML = matches
         .map(
           (c) => `
             <button class="search-item" data-iso="${c.iso3}">
-              <span>${c.name_tr} (${c.iso3})</span>
+              <span>${c.name} (${c.iso3})</span>
               <span>${fmtPct(c.tfc_2021, 1)}</span>
             </button>
           `
@@ -461,6 +531,19 @@ async function init() {
       searchResults.classList.add('hidden');
     }
   });
+
+  // Mobil: ülke panelini alttan aç/kapat
+  const inspectorPanel = document.getElementById('inspector-panel');
+  const mobileInspBtn = document.getElementById('mobile-inspector-btn');
+  mobileInspBtn.addEventListener('click', () => {
+    const open = inspectorPanel.classList.toggle('mobile-open');
+    mobileInspBtn.setAttribute('aria-expanded', String(open));
+  });
+
+  // Sahne hazır: bundan sonraki tema mesajları doğrudan uygulanır
+  themeHandler = (theme) => {
+    if (theme !== state.theme) applyTheme(theme);
+  };
 
   // Raycasting Hover & Click
   const raycaster = new THREE.Raycaster();
@@ -526,7 +609,7 @@ async function init() {
       e.preventDefault();
       if (state.sceneKey === 'globe' || state.sceneKey === 'ribbons') togglePlay();
     } else if (e.key.toLowerCase() === 'r') {
-      const camDef = scenes[state.sceneKey].getCameraDefaults();
+      const camDef = cameraDefaults(state.sceneKey);
       cameraController.tweenTo(camDef.position, camDef.target);
     } else if (e.key.toLowerCase() === 't') {
       setMetric(state.metric === 'tfc' ? 'tfec' : 'tfc');
@@ -534,14 +617,24 @@ async function init() {
   });
 
   // Resize Handler
-  window.addEventListener('resize', () => {
+  const onResize = () => {
     const w = stage.clientWidth || window.innerWidth;
     const h = stage.clientHeight || window.innerHeight;
     camera.aspect = w / h;
+    camera.fov = fovForAspect(camera.aspect);
     camera.updateProjectionMatrix();
     renderer.setSize(w, h);
     labelRenderer.setSize(w, h);
-  });
+  };
+  window.addEventListener('resize', onResize);
+
+  // Sekme gizliyken ya da sahne ekran dışındayken çizimi durdur (pil ve işlemci tasarrufu)
+  let stageVisible = true;
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver((entries) => {
+      stageVisible = entries[0].isIntersecting;
+    }).observe(stage);
+  }
 
   // Initial State Application
   applyTheme(state.theme);
@@ -556,6 +649,10 @@ async function init() {
 
   function animate(now) {
     requestAnimationFrame(animate);
+    if (document.hidden || !stageVisible) {
+      prevTime = now;
+      return;
+    }
     const dt = Math.min(0.05, (now - prevTime) / 1000);
     prevTime = now;
 

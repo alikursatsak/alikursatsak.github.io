@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+import { IS_EN, t } from './i18n.js';
 
 export const DEG2RAD = Math.PI / 180;
 
@@ -55,28 +56,40 @@ export const MACRO_GROUP_ORDER = [
 ];
 
 export const SECTOR_DEFS = [
-  { key: 'comm', label: 'Ticari ve Kamu', short: 'Ticari', color: '#0D7680' },
-  { key: 'buildings', label: 'Binalar (Konut+Tic.)', short: 'Binalar', color: '#0F5499' },
-  { key: 'ind', label: 'Sanayi', short: 'Sanayi', color: '#593380' },
-  { key: 'res', label: 'Konut', short: 'Konut', color: '#D96B00' },
-  { key: 'agri', label: 'Tarım', short: 'Tarım', color: '#4F772D' },
-  { key: 'trans', label: 'Ulaştırma', short: 'Ulaştırma', color: '#990F3D' },
+  { key: 'comm', label: t('Ticari ve Kamu', 'Commercial & public'), short: t('Ticari', 'Commercial'), color: '#0D7680' },
+  { key: 'buildings', label: t('Binalar (Konut+Tic.)', 'Buildings (res.+comm.)'), short: t('Binalar', 'Buildings'), color: '#0F5499' },
+  { key: 'ind', label: t('Sanayi', 'Industry'), short: t('Sanayi', 'Industry'), color: '#593380' },
+  { key: 'res', label: t('Konut', 'Residential'), short: t('Konut', 'Residential'), color: '#D96B00' },
+  { key: 'agri', label: t('Tarım', 'Agriculture'), short: t('Tarım', 'Agriculture'), color: '#4F772D' },
+  { key: 'trans', label: t('Ulaştırma', 'Transport'), short: t('Ulaştırma', 'Transport'), color: '#990F3D' },
 ];
 
 export function fmtTr(val, digits = 1) {
   if (val === null || val === undefined || Number.isNaN(val)) return '—';
-  return Number(val).toFixed(digits).replace('.', ',');
+  const s = Number(val).toFixed(digits);
+  return IS_EN ? s : s.replace('.', ',');
 }
 
 export function fmtPct(val, digits = 1) {
   if (val === null || val === undefined || Number.isNaN(val)) return '—';
-  return `%${fmtTr(val, digits)}`;
+  return IS_EN ? `${fmtTr(val, digits)}%` : `%${fmtTr(val, digits)}`;
 }
 
 export function fmtSigned(val, digits = 1) {
   if (val === null || val === undefined || Number.isNaN(val)) return '—';
   const sign = val > 0 ? '+' : val < 0 ? '−' : '';
   return `${sign}${fmtTr(Math.abs(val), digits)}`;
+}
+
+/** Eksen etiketi gibi tam sayı yüzdeler: TR "%20", EN "20%" */
+export function pctLabel(n) {
+  return IS_EN ? `${n}%` : `%${n}`;
+}
+
+/** Puan farkı: "+6,8 puan" / "+6.8 pts" */
+export function fmtPoints(val, digits = 1) {
+  if (val === null || val === undefined || Number.isNaN(val)) return '—';
+  return `${fmtSigned(val, digits)} ${t('puan', 'pts')}`;
 }
 
 export function latLonToVec3(lat, lon, radius) {

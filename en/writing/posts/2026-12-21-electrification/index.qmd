@@ -12,14 +12,24 @@ Use the tabs at the top to switch between four views: a 3D globe, the 50-year tr
 ::: {.column-screen-inset}
 ```{=html}
 <div class="viz-embed">
-  <iframe src="../../../../viz/elektrifikasyon/?embed=1&theme=light" title="Global electrification atlas (Three.js)" loading="lazy" allowfullscreen></iframe>
+  <iframe id="elec-atlas" src="../../../../viz/elektrifikasyon/?embed=1&theme=light&lang=en" title="Global electrification atlas (Three.js)" loading="lazy" allowfullscreen></iframe>
 </div>
-<p class="viz-fullscreen"><a href="../../../../viz/elektrifikasyon/" target="_blank" rel="noopener">Open full screen ↗</a></p>
+<p class="viz-fullscreen"><a href="../../../../viz/elektrifikasyon/?lang=en" target="_blank" rel="noopener">Open full screen ↗</a></p>
+<script>
+// Sitenin açık/koyu temasını gömülü atlasa iletir
+(function () {
+  var frame = document.getElementById('elec-atlas');
+  function send() {
+    var dark = document.body.classList.contains('quarto-dark');
+    frame.contentWindow.postMessage({ type: 'set-theme', theme: dark ? 'dark' : 'light' }, window.location.origin);
+  }
+  frame.addEventListener('load', send);
+  new MutationObserver(send).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+})();
+</script>
 ```
 :::
 
 **TFC and TFEC.** The TFC rate uses total final consumption, including non-energy use (petrochemical feedstocks, bitumen and so on), as the denominator. The TFEC rate removes non-energy use and measures electrification of energy uses only.
 
-*The chart's labels are in Turkish for now.*
-
-*Source:* IEA (2023), World Energy Balances. Best viewed in a desktop browser.
+*Source:* IEA (2023), World Energy Balances.

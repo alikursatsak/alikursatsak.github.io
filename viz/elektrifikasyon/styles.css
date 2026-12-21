@@ -939,15 +939,173 @@ body.embed-mode .quick-chips {
   }
 }
 
+/* Mobil ülke paneli düğmesi (yalnızca dar ekranlarda görünür) */
+.mobile-inspector-btn {
+  display: none;
+}
+
+[hidden] {
+  display: none !important;
+}
+
 @media (max-width: 760px) {
-  .inspector-panel {
+  /* Üst çubuk: başlık tek satır, sekmeler yatay kaydırılır, araçlar sağda */
+  .top-bar {
+    top: 8px;
+    left: 8px;
+    right: 8px;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .masthead {
+    flex: 1 1 auto;
+    padding: 6px 10px;
+  }
+  .masthead .ft-rule,
+  .masthead .subtitle {
     display: none;
   }
+  .masthead h1 {
+    font-size: 0.92rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .utility-controls {
+    padding: 3px 4px;
+    gap: 4px;
+  }
+  .utility-controls .icon-btn,
+  .utility-controls .seg-btn {
+    padding: 5px 7px;
+    font-size: 0.72rem;
+  }
+  #reset-camera-btn {
+    display: none;
+  }
+  .scene-tabs {
+    order: 3;
+    flex: 1 1 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .scene-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .scene-tab {
+    flex: 1 0 auto;
+    justify-content: center;
+    padding: 7px 9px;
+    font-size: 0.76rem;
+  }
+  .scene-tab .tab-num {
+    display: none;
+  }
+
+  /* Açıklama metni yer kaplamasın; galaksi Z düğmeleri alt çubuğun üstünde */
+  .scene-subbar {
+    top: auto;
+    bottom: 132px;
+    left: 8px;
+    right: 8px;
+    max-width: none;
+  }
+  .scene-caption {
+    display: none;
+  }
+  .galaxy-z-controls {
+    flex-wrap: wrap;
+  }
+
+  /* Ülke paneli: alttan açılan sayfa */
+  .inspector-panel,
+  .inspector-panel.collapsed {
+    top: auto;
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    width: auto;
+    height: 58vh;
+    max-height: none;
+    z-index: 30;
+    overflow-y: auto;
+    transform: translateY(calc(100% + 24px));
+  }
+  .inspector-panel.mobile-open {
+    transform: none;
+  }
+  .inspector-toggle {
+    display: none;
+  }
+  .mobile-inspector-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 104px;
+    z-index: 31;
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--panel-border);
+    background: var(--panel-solid);
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.8rem;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .mobile-inspector-btn strong {
+    color: var(--accent-claret);
+  }
+  .inspector-panel.mobile-open ~ .mobile-inspector-btn {
+    bottom: calc(58vh + 16px);
+  }
+  .inspector-panel.mobile-open ~ .mobile-inspector-btn .mi-arrow {
+    display: inline-block;
+    transform: rotate(180deg);
+  }
+
   .scene-legend {
     display: none;
   }
+
+  /* Alt çubuk: zaman çizelgesi ve arama */
   .bottom-dock {
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
     flex-direction: column;
     align-items: stretch;
+    gap: 8px;
+    padding: 8px 10px;
+  }
+  .timeline-controls {
+    min-width: 0;
+    gap: 8px;
+  }
+  .year-readout {
+    font-size: 1.25rem;
+    min-width: 46px;
+  }
+  .decade-btn[data-year="1980"],
+  .decade-btn[data-year="2000"] {
+    display: none;
+  }
+  .focus-controls {
+    flex-wrap: nowrap;
+  }
+  .search-wrap,
+  #country-search {
+    width: 100%;
+  }
+  .search-results {
+    bottom: calc(100% + 6px);
+    top: auto;
+  }
+  .hover-tooltip {
+    max-width: 230px;
   }
 }

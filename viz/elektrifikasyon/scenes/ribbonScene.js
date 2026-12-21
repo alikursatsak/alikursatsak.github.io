@@ -4,7 +4,10 @@ import {
   makeCssLabel,
   setGroupLabelsVisible,
   fmtPct,
+  fmtPoints,
+  pctLabel,
 } from './utils.js';
+import { t } from './i18n.js';
 
 const RIBBON_COLORS = {
   NOR: '#28b8c5',
@@ -82,7 +85,7 @@ export function createRibbonScene({ data, onSelectCountry }) {
   for (const pct of [0, 20, 40]) {
     const y = pct * Y_SCALE;
     gridLinePos.push(xMin, y, zMin, xMax, y, zMin);
-    const lbl = makeCssLabel(`%${pct}`, 'css2d-label axis');
+    const lbl = makeCssLabel(pctLabel(pct), 'css2d-label axis');
     lbl.position.set(xMin - 0.55, y, zMin);
     gridGroup.add(lbl);
   }
@@ -186,7 +189,7 @@ export function createRibbonScene({ data, onSelectCountry }) {
     let endLabel = null;
     if (LABELED_RIBBONS.has(code)) {
       const lblClass = isHero ? 'css2d-label hero' : 'css2d-label axis-row';
-      endLabel = makeCssLabel(entity.name_tr, lblClass);
+      endLabel = makeCssLabel(entity.name, lblClass);
       group.add(endLabel);
     }
 
@@ -272,12 +275,12 @@ export function createRibbonScene({ data, onSelectCountry }) {
       const val = series[activeYearIdx];
       if (val === null || val === undefined) {
         entry.dotMesh.visible = false;
-        if (entry.endLabel) entry.endLabel.element.textContent = `${entry.entity.name_tr} —`;
+        if (entry.endLabel) entry.endLabel.element.textContent = `${entry.entity.name} —`;
       } else {
         entry.dotMesh.visible = true;
         const y = val * Y_SCALE;
         entry.dotMesh.position.set(x, y + 0.015, entry.z);
-        if (entry.endLabel) entry.endLabel.element.textContent = `${entry.entity.name_tr} ${fmtPct(val, 1)}`;
+        if (entry.endLabel) entry.endLabel.element.textContent = `${entry.entity.name} ${fmtPct(val, 1)}`;
       }
       if (entry.endLabel) {
         const valEnd = series[years.length - 1] ?? 0;
@@ -292,8 +295,8 @@ export function createRibbonScene({ data, onSelectCountry }) {
     group,
     getCameraDefaults() {
       return {
-        position: new THREE.Vector3(3.4, 6.8, 14.8),
-        target: new THREE.Vector3(2.8, 1.1, 0.4),
+        position: new THREE.Vector3(1.9, 7.0, 16.2),
+        target: new THREE.Vector3(1.5, 1.1, 0.4),
       };
     },
     setState({ yearIdx, metric }) {
@@ -346,12 +349,12 @@ export function createRibbonScene({ data, onSelectCountry }) {
       return {
         country: entry.entity.iso3 ? entry.entity : null,
         tooltip: {
-          title: entry.entity.name_tr,
-          sub: `${1971 + activeYearIdx} · 50 Yıllık Seri`,
+          title: entry.entity.name,
+          sub: `${1971 + activeYearIdx} · ${t('50 yıllık seri', '50-year series')}`,
           rows: [
-            [activeMetric === 'tfec' ? 'TFEC Oranı' : 'TFC Oranı', val === null ? 'Veri yok' : fmtPct(val, 1)],
-            ['2021 Değeri', fmtPct(activeMetric === 'tfec' ? entry.entity.tfec_2021 : entry.entity.tfc_2021, 1)],
-            ['2000–21 Değişim', entry.entity.chg_2000_2021 !== null ? `${entry.entity.chg_2000_2021 >= 0 ? '+' : '−'}${Math.abs(entry.entity.chg_2000_2021).toFixed(1).replace('.', ',')} puan` : '—'],
+            [activeMetric === 'tfec' ? t('TFEC Oranı', 'TFEC rate') : t('TFC Oranı', 'TFC rate'), val === null ? t('Veri yok', 'No data') : fmtPct(val, 1)],
+            [t('2021 değeri', '2021 value'), fmtPct(activeMetric === 'tfec' ? entry.entity.tfec_2021 : entry.entity.tfc_2021, 1)],
+            [t('2000–21 Değişim', '2000–21 change'), fmtPoints(entry.entity.chg_2000_2021, 1)],
           ],
         },
       };
