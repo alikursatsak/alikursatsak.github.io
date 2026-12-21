@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Küresel Elektrifikasyon Atlası · 1971–2021 (Three.js)</title>
+  <meta name="description" content="IEA World Energy Balances (WBIG 2023) verileriyle 156 ülkenin 1971–2021 elektrifikasyon oranlarını keşfeden etkileşimli 3B Three.js veri atlası." />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/three.module.min.js",
+        "three/addons/": "./vendor/three/addons/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- 3D Canvas Container -->
+    <div id="canvas-stage" class="canvas-stage" aria-label="Etkileşimli 3B Elektrifikasyon Sahnesi"></div>
+
+    <!-- WebGL Fallback Banner -->
+    <div id="webgl-fallback" class="webgl-fallback hidden" role="alert">
+      <div class="fallback-card">
+        <div class="ft-rule"></div>
+        <h2>WebGL Desteklenmiyor</h2>
+        <p>Tarayıcınızda 3B WebGL hızlandırması devre dışı görünüyor. Lütfen donanım hızlandırmayı açın veya güncel bir tarayıcı ile tekrar deneyin.</p>
+      </div>
+    </div>
+
+    <!-- Top Editorial Masthead & Scene Tabs -->
+    <header class="top-bar">
+      <div class="masthead">
+        <div class="ft-rule"></div>
+        <div class="masthead-text">
+          <h1>Küresel Elektrifikasyon Atlası <span class="year-span">1971–2021</span></h1>
+          <p class="subtitle">IEA World Energy Balances (WBIG 2023) · 156 Ülke ve 9 Bölge</p>
+        </div>
+      </div>
+
+      <nav class="scene-tabs" aria-label="3B Görünüm Seçenekleri">
+        <button class="scene-tab active" data-scene="globe" title="Kısayol: 1">
+          <span class="tab-num">01</span>
+          <span class="tab-label">3B Küre</span>
+        </button>
+        <button class="scene-tab" data-scene="ribbons" title="Kısayol: 2">
+          <span class="tab-num">02</span>
+          <span class="tab-label">50 Yıllık Dağlar</span>
+        </button>
+        <button class="scene-tab" data-scene="galaxy" title="Kısayol: 3">
+          <span class="tab-num">03</span>
+          <span class="tab-label">3B Galaksi</span>
+        </button>
+        <button class="scene-tab" data-scene="sectoral" title="Kısayol: 4">
+          <span class="tab-num">04</span>
+          <span class="tab-label">Sektörel Kuleler</span>
+        </button>
+      </nav>
+
+      <div class="utility-controls">
+        <div class="segmented-pill" role="group" aria-label="Payda Ölçütü">
+          <button class="seg-btn active" data-metric="tfc" title="Toplam Nihai Tüketim (enerji dışı kullanım dâhil)">TFC</button>
+          <button class="seg-btn" data-metric="tfec" title="Toplam Nihai Enerji Tüketimi (enerji dışı kullanım hariç)">TFEC</button>
+        </div>
+        <button id="theme-toggle" class="icon-btn" title="Tema Değiştir: FT Gece / FT Kâğıt">
+          <span id="theme-label">FT Kâğıt</span>
+        </button>
+        <button id="reset-camera-btn" class="icon-btn" title="Kamerayı Sıfırla (R)">Sıfırla</button>
+        <button id="info-btn" class="icon-btn" title="Metodoloji ve Kısayollar">?</button>
+      </div>
+    </header>
+
+    <!-- Scene Context Sub-bar (for Galaxy Z-axis or quick metric hints) -->
+    <div id="scene-subbar" class="scene-subbar">
+      <div id="scene-caption" class="scene-caption">
+        Küreyi döndürün, bir ülke sütununa tıklayarak 50 yıllık yörüngesini inceleyin.
+      </div>
+      <div id="galaxy-z-controls" class="galaxy-z-controls hidden" role="group" aria-label="Z Ekseni Seçimi">
+        <span class="subbar-label">Z Ekseni:</span>
+        <button class="z-btn active" data-zmode="gap">Payda Farkı (TFEC−TFC)</button>
+        <button class="z-btn" data-zmode="ind">Sanayi %</button>
+        <button class="z-btn" data-zmode="buildings">Binalar %</button>
+      </div>
+    </div>
+
+    <!-- Collapsible Right Country Inspector -->
+    <aside id="inspector-panel" class="inspector-panel" aria-label="Seçili Ülke Ayrıntıları">
+      <button id="inspector-toggle" class="inspector-toggle" title="Paneli Daralt / Genişlet" aria-expanded="true">
+        <span class="toggle-arrow">›</span>
+      </button>
+      <div class="inspector-body">
+        <div class="inspector-header">
+          <div class="inspector-badges">
+            <span id="insp-region-badge" class="region-badge">OECD Avrupa</span>
+            <span id="insp-rank-badge" class="rank-badge">#60 / 156</span>
+          </div>
+          <h2 id="insp-name-tr" class="insp-title">Türkiye</h2>
+          <p id="insp-name-en" class="insp-subtitle">Republic of Turkiye · TUR</p>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card primary">
+            <span class="kpi-label" id="insp-live-label">2021 TFC Oranı</span>
+            <strong class="kpi-value" id="insp-live-val">%21,1</strong>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">2021 TFEC Oranı</span>
+            <strong class="kpi-value" id="insp-tfec-val">%22,2</strong>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">2000–2021 Değişim</span>
+            <strong class="kpi-value" id="insp-chg-val">+6,9 p</strong>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">2021 TFC Hacmi</span>
+            <strong class="kpi-value" id="insp-ej-val">4,82 EJ</strong>
+          </div>
+        </div>
+
+        <div class="sparkline-section">
+          <div class="section-head">
+            <span>1971–2021 Seyri</span>
+            <span class="spark-legend"><i class="dot-hero"></i> Seçili · <i class="dot-wld"></i> Dünya</span>
+          </div>
+          <svg id="insp-sparkline" class="sparkline-svg" viewBox="0 0 260 82" preserveAspectRatio="none"></svg>
+        </div>
+
+        <div class="sectors-section">
+          <div class="section-head">
+            <span>2021 Sektörel Elektrifikasyon</span>
+            <span class="muted-note">TFC içi pay (%)</span>
+          </div>
+          <div id="insp-sector-bars" class="sector-bars"></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Bottom-Left Scene Legend -->
+    <div id="scene-legend" class="scene-legend"></div>
+
+    <!-- Bottom Floating Dock: Timeline + Quick Focus + Country Search -->
+    <footer class="bottom-dock">
+      <div id="timeline-controls" class="timeline-controls">
+        <button id="play-btn" class="play-btn" title="Oynat / Duraklat (Boşluk)">
+          <span id="play-icon">▶</span>
+        </button>
+        <div class="year-readout" id="year-readout">2021</div>
+        <div class="slider-wrap">
+          <input id="year-slider" type="range" min="1971" max="2021" value="2021" step="1" aria-label="Yıl Seçici" />
+          <div class="decade-pills">
+            <button class="decade-btn" data-year="1971">1971</button>
+            <button class="decade-btn" data-year="1980">1980</button>
+            <button class="decade-btn" data-year="1990">1990</button>
+            <button class="decade-btn" data-year="2000">2000</button>
+            <button class="decade-btn" data-year="2010">2010</button>
+            <button class="decade-btn active" data-year="2021">2021</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="focus-controls">
+        <div class="quick-chips" role="group" aria-label="Hızlı Ülke Odaklama">
+          <button class="chip-btn active" data-iso="TUR">Türkiye</button>
+          <button class="chip-btn" data-iso="CHN">Çin</button>
+          <button class="chip-btn" data-iso="NOR">Norveç</button>
+          <button class="chip-btn" data-iso="USA">ABD</button>
+          <button class="chip-btn" data-iso="IND">Hindistan</button>
+          <button class="chip-btn" data-iso="VNM">Vietnam</button>
+        </div>
+        <div class="search-wrap">
+          <input id="country-search" type="search" placeholder="Ülke ara (156)..." autocomplete="off" aria-label="Ülke Ara" />
+          <div id="search-results" class="search-results hidden"></div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Floating Hover Tooltip -->
+    <div id="hover-tooltip" class="hover-tooltip hidden" role="status"></div>
+
+    <!-- Methodology & Shortcuts Modal -->
+    <div id="info-modal" class="info-modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-card">
+        <div class="ft-rule"></div>
+        <button id="modal-close" class="modal-close" aria-label="Kapat">✕</button>
+        <h2 id="modal-title">Veri Metodolojisi ve Kullanım</h2>
+        <div class="modal-content">
+          <p><strong>Kaynak:</strong> IEA World Energy Balances (WBIG 2023), 176,7 milyon satırlık tam enerji dengesi tablosundan türetilmiştir. Tüm aktif ülkeler için en güncel tam yıl <strong>2021</strong> olduğundan seriler 1971–2021 aralığında sunulmaktadır.</p>
+          <p><strong>TFC vs. TFEC:</strong> <em>TFC</em> oranı elektriğin enerji dışı kullanımlar (petrokimya hammaddesi, bitüm vb.) dâhil toplam nihai tüketime oranıdır. <em>TFEC</em> ise enerji dışı kullanımı paydadan çıkararak yalnızca enerji amaçlı tüketimdeki elektrifikasyonu ölçer.</p>
+          <p><strong>Etkileşim:</strong> Fare ile sahneyi döndürün, tekerlek ile yakınlaşın, sağ tuşla kaydırın. Herhangi bir ülkeye tıklayarak sağdaki ayrıntı panelini güncelleyebilirsiniz.</p>
+          <p class="shortcuts-note"><strong>Kısayollar:</strong> <code>1–4</code> Sahne değiştir · <code>Boşluk</code> Zamanı oynat/duraklat · <code>R</code> Kamerayı sıfırla · <code>T</code> TFC/TFEC</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
