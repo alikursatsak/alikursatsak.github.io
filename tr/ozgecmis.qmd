@@ -4,25 +4,18 @@ toc: false
 ---
 
 ::: {.note}
-Örnek içerik: gerçek bilgilerinle değiştirilecek.
+Taslak: PDF özgeçmiş ve dersler henüz örnek içeriktir.
 :::
 
 [Tam özgeçmiş (PDF)](files/cv.pdf){.btn .btn-dark}
-
-## Akademik görevler
-
-| Yıl | Görev |
-|:----|:------|
-| 2024– | Unvan, Bölüm, Kurum adı |
-| 2022–2024 | Doktora sonrası araştırmacı, Kurum adı |
 
 ## Eğitim
 
 | Yıl | Derece |
 |:----|:-------|
-| 2022 | Doktora, Alan, Üniversite |
-| 2017 | Yüksek lisans, Alan, Üniversite |
-| 2015 | Lisans, Alan, Üniversite |
+| 2025 | Doktora, İktisat, İstanbul Teknik Üniversitesi |
+| 2017 | Yüksek lisans, İktisat, İstanbul Teknik Üniversitesi |
+| 2007 | Lisans, Ekonometri, Marmara Üniversitesi |
 
 ## Verdiğim dersler
 

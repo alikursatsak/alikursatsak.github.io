@@ -1,17 +1,11 @@
 ---
-title: "Your Name"
+title: "Ali Kürşat Sak"
+body-classes: home
 toc: false
+resources:
+  - files/foto.webp
 title-block-style: none
 listing:
-  - id: latest-notes
-    contents: "lecture-notes/*/[0-9]*.qmd"
-    type: table
-    fields: [date, title]
-    sort: "date desc"
-    max-items: 5
-    date-format: "D MMM YYYY"
-    filter-ui: false
-    sort-ui: false
   - id: latest-writing
     contents: writing/posts
     type: table
@@ -23,50 +17,37 @@ listing:
     sort-ui: false
 ---
 
-::: {.note}
-Draft: name, title, contact details, the lecture note and the post are sample content.
-:::
-
 ```{=html}
 <div class="hero">
   <div>
-    <h1>Your Name</h1>
-    <p class="role">Title, Department<br>Institution</p>
+    <h1>Ali Kürşat Sak</h1>
+    <p class="role">Economist (PhD) working on macroeconomics, energy economics, and causal inference.</p>
     <dl>
-      <dt>Email</dt><dd>name.surname@example.edu</dd>
-      <dt>Office</dt><dd>Building B, Room 214, Institution, City</dd>
+      <dt>Email</dt><dd><a href="mailto:alikursatsak@protonmail.com">alikursatsak@protonmail.com</a></dd>
     </dl>
     <div class="pills">
-      <a href="https://scholar.google.com/">Google Scholar</a>
-      <a href="https://orcid.org/">ORCID</a>
+      <a href="https://orcid.org/0000-0003-2630-1920">ORCID</a>
     </div>
   </div>
-  <div class="photo" aria-label="Photo area">
-    <svg viewBox="0 0 400 480" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-      <circle cx="200" cy="190" r="78" fill="currentColor" opacity=".18"/>
-      <path d="M60 480c0-96 63-170 140-170s140 74 140 170z" fill="currentColor" opacity=".18"/>
-    </svg>
-    <span>Your photo goes here</span>
+  <div class="photo">
+    <img src="files/foto.webp" alt="Ali Kürşat Sak" width="750" height="900">
   </div>
 </div>
 ```
 
-::: {.home-cols}
-::: {}
-## Latest lecture notes
+## Education {.edu-title}
 
-::: {#latest-notes}
+::: {.edu}
+| |
+|:--|
+| PhD in Economics, Istanbul Technical University |
+| MSc in Economics, Istanbul Technical University |
+| BA in Econometrics, Marmara University |
 :::
 
-[All lecture notes →](lecture-notes/index.qmd){.more}
-:::
-
-::: {}
-## Latest writing
+## Latest writing {.edu-title}
 
 ::: {#latest-writing}
 :::
 
 [All writing →](writing/index.qmd){.more}
-:::
-:::

@@ -4,25 +4,18 @@ toc: false
 ---
 
 ::: {.note}
-Sample content, to be replaced with your details.
+Draft: the PDF CV and teaching are still sample content.
 :::
 
 [Full CV (PDF)](files/cv.pdf){.btn .btn-dark}
-
-## Positions
-
-| Years | Position |
-|:------|:---------|
-| 2024– | Title, Department, Institution |
-| 2022–2024 | Postdoctoral researcher, Institution |
 
 ## Education
 
 | Year | Degree |
 |:-----|:-------|
-| 2022 | PhD, Field, University |
-| 2017 | MA, Field, University |
-| 2015 | BA, Field, University |
+| 2025 | PhD in Economics, Istanbul Technical University |
+| 2017 | MSc in Economics, Istanbul Technical University |
+| 2007 | BA in Econometrics, Marmara University |
 
 ## Teaching
 

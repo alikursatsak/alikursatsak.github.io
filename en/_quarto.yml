@@ -7,15 +7,16 @@ project:
 lang: en
 
 website:
-  title: "Your Name"
+  title: "Ali Kürşat Sak"
   site-url: "https://alikursatsak.github.io/en"
   search: true
   navbar:
     left:
       - href: index.qmd
         text: Home
-      - href: lecture-notes/index.qmd
-        text: Lecture notes
+      # Lecture notes hidden for now (uncomment the two lines to restore)
+      # - href: lecture-notes/index.qmd
+      #   text: Lecture notes
       - href: writing/index.qmd
         text: Writing
       - href: publications.qmd
@@ -29,7 +30,7 @@ website:
         href: writing/index.xml
         aria-label: RSS
   page-footer:
-    left: "© 2026 Your Name"
+    left: "© 2026 Ali Kürşat Sak"
     right: "Lecture notes and writing are licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)."
 
 format:
