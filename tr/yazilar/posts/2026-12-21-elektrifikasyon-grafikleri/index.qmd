@@ -1,0 +1,55 @@
+---
+title: "Elektrifikasyonun 50 yılı: yedi grafik"
+date: 2026-12-21
+description: "IEA verisiyle 1971–2021 arasında dünyada ve Türkiye'de elektrifikasyon: bölgeler, ülkeler, sektörler ve payda seçimi."
+categories: [enerji, veri görselleştirme]
+lightbox: true
+---
+
+Nihai enerji tüketiminde elektriğin payı 1971'den 2021'e nasıl değişti? Aşağıdaki yedi grafik bu soruya farklı açılardan bakıyor. Hepsi IEA World Energy Balances (WBIG 2023) verisinden üretildi. Büyütmek için grafiğe tıklayın. Aynı veriyi etkileşimli olarak keşfetmek için [küresel elektrifikasyon atlasına](../2026-12-21-elektrifikasyon/index.qmd) bakabilirsiniz.
+
+## Küresel eğilim
+
+::: {.column-page}
+![Küresel elektrifikasyon 50 yılda ikiye katlandı; Çin ABD ve AB'yi geçti](01-kuresel.webp){fig-alt="1971–2021 arasında 156 ülkenin elektrifikasyon oranları; Dünya, Çin, ABD, AB-27, Türkiye ve diğer büyük ekonomiler vurgulu."}
+:::
+
+## Bölgeler
+
+::: {.column-page}
+![Bölgeler arası büyük makas: Doğu Asya yükselirken Afrika %10'un altında kaldı](02-bolgeler.webp){fig-alt="9 IEA bölgesi için küçük katlar: bölge ortalaması, Dünya ortalaması ve bölgedeki ülkeler."}
+:::
+
+## Seviye ve hız
+
+::: {.column-page}
+![Ülkelerin 2021 elektrifikasyon seviyesi ve 2000–2021 değişimi](03-seviye-ve-hiz.webp){fig-alt="Serpilme grafiği: yatay eksende 2021 oranı, dikey eksende 2000–2021 değişimi, daire alanı 2021 TFC hacmi."}
+:::
+
+## Büyük ekonomiler, 2000 → 2021
+
+::: {.column-page}
+![Son 21 yılda büyük ekonomiler: Vietnam, Çin ve Bangladeş öne fırladı](04-buyuk-ekonomiler.webp){fig-alt="25 ekonomi ve Dünya/AB-27 için 2000 ve 2021 elektrifikasyon oranlarını gösteren halter grafiği."}
+:::
+
+## Sektörler
+
+::: {.column-page}
+![Ticaret ve binalar elektrikleşti; ulaştırma 50 yılda yalnızca %1,3'e çıkabildi](05-sektorler.webp){fig-alt="Solda küresel sektörel elektrifikasyon oranları 1971–2021, sağda seçili ekonomilerde 2021 sektörel oranlar."}
+:::
+
+## Payda seçimi: TFC ve TFEC
+
+::: {.column-page}
+![Payda seçimi sıralamayı değiştiriyor](06-payda-etkisi.webp){fig-alt="2021 için TFC ve TFEC elektrifikasyon oranlarının ve aradaki farkın ülke karşılaştırması."}
+:::
+
+TFC oranında payda, enerji dışı kullanım (petrokimya hammaddesi, asfalt vb.) dâhil toplam nihai tüketimdir. TFEC oranı bu kullanımı paydadan çıkarır, bu yüzden kimya ve rafineri merkezlerinde iki oran arasındaki fark büyür.
+
+## Türkiye
+
+::: {.column-page}
+![Türkiye'nin elektrifikasyon profili](07-turkiye.webp){fig-alt="Solda Türkiye'nin 1960–2021 elektrifikasyon oranı ve küresel referanslar, sağda Türkiye'de sektörel oranlar."}
+:::
+
+*Kaynak:* IEA (2023), World Energy Balances.
