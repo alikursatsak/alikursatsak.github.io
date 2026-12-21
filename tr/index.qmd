@@ -2,6 +2,8 @@
 title: "Ali Kürşat Sak"
 body-classes: home
 toc: false
+resources:
+  - files/foto.webp
 title-block-style: none
 listing:
   - id: son-yazilar
@@ -15,10 +17,6 @@ listing:
     sort-ui: false
 ---
 
-::: {.note}
-Taslak: fotoğraf henüz yer tutucudur.
-:::
-
 ```{=html}
 <div class="hero">
   <div>
@@ -31,12 +29,8 @@ Taslak: fotoğraf henüz yer tutucudur.
       <a href="https://orcid.org/0000-0003-2630-1920">ORCID</a>
     </div>
   </div>
-  <div class="photo" aria-label="Fotoğraf alanı">
-    <svg viewBox="0 0 400 480" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-      <circle cx="200" cy="190" r="78" fill="currentColor" opacity=".18"/>
-      <path d="M60 480c0-96 63-170 140-170s140 74 140 170z" fill="currentColor" opacity=".18"/>
-    </svg>
-    <span>Fotoğrafın buraya gelecek</span>
+  <div class="photo">
+    <img src="files/foto.webp" alt="Ali Kürşat Sak" width="750" height="900">
   </div>
 </div>
 ```

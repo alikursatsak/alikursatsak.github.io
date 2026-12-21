@@ -65,3 +65,4 @@ h2.edu-title { font-size: 26px; border: 0; margin: 0 0 8px; }
 .edu td { padding: 8px 24px 8px 0; border-bottom: 1px solid $border-color; vertical-align: top; }
 
 .home #title-block-header { display: none; }
+.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
