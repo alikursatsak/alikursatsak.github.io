@@ -4,15 +4,6 @@ body-classes: home
 toc: false
 title-block-style: none
 listing:
-  - id: latest-notes
-    contents: "lecture-notes/*/[0-9]*.qmd"
-    type: table
-    fields: [date, title]
-    sort: "date desc"
-    max-items: 5
-    date-format: "D MMM YYYY"
-    filter-ui: false
-    sort-ui: false
   - id: latest-writing
     contents: writing/posts
     type: table
@@ -25,7 +16,7 @@ listing:
 ---
 
 ::: {.note}
-Draft: contact details and the sample lecture note are still placeholders.
+Draft: the photo is still a placeholder.
 :::
 
 ```{=html}
@@ -34,11 +25,10 @@ Draft: contact details and the sample lecture note are still placeholders.
     <h1>Ali Kürşat Sak</h1>
     <p class="role">Economist (PhD) working on macroeconomics, energy economics, and causal inference.</p>
     <dl>
-      <dt>Email</dt><dd>name.surname@example.edu</dd>
+      <dt>Email</dt><dd><a href="mailto:alikursatsak@protonmail.com">alikursatsak@protonmail.com</a></dd>
     </dl>
     <div class="pills">
-      <a href="https://scholar.google.com/">Google Scholar</a>
-      <a href="https://orcid.org/">ORCID</a>
+      <a href="https://orcid.org/0000-0003-2630-1920">ORCID</a>
     </div>
   </div>
   <div class="photo" aria-label="Photo area">
@@ -57,26 +47,13 @@ Draft: contact details and the sample lecture note are still placeholders.
 | | |
 |:--|:--|
 | 2025 | PhD in Economics, Istanbul Technical University |
-| 2017 | Master's in Economics, Istanbul Technical University |
-| 2007 | Bachelor's in Econometrics, Marmara University |
+| 2017 | MSc in Economics, Istanbul Technical University |
+| 2007 | BA in Econometrics, Marmara University |
 :::
 
-::: {.home-cols}
-::: {}
-## Latest lecture notes
-
-::: {#latest-notes}
-:::
-
-[All lecture notes →](lecture-notes/index.qmd){.more}
-:::
-
-::: {}
-## Latest writing
+## Latest writing {.edu-title}
 
 ::: {#latest-writing}
 :::
 
 [All writing →](writing/index.qmd){.more}
-:::
-:::

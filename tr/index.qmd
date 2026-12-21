@@ -4,15 +4,6 @@ body-classes: home
 toc: false
 title-block-style: none
 listing:
-  - id: son-notlar
-    contents: "ders-notlari/*/[0-9]*.qmd"
-    type: table
-    fields: [date, title]
-    sort: "date desc"
-    max-items: 5
-    date-format: "D MMM YYYY"
-    filter-ui: false
-    sort-ui: false
   - id: son-yazilar
     contents: yazilar/posts
     type: table
@@ -25,7 +16,7 @@ listing:
 ---
 
 ::: {.note}
-Taslak: iletişim bilgileri ve örnek ders notu henüz yer tutucudur.
+Taslak: fotoğraf henüz yer tutucudur.
 :::
 
 ```{=html}
@@ -34,11 +25,10 @@ Taslak: iletişim bilgileri ve örnek ders notu henüz yer tutucudur.
     <h1>Ali Kürşat Sak</h1>
     <p class="role">Makroekonomi, enerji ekonomisi ve nedensel çıkarım üzerine çalışan iktisatçı (doktora).</p>
     <dl>
-      <dt>E-posta</dt><dd>ad.soyad@ornek.edu.tr</dd>
+      <dt>E-posta</dt><dd><a href="mailto:alikursatsak@protonmail.com">alikursatsak@protonmail.com</a></dd>
     </dl>
     <div class="pills">
-      <a href="https://scholar.google.com/">Google Scholar</a>
-      <a href="https://orcid.org/">ORCID</a>
+      <a href="https://orcid.org/0000-0003-2630-1920">ORCID</a>
     </div>
   </div>
   <div class="photo" aria-label="Fotoğraf alanı">
@@ -61,22 +51,9 @@ Taslak: iletişim bilgileri ve örnek ders notu henüz yer tutucudur.
 | 2007 | Lisans, Ekonometri, Marmara Üniversitesi |
 :::
 
-::: {.home-cols}
-::: {}
-## Son ders notları
-
-::: {#son-notlar}
-:::
-
-[Tüm ders notları →](ders-notlari/index.qmd){.more}
-:::
-
-::: {}
-## Son yazılar
+## Son yazılar {.edu-title}
 
 ::: {#son-yazilar}
 :::
 
 [Tüm yazılar →](yazilar/index.qmd){.more}
-:::
-:::
