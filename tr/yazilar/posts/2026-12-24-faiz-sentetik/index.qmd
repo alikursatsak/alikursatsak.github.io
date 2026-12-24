@@ -112,6 +112,8 @@ Tablo, gerçekleşen değer ile sentetik değer arasındaki farkı gösteriyor. 
 
 **Arjantin'i eklemek.** Arjantin'in enflasyonu 2021'den önce Türkiye'ninkinden yüksekti, bu yüzden havuza girince Türkiye artık donörlerin dışında kalmıyor. Klasik SC'nin önceki hatası 8,9'dan 3,0'a iniyor ve dört yöntem birbirine yaklaşıyor: enflasyon farkı Aralık 2021'de 17–21, Ekim 2022'de 55–60 puan. Bunun bir bedeli var. Mayıs 2023'te Arjantin'de enflasyon %116'ya ulaşıyor, sentetik Türkiye'nin enflasyonunu da yükseltiyor ve fark 2–10 puana düşüyor. Yani Arjantin 2021 ve 2022 için uyumu iyileştiriyor, 2023 için ise karşı olguya kendi krizini taşıyor.
 
+**Müdahaleyi Mart 2021'den başlatmak.** Kara ve Simsek (2025), Mart 2021'de Merkez Bankası başkanının görevden alınmasının faiz indirimlerine zemin hazırladığını yazıyor. Öyleyse Eylül öncesindeki aylar da politikadan etkilenmiş olabilir. Ortalamadan arındırılmış SC'yi Mart 2021'den başlatınca enflasyon farkı neredeyse aynı kalıyor: Aralık 2021'de 21, Ekim 2022'de 65 puan. Kur farkı ise büyüyor: dolar Ağustos 2021'de sentetiğe göre %11, Aralık'ta %64 daha pahalı. Yani tablodaki kur farkları, politika değişikliğinin tamamını değil, Ağustos 2021'den sonraki kısmını ölçüyor.
+
 ## Bu sayılar neyi ölçüyor?
 
 1. **"Faiz %19'da kalsaydı" değil, "Türkiye benzerleri gibi davransaydı".** Ağustos 2021 ile Mayıs 2023 arasında 17 donörün hepsinde politika faizi yükseldi: Brezilya'da %5,25'ten %13,75'e, Macaristan'da %1,5'ten %13'e. Türkiye'de ise %19'dan %8,5'e indi.
@@ -125,7 +127,7 @@ Bu yüzden Aralık 2021 rakamlarına, Ekim 2022 rakamlarından daha çok güveni
 
 Bu soruyu ilk soran ben değilim. Tetik ve Ciğeroğlu (2026) aynı politika değişikliğini klasik sentetik kontrol ve yıllık veriyle inceliyor. Sentetik Türkiye'lerinin ağırlığı çoğunlukla Polonya (0,68) ve Arjantin'den (0,25) geliyor. 2021–2023 döneminde birikimli enflasyonu sentetiğe göre yaklaşık 45 puan yüksek buluyorlar ve artışın büyük ölçüde politikadan kaynaklandığı sonucuna varıyorlar. Veri sıklığı ve ölçü farklı olduğu için bu sayı buradakilerle doğrudan karşılaştırılamaz.
 
-Gürkaynak, Kısacıkoğlu ve Lee (2023), Türkiye'de kur ile enflasyonun seyrinin standart iktisat teorisiyle açıklanabildiğini, sonbahar 2021'de kurun da beklendiği gibi davrandığını savunuyor. Kara ve Simsek (2025) ise düşük faiz baskısının enflasyonu, cari açığı ve değer kaybını nasıl beslediğini bir modelle gösteriyor. Bu modelde KKM piyasaları kısmen yatıştırıyor, ama kur riskini kamuya aktarıyor.
+Gürkaynak, Kısacıkoğlu ve Lee (2023), Türkiye'de kur ile enflasyonun seyrinin standart iktisat teorisiyle açıklanabildiğini, sonbahar 2021'de kurun da beklendiği gibi davrandığını savunuyor. Kara ve Simsek (2025) ise düşük faiz baskısının enflasyonu, cari açığı ve değer kaybını nasıl beslediğini bir modelle gösteriyor. Bu modelde KKM piyasaları kısmen yatıştırıyor, ama kur riskini kamuya aktarıyor ve yeni bir kur ve borç krizine açık kapı bırakıyor.
 
 Bu yazının eklediği şey yeni bir bulgu değil, sonucun yönteme ve donör seçimine ne kadar bağlı olduğunu açıkça göstermek.
 

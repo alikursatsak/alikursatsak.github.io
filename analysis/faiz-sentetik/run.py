@@ -50,7 +50,7 @@ def draw(args):
 
 
 def main():
-    r = {"donors": DONORS, "main": {}, "start2018": {}, "placebo": {}, "loo": {}, "fake": {}, "with_argentina": {}}
+    r = {"donors": DONORS, "main": {}, "start2018": {}, "placebo": {}, "loo": {}, "fake": {}, "with_argentina": {}, "march2021": {}}
     for o in ("inflation", "fx"):
         for m in METHODS:
             k = f"{o}/{m}"
@@ -60,6 +60,8 @@ def main():
             r["start2018"][k] = gap(o, m, start="2018-01")[0][REPORT].to_dict()
             ga, rma, wa, _ = gap(o, m, donors=[*DONORS, "AR"])
             r["with_argentina"][k] = {"rmspe": rma, "gap": ga[REPORT].to_dict(), "w_AR": wa["AR"]}
+            # Merkez Bankası başkanı Mart 2021'de görevden alındı: müdahaleyi oradan başlat
+            r["march2021"][k] = gap(o, m, last_pre="2021-02")[0][REPORT].to_dict()
             pl = {}
             for months in (4, 21):
                 q = {c: ratio(o, m, c, months) for c in ["TR", *DONORS]}

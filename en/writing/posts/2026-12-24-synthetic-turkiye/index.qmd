@@ -112,6 +112,8 @@ The tables show the gap between the actual and the synthetic value. The ranges a
 
 **Adding Argentina.** Argentina's inflation was higher than Türkiye's before 2021, so once it joins the pool Türkiye no longer lies outside the donors. The prior error of classic SC falls from 8.9 to 3.0 and the four methods move closer together: the inflation gap is 17–21 points in December 2021 and 55–60 in October 2022. This comes at a price. Argentina's inflation reaches 116% in May 2023, which pulls up synthetic Türkiye's inflation and shrinks the gap to 2–10 points. So Argentina improves the fit for 2021 and 2022, but for 2023 it carries its own crisis into the counterfactual.
 
+**Starting the intervention in March 2021.** Kara & Simsek (2025) write that the dismissal of the central bank governor in March 2021 set the stage for the rate cuts. If so, policy may already have affected the months before September. When I start demeaned SC in March 2021, the inflation gap barely changes: 21 points in December 2021 and 65 in October 2022. The exchange rate gap grows: the dollar is 11% more expensive than in the synthetic in August 2021 and 64% in December. So the exchange rate gaps in the table measure only the part of the policy shift that came after August 2021, not all of it.
+
 ## What do these numbers measure?
 
 1. **Not "if the rate had stayed at 19%" but "if Türkiye had behaved like its peers".** Policy rates rose in all 17 donors between August 2021 and May 2023: from 5.25% to 13.75% in Brazil and from 1.5% to 13% in Hungary. In Türkiye the rate fell from 19% to 8.5%.
@@ -125,7 +127,7 @@ For these reasons I trust the December 2021 figures more than the October 2022 o
 
 I am not the first to ask this question. Tetik & Ciğeroğlu (2026) study the same policy shift with classic synthetic control and annual data. Most of the weight in their synthetic Türkiye comes from Poland (0.68) and Argentina (0.25). They find cumulative inflation in 2021–2023 about 45 points above the synthetic and conclude that the rise was largely policy-induced. Because the data frequency and the measure differ, that number cannot be compared directly with the ones here.
 
-Gürkaynak, Kısacıkoğlu & Lee (2023) argue that standard economic theory explains the path of the lira and inflation in Türkiye, and that the exchange rate behaved as expected in autumn 2021. Kara & Simsek (2025) use a model to show how pressure for low rates feeds inflation, the current account deficit and depreciation. In that model KKM partly calms markets but shifts exchange rate risk to the government.
+Gürkaynak, Kısacıkoğlu & Lee (2023) argue that standard economic theory explains the path of the lira and inflation in Türkiye, and that the exchange rate behaved as expected in autumn 2021. Kara & Simsek (2025) use a model to show how pressure for low rates feeds inflation, the current account deficit and depreciation. In that model KKM partly calms markets, but it shifts exchange rate risk to the government and leaves the country open to new currency and debt crises.
 
 This post does not add a new finding. It shows openly how far the result depends on the method and the choice of donors.
 
