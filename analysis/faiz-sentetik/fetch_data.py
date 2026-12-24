@@ -9,7 +9,7 @@ import pandas as pd
 
 HERE = pathlib.Path(__file__).resolve().parent
 RAW = HERE / "raw"
-COUNTRIES = "TR BR MX ZA CO CL PE HU PL CZ RO IN ID TH PH MY KR IL RU".split()
+COUNTRIES = "TR BR MX ZA CO CL PE HU PL CZ RO IN ID TH PH MY KR IL RU AR".split()
 START = "2013-01"
 
 

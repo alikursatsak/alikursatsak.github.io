@@ -10,7 +10,7 @@ from estimators import METHODS, fit
 
 HERE = pathlib.Path(__file__).resolve().parent
 START, LAST_PRE, END = "2015-01", "2021-08", "2023-05"
-EXCLUDED = {"TR", "RU"}  # Rusya: 2022 savaşı ve yaptırımlar
+EXCLUDED = {"TR", "RU", "AR"}  # Rusya: 2022 savaşı ve yaptırımlar; Arjantin: kendi enflasyon ve kur krizi (ayrıca sınanır)
 REPORT = ["2021-08", "2021-11", "2021-12", "2022-06", "2022-10", "2023-05"]
 
 raw = pd.read_csv(HERE / "panel.csv")
@@ -50,7 +50,7 @@ def draw(args):
 
 
 def main():
-    r = {"donors": DONORS, "main": {}, "start2018": {}, "placebo": {}, "loo": {}, "fake": {}}
+    r = {"donors": DONORS, "main": {}, "start2018": {}, "placebo": {}, "loo": {}, "fake": {}, "with_argentina": {}}
     for o in ("inflation", "fx"):
         for m in METHODS:
             k = f"{o}/{m}"
@@ -58,6 +58,8 @@ def main():
             r["main"][k] = {"rmspe": rm, "gap": g[REPORT].to_dict(),
                             "w": {c: round(v, 3) for c, v in sorted(w.items(), key=lambda t: -abs(t[1])) if abs(v) > .005}}
             r["start2018"][k] = gap(o, m, start="2018-01")[0][REPORT].to_dict()
+            ga, rma, wa, _ = gap(o, m, donors=[*DONORS, "AR"])
+            r["with_argentina"][k] = {"rmspe": rma, "gap": ga[REPORT].to_dict(), "w_AR": wa["AR"]}
             pl = {}
             for months in (4, 21):
                 q = {c: ratio(o, m, c, months) for c in ["TR", *DONORS]}
@@ -85,9 +87,9 @@ def main():
                  for (o, m), q in d.groupby(["o", "m"])}
     (HERE / "results.json").write_text(json.dumps(r, indent=1, default=float))
     months = [t for t in wide["fx"].index if START <= t <= END]
-    cols = ["TR", *DONORS]
-    out = {"months": months, "countries": cols,
-           **{o: np.round(wide[o].loc[months, cols].to_numpy(), 4).tolist() for o in ("inflation", "fx", "policy_rate")}}
+    cols = ["TR", *DONORS, "AR"]
+    out = {"months": months, "countries": cols, "defaults": DONORS,
+           **{o: np.round(wide[o].loc[months, cols].to_numpy(), 4).tolist() for o in ("inflation", "fx")}}
     (HERE.parents[1] / "viz/faiz-sentetik/data/panel.json").write_text(json.dumps(out, separators=(",", ":")))
     return r
 

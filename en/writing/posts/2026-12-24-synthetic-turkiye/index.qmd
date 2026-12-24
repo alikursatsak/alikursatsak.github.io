@@ -47,10 +47,10 @@ Change the method, the donor countries and the intervention date. Your browser r
 
 - **Data:** Monthly consumer price and US dollar exchange rate series from the BIS, January 2015 to May 2023. The sample stops before June 2023, when monetary policy tightened again.
 - **Intervention:** September 2021. The weights use only the 80 months up to August 2021.
-- **Donors:** Brazil, Chile, Colombia, Czechia, Hungary, India, Indonesia, Israel, Malaysia, Mexico, Peru, the Philippines, Poland, Romania, South Africa, South Korea and Thailand. Russia is left out because of the 2022 war and sanctions.
+- **Donors:** Brazil, Chile, Colombia, Czechia, Hungary, India, Indonesia, Israel, Malaysia, Mexico, Peru, the Philippines, Poland, Romania, South Africa, South Korea and Thailand. Russia is left out because of the 2022 war and sanctions. I also leave out Argentina, which was going through its own inflation and currency crisis. Below I test how much that choice changes the result.
 - **Outcomes:** Annual inflation and the dollar exchange rate. For the exchange rate I model monthly percentage changes and then convert them to levels.
 
-Classic synthetic control looks for the mix that comes closest to Türkiye's series before the intervention:
+Classic synthetic control (Abadie, Diamond & Hainmueller 2010) looks for the mix that comes closest to Türkiye's series before the intervention:
 
 $$
 \hat{w} = \arg\min_{w} \sum_{t \le T_0} \Big( y_{t} - \sum_j w_j\, Y_{jt} \Big)^2, \qquad w_j \ge 0,\ \ \sum_j w_j = 1
@@ -58,12 +58,12 @@ $$
 
 ## The first obstacle: Türkiye lies outside the donors
 
-Türkiye's inflation averaged 12.3% between 2015 and August 2021. The highest donor average, Brazil's, was 5.5%. Because the weights stay between zero and one, no mix can reach Türkiye. The classic method finds an "effect" of 11 points in August 2021, before any cut. That gap is misfit, not policy.
+Türkiye's inflation averaged 12.3% between 2015 and August 2021. The highest donor average, Brazil's, was 5.5%. Because the weights stay between zero and one, no mix can reach Türkiye. The classic method finds an "effect" of 11 points in August 2021, before any cut. That gap is misfit, not policy. Abadie, Diamond & Hainmueller (2010) themselves advise against using the method when the fit is poor.
 
 So I use three more methods:
 
 - **Demeaned SC** allows a constant level difference and matches only the movements (Ferman & Pinto 2021).
-- **Synthetic DiD** adds weights for the months before the intervention (Arkhangelsky et al. 2021).
+- **Synthetic DiD** also allows a level difference, spreads the donor weights over more countries and weights the months before the intervention (Arkhangelsky et al. 2021).
 - **Augmented SC** corrects the remaining misfit with a ridge regression (Ben-Michael, Feller & Rothstein 2021).
 
 Demeaning takes only a few lines:
@@ -100,7 +100,7 @@ The tables show the gap between the actual and the synthetic value. The ranges a
 
 **The exchange rate moves first, then inflation.** With demeaned SC, the dollar is 19% more expensive than in the synthetic in November 2021 and 48% in December. The inflation gap only goes from 4.3 points in August to 5.3 in November, and the jump comes in December. That order fits an explanation in which the effect runs through the exchange rate, but it does not prove it.
 
-**The best fit is not the best counterfactual.** Augmented SC tracks the months before the intervention with the smallest error. It does so with weights such as −2.9 on South Korea and +2.5 on Hungary. When donor inflation rises in 2022, those weights send the synthetic series soaring too: in May 2023 synthetic Türkiye has 59% inflation, against an actual 40%. I do not trust this method's inflation results after mid-2022.
+**The best fit is not the best counterfactual.** Augmented SC tracks the months before the intervention with the smallest error. It does so with weights such as −2.9 on South Korea and +2.5 on Hungary. When donor inflation rises in 2022, those weights send the synthetic series soaring too: in May 2023 synthetic Türkiye has 59% inflation, against an actual 40%. Ben-Michael, Feller & Rothstein (2021), who proposed the method, also warn about overfitting when the data are noisy. With the default donor pool, I do not trust this method's inflation results after mid-2022.
 
 ## Tests
 
@@ -110,18 +110,24 @@ The tables show the gap between the actual and the synthetic value. The ranges a
 
 **Leaving out one donor at a time.** With demeaned SC, the October 2022 inflation gap stays between 59 and 66 points.
 
+**Adding Argentina.** Argentina's inflation was higher than Türkiye's before 2021, so once it joins the pool Türkiye no longer lies outside the donors. The prior error of classic SC falls from 8.9 to 3.0 and the four methods move closer together: the inflation gap is 17–21 points in December 2021 and 55–60 in October 2022. This comes at a price. Argentina's inflation reaches 116% in May 2023, which pulls up synthetic Türkiye's inflation and shrinks the gap to 2–10 points. So Argentina improves the fit for 2021 and 2022, but for 2023 it carries its own crisis into the counterfactual.
+
 ## What do these numbers measure?
 
 1. **Not "if the rate had stayed at 19%" but "if Türkiye had behaved like its peers".** Policy rates rose in all 17 donors between August 2021 and May 2023: from 5.25% to 13.75% in Brazil and from 1.5% to 13% in Hungary. In Türkiye the rate fell from 19% to 8.5%.
 2. **A policy package, not a single decision.** The FX-protected deposit scheme (KKM) was [announced on 20 December 2021](https://medyascope.tv/2021/12/21/hazine-ve-maliye-bakanligi-dovize-endeksli-turk-lirasi-mevduat-duzenlemesinin-detaylarini-acikladi/). In later months the effect of interest rates cannot be separated from KKM and other measures. The cleanest window is September to December 2021.
 3. **The war in Ukraine is a shared shock, but not an equal one.** If Türkiye is more sensitive to energy prices than the donors, part of the 2022 gap may come from the war.
-4. **One country, one event.** If another shock specific to Türkiye coincided with the intervention, synthetic control cannot separate it from policy.
+4. **One country, one event.** If another shock specific to Türkiye coincided with the intervention, synthetic control cannot separate it from policy. Ferman & Pinto (2021) show that demeaned SC also stays biased when the intervention is related to unobserved factors that change over time.
 
 For these reasons I trust the December 2021 figures more than the October 2022 ones.
 
 ## Earlier work
 
-I am not the first to ask this question. Tetik & Ciğeroğlu (2026) study the same policy shift with synthetic control and conclude that the rise in inflation was largely policy-induced. Kara & Simsek (2025) explain the period with a model that includes KKM. Gürkaynak, Kısacıkoğlu & Lee (2023) examine the exchange rate and inflation under weak monetary policy. This post does not add a new finding. It shows openly how far the result depends on the method and the choice of donors.
+I am not the first to ask this question. Tetik & Ciğeroğlu (2026) study the same policy shift with classic synthetic control and annual data. Most of the weight in their synthetic Türkiye comes from Poland (0.68) and Argentina (0.25). They find cumulative inflation in 2021–2023 about 45 points above the synthetic and conclude that the rise was largely policy-induced. Because the data frequency and the measure differ, that number cannot be compared directly with the ones here.
+
+Gürkaynak, Kısacıkoğlu & Lee (2023) argue that standard economic theory explains the path of the lira and inflation in Türkiye, and that the exchange rate behaved as expected in autumn 2021. Kara & Simsek (2025) use a model to show how pressure for low rates feeds inflation, the current account deficit and depreciation. In that model KKM partly calms markets but shifts exchange rate risk to the government.
+
+This post does not add a new finding. It shows openly how far the result depends on the method and the choice of donors.
 
 ## References
 

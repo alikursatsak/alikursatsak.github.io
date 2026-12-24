@@ -16,8 +16,8 @@ const T = {
       sdid: 'Seviye farkına izin verir ve öncesindeki aylara da ağırlık verir.',
     },
     dates: { '2021-08': 'Eylül 2021 (gerçek)', '2017-08': 'Eylül 2017 (sahte)', '2020-08': 'Eylül 2020 (sahte)' },
-    all: 'Hepsini seç', random: 'Rastgele seç', donors: (n) => `Donör ülkeler (${n} seçili)`,
-    donorHint: 'Ülkeye tıklayarak havuzdan çıkarın ya da geri ekleyin. Sayı ve çubuk ağırlığı, kesikli çubuk eksi ağırlığı gösterir.',
+    all: 'Varsayılan havuz', random: 'Rastgele seç', donors: (n) => `Donör ülkeler (${n} seçili)`,
+    donorHint: 'Ülkeye tıklayarak havuzdan çıkarın ya da geri ekleyin. Sayı ve çubuk ağırlığı, kesikli çubuk eksi ağırlığı gösterir. Arjantin kendi krizi nedeniyle başta seçili değil; ekleyip farkı görebilirsiniz.',
     table: 'Verileri tablo olarak göster', month: 'Ay', actual: 'Türkiye', synth: 'Sentetik Türkiye', gap: 'Fark', ghosts: 'Plasebo ülkeler',
     level: { inflation: 'Yıllık tüketici enflasyonu, %', fx: (m) => `Bir doların yerel para fiyatı, ${m} = 100` },
     gapCap: { inflation: 'Fark: gerçekleşen eksi sentetik, yüzde puan', fx: 'Fark: dolar sentetiğe göre yüzde kaç daha pahalı' },
@@ -37,8 +37,8 @@ const T = {
       sdid: 'Allows a level difference and also weights the months before the intervention.',
     },
     dates: { '2021-08': 'September 2021 (real)', '2017-08': 'September 2017 (fake)', '2020-08': 'September 2020 (fake)' },
-    all: 'Select all', random: 'Pick at random', donors: (n) => `Donor countries (${n} selected)`,
-    donorHint: 'Click a country to remove it from the pool or add it back. The number and bar show its weight; a dashed bar is a negative weight.',
+    all: 'Default pool', random: 'Pick at random', donors: (n) => `Donor countries (${n} selected)`,
+    donorHint: 'Click a country to remove it from the pool or add it back. The number and bar show its weight; a dashed bar is a negative weight. Argentina starts unselected because of its own crisis; add it to see the difference.',
     table: 'Show the data as a table', month: 'Month', actual: 'Türkiye', synth: 'Synthetic Türkiye', gap: 'Gap', ghosts: 'Placebo countries',
     level: { inflation: 'Annual consumer price inflation, %', fx: (m) => `Local-currency price of one US dollar, ${m} = 100` },
     gapCap: { inflation: 'Gap: actual minus synthetic, percentage points', fx: 'Gap: how much more expensive the dollar is than in the synthetic, %' },
@@ -82,7 +82,7 @@ document.querySelectorAll('[data-t]').forEach((n) => { n.textContent = T[n.datas
 
 const data = await (await fetch('./data/panel.json')).json();
 const ALL = data.countries.slice(1);
-const state = { outcome: 'inflation', method: 'dsc', date: '2021-08', placebo: false, donors: new Set(ALL) };
+const state = { outcome: 'inflation', method: 'dsc', date: '2021-08', placebo: false, donors: new Set(data.defaults) };
 
 function fill(id, options) {
   for (const [v, label] of Object.entries(options)) $(id).append(el('option', { value: v }, label));
@@ -92,10 +92,10 @@ function fill(id, options) {
 fill('outcome', T.outcomes); fill('method', T.methods); fill('date', T.dates);
 $('controls').addEventListener('submit', (e) => e.preventDefault());
 $('placebo').addEventListener('change', () => { state.placebo = $('placebo').checked; update(); });
-$('all').addEventListener('click', () => { state.donors = new Set(ALL); update(); });
+$('all').addEventListener('click', () => { state.donors = new Set(data.defaults); update(); });
 $('random').addEventListener('click', () => {
-  const n = 5 + Math.floor(Math.random() * (ALL.length - 5));
-  state.donors = new Set(ALL.map((c) => [Math.random(), c]).sort((a, b) => a[0] - b[0]).slice(0, n).map((x) => x[1]));
+  const n = 5 + Math.floor(Math.random() * (data.defaults.length - 5));
+  state.donors = new Set(data.defaults.map((c) => [Math.random(), c]).sort((a, b) => a[0] - b[0]).slice(0, n).map((x) => x[1]));
   update();
 });
 

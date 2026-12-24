@@ -47,10 +47,10 @@ Yöntemi, donör ülkeleri ve müdahale tarihini değiştirin. Tahmin her seferi
 
 - **Veri:** BIS'in aylık tüketici fiyatı ve dolar kuru serileri, Ocak 2015 – Mayıs 2023. Seri, para politikasının yeniden sıkılaştığı Haziran 2023'ten önce bitiyor.
 - **Müdahale:** Eylül 2021. Ağırlıklar yalnızca Ağustos 2021'e kadarki 80 ayla hesaplanıyor.
-- **Donörler:** Brezilya, Çekya, Endonezya, Filipinler, Güney Afrika, Güney Kore, Hindistan, İsrail, Kolombiya, Macaristan, Malezya, Meksika, Peru, Polonya, Romanya, Şili ve Tayland. Rusya, 2022'deki savaş ve yaptırımlar nedeniyle havuzda yok.
+- **Donörler:** Brezilya, Çekya, Endonezya, Filipinler, Güney Afrika, Güney Kore, Hindistan, İsrail, Kolombiya, Macaristan, Malezya, Meksika, Peru, Polonya, Romanya, Şili ve Tayland. Rusya, 2022'deki savaş ve yaptırımlar nedeniyle havuzda yok. Arjantin'i de dışarıda bıraktım, çünkü aynı dönemde kendi enflasyon ve kur krizini yaşıyordu. Bu kararın sonucu ne kadar değiştirdiğini aşağıda ayrıca sınıyorum.
 - **Sonuçlar:** Yıllık enflasyon ve dolar kuru. Kurda aylık yüzde değişimi modelliyor, sonra bunu seviyeye çeviriyorum.
 
-Klasik sentetik kontrol, Türkiye'nin müdahale öncesi serisine en yakın karışımı arar:
+Klasik sentetik kontrol (Abadie, Diamond ve Hainmueller 2010), Türkiye'nin müdahale öncesi serisine en yakın karışımı arar:
 
 $$
 \hat{w} = \arg\min_{w} \sum_{t \le T_0} \Big( y_{t} - \sum_j w_j\, Y_{jt} \Big)^2, \qquad w_j \ge 0,\ \ \sum_j w_j = 1
@@ -58,12 +58,12 @@ $$
 
 ## İlk engel: Türkiye donörlerin dışında kalıyor
 
-2015 ile Ağustos 2021 arasında Türkiye'nin ortalama enflasyonu %12,3'tü. Donörlerin en yükseği olan Brezilya'da bu ortalama %5,5. Ağırlıklar sıfır ile bir arasında kaldığı için hiçbir karışım Türkiye'ye ulaşamıyor. Klasik yöntem, daha faiz inmeden, Ağustos 2021'de 11 puanlık bir "etki" buluyor. Bu fark politika etkisi değil, uyumsuzluk.
+2015 ile Ağustos 2021 arasında Türkiye'nin ortalama enflasyonu %12,3'tü. Donörlerin en yükseği olan Brezilya'da bu ortalama %5,5. Ağırlıklar sıfır ile bir arasında kaldığı için hiçbir karışım Türkiye'ye ulaşamıyor. Klasik yöntem, daha faiz inmeden, Ağustos 2021'de 11 puanlık bir "etki" buluyor. Bu fark politika etkisi değil, uyumsuzluk. Abadie, Diamond ve Hainmueller (2010) de uyum kötüyse yöntemin kullanılmasını önermiyor.
 
 Bu yüzden üç yöntem daha kullanıyorum:
 
 - **Ortalamadan arındırılmış SC**, sabit bir seviye farkına izin verir ve yalnızca dalgalanmayı eşleştirir (Ferman ve Pinto 2021).
-- **Sentetik DiD**, buna müdahale öncesi aylar için ağırlıklar ekler (Arkhangelsky vd. 2021).
+- **Sentetik DiD** de seviye farkına izin verir, donör ağırlıklarını daha çok ülkeye yayar ve müdahale öncesi aylara da ağırlık verir (Arkhangelsky vd. 2021).
 - **Genişletilmiş SC**, kalan uyumsuzluğu ridge regresyonuyla düzeltir (Ben-Michael, Feller ve Rothstein 2021).
 
 Ortalamadan arındırma birkaç satırlık bir değişiklik:
@@ -100,7 +100,7 @@ Tablo, gerçekleşen değer ile sentetik değer arasındaki farkı gösteriyor. 
 
 **Önce kur, sonra enflasyon ayrışıyor.** Ortalamadan arındırılmış yöntemde dolar Kasım 2021'de sentetiğe göre %19, Aralık'ta %48 daha pahalı. Enflasyon farkı ise Ağustos'taki 4,3 puandan Kasım'da yalnızca 5,3 puana çıkıyor, asıl sıçrama Aralık'ta geliyor. Bu sıra, etkinin kur üzerinden geçtiği açıklamasıyla uyumlu, ama tek başına onu kanıtlamaz.
 
-**En iyi uyum, en iyi karşı olgu değil.** Genişletilmiş SC müdahale öncesini en küçük hatayla yakalıyor. Bunu Güney Kore'ye −2,9, Macaristan'a +2,5 gibi ağırlıklar vererek yapıyor. Donörlerde enflasyon 2022'de yükselince bu ağırlıklar sentetik seriyi de fırlatıyor: Mayıs 2023'te sentetik Türkiye'nin enflasyonu %59, gerçekleşen ise %40. Bu yöntemin enflasyon için 2022 ortasından sonraki sonuçlarına güvenmiyorum.
+**En iyi uyum, en iyi karşı olgu değil.** Genişletilmiş SC müdahale öncesini en küçük hatayla yakalıyor. Bunu Güney Kore'ye −2,9, Macaristan'a +2,5 gibi ağırlıklar vererek yapıyor. Donörlerde enflasyon 2022'de yükselince bu ağırlıklar sentetik seriyi de fırlatıyor: Mayıs 2023'te sentetik Türkiye'nin enflasyonu %59, gerçekleşen ise %40. Yöntemi öneren Ben-Michael, Feller ve Rothstein (2021) de gürültülü verilerde aşırı uyum riskine dikkat çekiyor. Varsayılan donör havuzuyla, bu yöntemin enflasyon için 2022 ortasından sonraki sonuçlarına güvenmiyorum.
 
 ## Sınamalar
 
@@ -110,18 +110,24 @@ Tablo, gerçekleşen değer ile sentetik değer arasındaki farkı gösteriyor. 
 
 **Donörleri tek tek çıkarma.** Ortalamadan arındırılmış SC'de Ekim 2022 enflasyon farkı 59 ile 66 puan arasında kalıyor.
 
+**Arjantin'i eklemek.** Arjantin'in enflasyonu 2021'den önce Türkiye'ninkinden yüksekti, bu yüzden havuza girince Türkiye artık donörlerin dışında kalmıyor. Klasik SC'nin önceki hatası 8,9'dan 3,0'a iniyor ve dört yöntem birbirine yaklaşıyor: enflasyon farkı Aralık 2021'de 17–21, Ekim 2022'de 55–60 puan. Bunun bir bedeli var. Mayıs 2023'te Arjantin'de enflasyon %116'ya ulaşıyor, sentetik Türkiye'nin enflasyonunu da yükseltiyor ve fark 2–10 puana düşüyor. Yani Arjantin 2021 ve 2022 için uyumu iyileştiriyor, 2023 için ise karşı olguya kendi krizini taşıyor.
+
 ## Bu sayılar neyi ölçüyor?
 
 1. **"Faiz %19'da kalsaydı" değil, "Türkiye benzerleri gibi davransaydı".** Ağustos 2021 ile Mayıs 2023 arasında 17 donörün hepsinde politika faizi yükseldi: Brezilya'da %5,25'ten %13,75'e, Macaristan'da %1,5'ten %13'e. Türkiye'de ise %19'dan %8,5'e indi.
 2. **Tek bir karar değil, bir politika paketi.** Kur Korumalı Mevduat (KKM) [20 Aralık 2021'de](https://medyascope.tv/2021/12/21/hazine-ve-maliye-bakanligi-dovize-endeksli-turk-lirasi-mevduat-duzenlemesinin-detaylarini-acikladi/) açıklandı. Sonraki aylarda faizin etkisi KKM'den ve diğer önlemlerden ayrılamıyor. En temiz pencere Eylül–Aralık 2021.
 3. **Ukrayna savaşı ortak bir şok, ama etkisi eşit değil.** Türkiye enerji fiyatlarına donörlerden daha duyarlıysa, 2022'deki farkın bir kısmı savaştan geliyor olabilir.
-4. **Tek ülke, tek olay.** Müdahale tarihine denk gelen Türkiye'ye özgü başka bir şok varsa, sentetik kontrol onu politikadan ayıramaz.
+4. **Tek ülke, tek olay.** Müdahale tarihine denk gelen Türkiye'ye özgü başka bir şok varsa, sentetik kontrol onu politikadan ayıramaz. Ferman ve Pinto (2021), müdahale zamanla değişen gözlenmeyen etkenlerle ilişkiliyse ortalamadan arındırılmış SC'nin de yanlı kaldığını gösteriyor.
 
 Bu yüzden Aralık 2021 rakamlarına, Ekim 2022 rakamlarından daha çok güveniyorum.
 
 ## Önceki çalışmalar
 
-Bu soruyu ilk soran ben değilim. Tetik ve Ciğeroğlu (2026) aynı politika değişikliğini sentetik kontrolle inceliyor ve enflasyon artışının büyük ölçüde politikadan kaynaklandığı sonucuna varıyor. Kara ve Simsek (2025) dönemi KKM'yi de içeren bir modelle açıklıyor. Gürkaynak, Kısacıkoğlu ve Lee (2023) zayıf para politikası altında kur ile enflasyon ilişkisini ele alıyor. Bu yazının eklediği şey yeni bir bulgu değil, sonucun yönteme ve donör seçimine ne kadar bağlı olduğunu açıkça göstermek.
+Bu soruyu ilk soran ben değilim. Tetik ve Ciğeroğlu (2026) aynı politika değişikliğini klasik sentetik kontrol ve yıllık veriyle inceliyor. Sentetik Türkiye'lerinin ağırlığı çoğunlukla Polonya (0,68) ve Arjantin'den (0,25) geliyor. 2021–2023 döneminde birikimli enflasyonu sentetiğe göre yaklaşık 45 puan yüksek buluyorlar ve artışın büyük ölçüde politikadan kaynaklandığı sonucuna varıyorlar. Veri sıklığı ve ölçü farklı olduğu için bu sayı buradakilerle doğrudan karşılaştırılamaz.
+
+Gürkaynak, Kısacıkoğlu ve Lee (2023), Türkiye'de kur ile enflasyonun seyrinin standart iktisat teorisiyle açıklanabildiğini, sonbahar 2021'de kurun da beklendiği gibi davrandığını savunuyor. Kara ve Simsek (2025) ise düşük faiz baskısının enflasyonu, cari açığı ve değer kaybını nasıl beslediğini bir modelle gösteriyor. Bu modelde KKM piyasaları kısmen yatıştırıyor, ama kur riskini kamuya aktarıyor.
+
+Bu yazının eklediği şey yeni bir bulgu değil, sonucun yönteme ve donör seçimine ne kadar bağlı olduğunu açıkça göstermek.
 
 ## Kaynaklar
 
