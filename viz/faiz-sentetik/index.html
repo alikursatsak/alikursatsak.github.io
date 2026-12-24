@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sentetik Türkiye</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main id="app">
+    <form class="controls" id="controls">
+      <label><span data-t="outcome"></span><select id="outcome"></select></label>
+      <label><span data-t="method"></span><select id="method"></select></label>
+      <label><span data-t="date"></span><select id="date"></select></label>
+      <label class="check"><input type="checkbox" id="placebo"><span data-t="placebo"></span></label>
+    </form>
+    <p class="hint" id="method-hint"></p>
+    <dl class="stats" id="stats" aria-live="polite"></dl>
+    <figure>
+      <figcaption id="cap-level"></figcaption>
+      <div class="legend" id="legend"></div>
+      <div class="chart" id="chart-level"></div>
+    </figure>
+    <figure>
+      <figcaption id="cap-gap"></figcaption>
+      <div class="chart" id="chart-gap"></div>
+    </figure>
+    <section class="donors">
+      <div class="donors-head">
+        <h2 id="donor-title"></h2>
+        <span>
+          <button type="button" id="all" data-t="all"></button>
+          <button type="button" id="random" data-t="random"></button>
+        </span>
+      </div>
+      <p class="hint" data-t="donorHint"></p>
+      <div class="chips" id="chips"></div>
+    </section>
+    <details><summary data-t="table"></summary><div class="table-wrap"><table id="table"></table></div></details>
+    <p class="hint" data-t="source"></p>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
