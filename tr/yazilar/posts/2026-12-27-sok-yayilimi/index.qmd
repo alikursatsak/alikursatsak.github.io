@@ -1,0 +1,101 @@
+---
+title: "Enerji zammı sepete hangi kapıdan girer?"
+date: 2026-12-27
+description: "Ham petrol, gaz ve kömür %10 pahalanırsa ne olur? Şokun 64 ürün grubu arasında yayılışını TÜİK'in 2023 girdi-çıktı tablosuyla izleyin."
+categories: [üretim ağları, enerji ekonomisi]
+toc: false
+format:
+  html:
+    html-math-method: mathml
+---
+
+Kimse marketten ham petrol almaz. Yine de petrol, gaz ve kömür pahalandığında market fişi uzar, çünkü bu girdiler rafineriden elektriğe, elektrikten çimentoya, oradan inşaata ve kiraya geçer. Aşağıdaki grafik bu yolu Türkiye'nin 2023 girdi-çıktı tablosu üzerinde gösteriyor. Cümledeki ürünü, artışı ve kaynağı değiştirebilir, şoku istediğiniz sektörden başlatabilirsiniz.
+
+::: {.column-page}
+```{=html}
+<div class="viz-embed viz-auto">
+  <iframe id="sok" src="../../../../viz/sok-yayilimi/?lang=tr&theme=light" title="Şok ekonomide nasıl yayılır? Etkileşimli grafik" loading="lazy"></iframe>
+</div>
+<p class="viz-fullscreen"><a href="../../../../viz/sok-yayilimi/?lang=tr" target="_blank" rel="noopener">Tam ekranda aç ↗</a></p>
+<script>
+(function () {
+  var frame = document.getElementById('sok');
+  function send() {
+    var dark = document.body.classList.contains('quarto-dark');
+    frame.contentWindow.postMessage({ type: 'set-theme', theme: dark ? 'dark' : 'light' }, window.location.origin);
+  }
+  frame.addEventListener('load', send);
+  new MutationObserver(send).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  window.addEventListener('message', function (e) {
+    if (e.source !== frame.contentWindow || !e.data) return;
+    if (e.data.type === 'viz-height') { frame.parentElement.style.height = (e.data.height + 2) + 'px'; send(); }
+  });
+})();
+</script>
+```
+:::
+
+## Yüz liralık sepette otuz dört kuruş
+
+Ham petrol, gaz, kömür ve öteki madenler %10 pahalanır ve herkes bunu fiyatına yansıtırsa, ortalama hanehalkı sepetinin maliyeti %0,34 artar. Bu artışın yalnızca 0,03 puanı, yani onda birinden azı, hanelerin bu ürünleri doğrudan satın almasından gelir. Gerisi başka ürünlerin içinde gelir.
+
+İlk kapı dardır. İthal edilen ham petrol, gaz, kömür ve madenlerin ara girdi olarak kullanılan kısmının %86'sını iki alıcı alır: rafineriler ile elektrik ve gaz dağıtımı. Fiyat artışı rafine petrolde %6,4'e, elektrik ve gazda %3,7'ye ulaşır. Elektrik ve gazdaki artışın yarısından fazlası ikinci elden gelir, çünkü sektör kendi içinde de alışveriş yapar: üreticinin sattığı elektriği dağıtıcı satın alır.
+
+Bu iki sektörden sonra zam dağılır ve küçülür. Cam, çimento ve seramik %1,5, ana metaller %1,1, inşaat %0,7 pahalanır. Sepetteki artışın üçte birinden azı ilk turun sonunda, onda dokuza yakını dördüncü turun sonunda ortaya çıkmış olur.
+
+İhracat fiyatları ise ortalama %0,73 artar. Bu, sepetteki artışın iki katından fazladır, çünkü ihracatta sanayi ürünlerinin payı daha yüksektir.
+
+## Aynı zam, başka kapılar
+
+Şokun nereden başladığı, sepete nasıl ulaştığını değiştirir. Aşağıdaki satırların hepsinde artış %10.
+
+::: {style="overflow-x: auto; margin-bottom: 1.75rem;"}
+| Pahalanan ürün | Sepet, % | Doğrudan, puan | Başka ürünlerden, puan | İhracat, % |
+|:--|--:|--:|--:|--:|
+| Ham petrol, gaz, kömür ve madenler | 0,34 | 0,03 | 0,31 | 0,73 |
+| Rafine petrol ürünleri | 0,33 | 0,09 | 0,23 | 0,70 |
+| Elektrik ve gaz dağıtımı | 0,49 | 0,20 | 0,29 | 0,35 |
+| Ana metaller | 0,19 | 0,00 | 0,19 | 1,37 |
+| Tarım ve hayvancılık | 1,10 | 0,56 | 0,54 | 0,55 |
+| Gıda ve içecek | 1,42 | 1,24 | 0,19 | 0,65 |
+
+: {tbl-colwidths="[36,14,15,21,14]"}
+:::
+
+Yuvarlama nedeniyle parçaların toplamı sepetten 0,01 farklı çıkabilir. Metal uçtaki örnektir: haneler neredeyse hiç ana metal almaz, ama otomobil, beyaz eşya ve konut üzerinden zammın tamamını dolaylı olarak öder. Gıdada durum tersinedir, artışın çoğu doğrudan kasada görülür.
+
+Elektrik ve gazda ilk sıradaki sektör şaşırtıcı: gayrimenkul hizmetleri, %2,1. Tabloya göre bu sektörün her 100 liralık üretiminde yaklaşık 20 lira elektrik ve gaz var. Bunun ne kadarı gerçekten tüketim, ne kadarı kayıt biçimi, tablodan anlaşılmıyor.
+
+## Hesap
+
+Arkada Leontief'in fiyat modeli var. $j$ ürününün fiyatındaki yüzde artış, girdilerindeki artışların maliyet paylarıyla ağırlıklı toplamıdır:
+
+$$
+\Delta p_j = \sum_i a_{ij}\, \Delta p_i + \sum_i b_{ij}\, \Delta p^{\text{ithal}}_i
+$$
+
+Burada $a_{ij}$ ve $b_{ij}$, $j$ ürününün bir liralık üretiminde kullanılan yurt içi ve ithal $i$ girdisidir. Şokun başladığı ürünün fiyatı sabitlenir, geri kalan 63 fiyat birlikte çözülür. Grafikteki turlar aynı denklemi adım adım uygular: her üretici, bir önceki turda pahalanan girdilerini kendi fiyatına ekler. "Doğrudan" pay ilk turda, "başka ürünler üzerinden" gelen pay sonraki turlarda oluşur. Turların takvimde karşılığı yoktur, bir tur bir ay da olabilir bir yıl da.
+
+Hane sepeti, vergiler dahil 2023 tüketim harcamasıdır. Vergilerin lira olarak değişmediğini varsaydım. KDV gibi oransal vergiler etkiyi biraz büyütür.
+
+## Bu bir enflasyon tahmini değil
+
+Model tek bir soruya cevap veriyor: üretim teknolojisi, ücretler ve kârlar olduğu gibi kalsa, maliyet artışı aritmetik olarak nereye giderdi? Gerçekte firmalar zammı kârlarından karşılayabilir ya da fazlasını yansıtabilir, pahalı girdiden vazgeçebilir, devlet elektrik ve gaz tarifelerini tutabilir.
+
+Varsayımların en önemlisi ücret ve kârlarla ilgili. Berument ve Taşçı (2002), aynı tür modeli Türkiye'nin 1990 tablosuyla kurup ham petrole %20 zam yapıyor. Gelirler sabitken genel fiyat düzeyi %1,44, ücret ve öteki gelirler fiyatlara tam endekslenince on tur sonunda %7,13 artıyor. Buradaki sayılar ilk duruma karşılık geliyor. Ücretler ve kârlar da zammın peşinden giderse etki büyür.
+
+İki kısıt da veriden geliyor. TÜİK'in tablosunda ham petrol, gaz ve kömür metal cevherleriyle aynı satırda, bu yüzden onları ayıramıyorum. Ayrıca model doğrusal: %50'lik zam, %10'luk zammın tam beş katı etki yapıyor. Baqaee ve Farhi (2019), girdilerin birbirinin yerini zor tuttuğu ekonomilerde büyük şoklarda bu oranın bozulduğunu gösteriyor.
+
+## Kimler çalıştı?
+
+Weber, Lara Jauregui, Teixeira ve Nassif Pires (2024) aynı yaklaşımla ABD için "sistemik önemdeki fiyatları" arıyor. Buldukları dört gruptan biri enerji. Orhan, Mert Coşkun ve Demirel (2026) Türkiye'de sektörlerin elektrik ve madencilik maliyet şoklarına duyarlılığını karşılaştırıyor. Chronopoulos ve arkadaşları (2026) ise firma verisiyle, ticaret ağında enerjiye daha bağımlı firmaların küresel enerji şoklarından sonra enflasyon beklentilerini daha çok değiştirdiğini gösteriyor. Bu yazı yeni bir bulgu öne sürmüyor, bilinen bir modeli elle oynanabilir hale getiriyor.
+
+## Kaynaklar
+
+- Baqaee, D. R. ve Farhi, E. (2019). The macroeconomic impact of microeconomic shocks: Beyond Hulten's theorem. *Econometrica*, 87(4), 1155–1203. [doi](https://doi.org/10.3982/ecta15202)
+- Berument, H. ve Taşçı, H. (2002). Inflationary effect of crude oil prices in Turkey. *Physica A*, 316(1–4), 568–580. [doi](https://doi.org/10.1016/s0378-4371(02)01025-7)
+- Chronopoulos, D., Gül, S., Kazdal, A., Wilson, J. O. S. ve Yılmaz, M. H. (2026). When global energy costs travel: Domestic trade network channel to firm-level inflation expectations. *Economia Internazionale / International Economics*, 79(4), 557–584. [doi](https://doi.org/10.65644/eiie.079.04.0557)
+- Orhan, Ö., Mert Coşkun, O. ve Demirel, Y. (2026). A matrix-algebraic framework and pairwise asymmetry multiplier for quantifying shock propagation in complex production networks. *Axioms*, 15(11), 832. [doi](https://doi.org/10.3390/axioms15110832)
+- Weber, I. M., Lara Jauregui, J., Teixeira, L. ve Nassif Pires, L. (2024). Inflation in times of overlapping emergencies: Systemically significant prices from an input–output perspective. *Industrial and Corporate Change*, 33(2), 297–341. [doi](https://doi.org/10.1093/icc/dtad080)
+
+*Veri:* TÜİK, Arz ve Kullanım Tabloları, Girdi-Çıktı Tabloları, 2023 (yurt içi üretim ve ithalat tabloları, temel fiyatlarla, 64 ürün grubu).

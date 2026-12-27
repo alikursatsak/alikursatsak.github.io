@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Şok ekonomide nasıl yayılır?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@700;800&family=Sofia+Sans+Semi+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main id="app">
+    <form class="ask" id="ask"></form>
+    <p class="answer" id="answer" aria-live="polite"></p>
+
+    <figure>
+      <figcaption><b data-t="roundsLabel"></b> <span data-t="roundsSub"></span></figcaption>
+      <div class="bar">
+        <div class="rounds" id="rounds" role="group"></div>
+        <button type="button" id="play"></button>
+      </div>
+    </figure>
+
+    <figure>
+      <figcaption><b data-t="mapTitle"></b> <span id="map-sub"></span></figcaption>
+      <div class="chart" id="map"></div>
+    </figure>
+
+    <figure>
+      <figcaption><b data-t="listTitle"></b> <span id="list-sub"></span></figcaption>
+      <ol class="ledger" id="ledger"></ol>
+      <button type="button" class="link" id="more"></button>
+    </figure>
+
+    <p class="source" data-t="source"></p>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

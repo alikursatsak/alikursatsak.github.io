@@ -1,0 +1,101 @@
+---
+title: "How an energy shock gets into the shopping basket"
+date: 2026-12-27
+description: "What happens if crude oil, gas and coal cost 10% more? Follow the shock through 64 product groups in Türkiye's 2023 input-output table."
+categories: [production networks, energy economics]
+toc: false
+format:
+  html:
+    html-math-method: mathml
+---
+
+Nobody buys crude oil at the supermarket. Yet when oil, gas and coal cost more, so does the weekly shop, because they pass from the refinery to the power plant, from electricity to cement, and from there to construction and rents. The chart below follows that path through Türkiye's 2023 input-output table. Change the product, the increase and the origin in the sentence, and start the shock in any sector you like.
+
+::: {.column-page}
+```{=html}
+<div class="viz-embed viz-auto">
+  <iframe id="sok" src="../../../../viz/sok-yayilimi/?lang=en&theme=light" title="How a shock spreads through the economy: interactive chart" loading="lazy"></iframe>
+</div>
+<p class="viz-fullscreen"><a href="../../../../viz/sok-yayilimi/?lang=en" target="_blank" rel="noopener">Open full screen ↗</a></p>
+<script>
+(function () {
+  var frame = document.getElementById('sok');
+  function send() {
+    var dark = document.body.classList.contains('quarto-dark');
+    frame.contentWindow.postMessage({ type: 'set-theme', theme: dark ? 'dark' : 'light' }, window.location.origin);
+  }
+  frame.addEventListener('load', send);
+  new MutationObserver(send).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  window.addEventListener('message', function (e) {
+    if (e.source !== frame.contentWindow || !e.data) return;
+    if (e.data.type === 'viz-height') { frame.parentElement.style.height = (e.data.height + 2) + 'px'; send(); }
+  });
+})();
+</script>
+```
+:::
+
+## Thirty-four kuruş on a hundred-lira basket
+
+If crude oil, gas, coal and other minerals cost 10% more and everyone passes it on, the average household basket costs 0.34% more. Only 0.03 points of that, less than a tenth, come from households buying these products themselves. The rest arrives inside other products.
+
+The first door is narrow. Of the imported crude oil, gas, coal and minerals used as intermediate inputs, 86% go to two buyers: refineries, and electricity and gas supply. The price rise reaches 6.4% in refined petroleum and 3.7% in electricity and gas. More than half of the rise in electricity and gas comes second-hand, because the sector also trades with itself: distributors buy the power that generators sell.
+
+After these two sectors the increase fans out and shrinks. Glass, cement and ceramics cost 1.5% more, basic metals 1.1%, construction 0.7%. Less than a third of the rise in the basket has shown up by the end of the first round, and close to nine-tenths by the end of the fourth.
+
+Export prices rise by 0.73% on average, more than twice as much as the basket, because industrial goods weigh more in exports.
+
+## Same increase, other doors
+
+Where a shock starts changes how it reaches the basket. Every row below is a 10% increase.
+
+::: {style="overflow-x: auto; margin-bottom: 1.75rem;"}
+| Product that costs more | Basket, % | Direct, points | Through other products, points | Exports, % |
+|:--|--:|--:|--:|--:|
+| Crude oil, gas, coal and mining | 0.34 | 0.03 | 0.31 | 0.73 |
+| Refined petroleum | 0.33 | 0.09 | 0.23 | 0.70 |
+| Electricity and gas supply | 0.49 | 0.20 | 0.29 | 0.35 |
+| Basic metals | 0.19 | 0.00 | 0.19 | 1.37 |
+| Agriculture | 1.10 | 0.56 | 0.54 | 0.55 |
+| Food and beverages | 1.42 | 1.24 | 0.19 | 0.65 |
+
+: {tbl-colwidths="[36,14,15,21,14]"}
+:::
+
+Because of rounding, the parts can differ from the basket by 0.01. Metals are the extreme case: households buy almost no basic metals, but they pay for the whole increase indirectly, through cars, appliances and housing. Food is the opposite, with most of the rise visible at the till.
+
+For electricity and gas, the sector at the top of the list is a surprise: real estate services, at 2.1%. According to the table, about 20 lira of every 100 lira of this sector's output is electricity and gas. The table does not say how much of that is actual use and how much is a matter of recording.
+
+## The arithmetic
+
+Behind the chart is Leontief's price model. The percentage increase in the price of product $j$ is the sum of the increases in its inputs, weighted by their cost shares:
+
+$$
+\Delta p_j = \sum_i a_{ij}\, \Delta p_i + \sum_i b_{ij}\, \Delta p^{\text{imp}}_i
+$$
+
+Here $a_{ij}$ and $b_{ij}$ are the domestic and imported input $i$ used in one lira's worth of product $j$. The price of the product where the shock starts is held fixed, and the other 63 prices are solved together. The rounds in the chart apply the same equation step by step: each producer adds the previous round's input price increases to its own price. The "direct" part arises in the first round, and the part "through other products" in later ones. Rounds have no counterpart in the calendar. One could be a month or a year.
+
+The household basket is consumption spending in 2023, taxes included. I assume that taxes do not change in lira. Proportional taxes such as VAT would make the effect somewhat larger.
+
+## This is not an inflation forecast
+
+The model answers one question: if production technology, wages and profits stayed as they are, where would a cost increase go as a matter of arithmetic? In reality firms can absorb the increase in their profits or pass on more than all of it, they can switch away from the dearer input, and the state can hold down electricity and gas tariffs.
+
+The assumption that matters most concerns wages and profits. Berument and Taşçı (2002) build the same kind of model on Türkiye's 1990 table and raise the price of crude oil by 20%. With incomes fixed, the general price level rises 1.44%. With wages and other incomes fully indexed to prices, it rises 7.13% after ten rounds. The numbers here correspond to the first case. If wages and profits chase the increase, the effect grows.
+
+Two more limits come from the data. TurkStat's table puts crude oil, gas and coal in the same row as metal ores, so I cannot separate them. And the model is linear: a 50% increase has exactly five times the effect of a 10% increase. Baqaee and Farhi (2019) show that this proportionality breaks down for large shocks when inputs are hard to substitute for one another.
+
+## Who has worked on this?
+
+Weber, Lara Jauregui, Teixeira and Nassif Pires (2024) use the same approach to look for "systemically significant prices" in the United States. Energy is one of the four groups they find. Orhan, Mert Coşkun and Demirel (2026) compare how exposed Turkish sectors are to electricity and mining cost shocks. Chronopoulos and co-authors (2026) use firm-level data to show that Turkish firms with more energy-dependent trade networks revise their inflation expectations more after global energy shocks. This post claims no new finding. It turns a well-known model into something you can play with.
+
+## References
+
+- Baqaee, D. R., & Farhi, E. (2019). The macroeconomic impact of microeconomic shocks: Beyond Hulten's theorem. *Econometrica*, 87(4), 1155–1203. [doi](https://doi.org/10.3982/ecta15202)
+- Berument, H., & Taşçı, H. (2002). Inflationary effect of crude oil prices in Turkey. *Physica A*, 316(1–4), 568–580. [doi](https://doi.org/10.1016/s0378-4371(02)01025-7)
+- Chronopoulos, D., Gül, S., Kazdal, A., Wilson, J. O. S., & Yılmaz, M. H. (2026). When global energy costs travel: Domestic trade network channel to firm-level inflation expectations. *Economia Internazionale / International Economics*, 79(4), 557–584. [doi](https://doi.org/10.65644/eiie.079.04.0557)
+- Orhan, Ö., Mert Coşkun, O., & Demirel, Y. (2026). A matrix-algebraic framework and pairwise asymmetry multiplier for quantifying shock propagation in complex production networks. *Axioms*, 15(11), 832. [doi](https://doi.org/10.3390/axioms15110832)
+- Weber, I. M., Lara Jauregui, J., Teixeira, L., & Nassif Pires, L. (2024). Inflation in times of overlapping emergencies: Systemically significant prices from an input–output perspective. *Industrial and Corporate Change*, 33(2), 297–341. [doi](https://doi.org/10.1093/icc/dtad080)
+
+*Data:* TurkStat, Supply and Use Tables, Input-Output Tables, 2023 (domestic and import tables, basic prices, 64 product groups).
