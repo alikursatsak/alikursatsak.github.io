@@ -1,4 +1,4 @@
-import { spread, household } from './model.js';
+import { ALL, spread, household, imported } from './model.js';
 
 const params = new URLSearchParams(location.search);
 const LANG = params.get('lang') === 'en' ? 'en' : 'tr';
@@ -10,10 +10,13 @@ const T = {
   tr: {
     title: 'Şok ekonomide nasıl yayılır?',
     ask: (src, prod, size) => [src, ' ', prod, ' ', size, ' pahalanırsa'],
-    sources: { all: 'Yerli ve ithal', imp: 'Yalnızca ithal' }, product: 'Ürün', size: 'Artış', origin: 'Kaynak',
+    sources: { all: 'Yerli ve ithal', imp: 'Yalnızca ithal' }, everything: 'Bütün ithalat',
+    presets: ['Şunları deneyin: ', { B: 'ham petrol, gaz ve kömür', D35: 'elektrik ve gaz', M: 'kur şoku (bütün ithalat)' }], product: 'Ürün', size: 'Artış', origin: 'Kaynak',
     answer: (v) => `hanehalkı sepeti ${v} pahalanır.`,
     split: (d, v) => [`${d} puanı `, ['k-direct', 'doğrudan'], ` o ürünü satın almaktan, ${v} puanı `, ['k-via', 'başka ürünlerin'], ' maliyeti üzerinden gelir.'],
     exports: (v) => ` İhracat fiyatlarındaki artış: ${v}.`,
+    fxSplit: (d, v) => [`${d} puanı `, ['k-direct', 'doğrudan'], ` ithal mal satın almaktan, ${v} puanı `, ['k-via', 'yerli ürünlerin'], ' maliyeti üzerinden gelir.'],
+    fxExports: (v) => ` İhraç ürünlerinin maliyeti lira olarak ${v} artar.`, fxLabel: 'İthalat', imp: (t) => `ithal ${t.toLocaleLowerCase('tr')}`,
     none: 'Bu üründen neredeyse hiç ithalat yok, o yüzden etki de yok denecek kadar az.',
     start: 'Şok', end: 'Son', round: (n) => `${n}. tur`, play: 'Oynat', stop: 'Durdur', roundsLabel: 'Hanehalkı sepetindeki artış, tur tur', roundsSub: 'Her turda üreticiler, bir önceki turda pahalanan girdilerini fiyatlarına yansıtır.',
     mapTitle: 'Zam kime ulaşıyor?', mapSub: { start: 'Şok anı.', end: 'Yayılma tamamlandığında fiyat artışı, %.', n: (n) => `${n}. turdan sonra fiyat artışı, %.` },
@@ -27,10 +30,13 @@ const T = {
   en: {
     title: 'How does a shock spread through the economy?',
     ask: (src, prod, size) => ['If the price of ', src, ' ', prod, ' rises ', size],
-    sources: { all: 'domestic and imported', imp: 'only imported' }, product: 'Product', size: 'Increase', origin: 'Origin',
+    sources: { all: 'domestic and imported', imp: 'only imported' }, everything: 'all imports',
+    presets: ['Try: ', { B: 'crude oil, gas and coal', D35: 'electricity and gas', M: 'an exchange-rate shock (all imports)' }], product: 'Product', size: 'Increase', origin: 'Origin',
     answer: (v) => `the household basket costs ${v} more.`,
     split: (d, v) => [`${d} points come from buying it `, ['k-direct', 'directly'], ` and ${v} points through the cost of `, ['k-via', 'other products'], '.'],
     exports: (v) => ` Export prices rise by ${v}.`,
+    fxSplit: (d, v) => [`${d} points come from buying imported goods `, ['k-direct', 'directly'], ` and ${v} points through the cost of `, ['k-via', 'domestic products'], '.'],
+    fxExports: (v) => ` Exported goods cost ${v} more to make, in lira.`, fxLabel: 'Imports', imp: (t) => `imported ${t.toLowerCase()}`,
     none: 'Türkiye imports almost none of this product, so there is next to no effect.',
     start: 'Shock', end: 'End', round: (n) => `Round ${n}`, play: 'Play', stop: 'Stop', roundsLabel: 'Rise in the household basket, round by round', roundsSub: 'In each round, producers pass on the input price increases of the round before.',
     mapTitle: 'Who does the increase reach?', mapSub: { start: 'The moment of the shock.', end: 'Price increase once the shock has fully spread, %.', n: (n) => `Price increase after round ${n}, %.` },
@@ -71,16 +77,17 @@ const D = await (await fetch('./data/io2023.json')).json();
 const names = D[LANG], n = names.length;
 const known = (v, list, d) => (list.includes(v) ? v : d);
 const state = {
-  k: Math.max(0, D.codes.indexOf(known(params.get('k'), D.codes, 'B'))),
+  k: params.get('k') === 'M' ? ALL : D.codes.indexOf(known(params.get('k'), D.codes, 'B')),
   size: 10, source: known(params.get('source'), ['all', 'imp'], 'all'), round: ROUNDS + 1, all: false,
 };
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let M; // seçili şokun sonuçları
+const source = () => (state.k === ALL ? 'imp' : state.source); // kur şoku yalnızca ithalatı etkiler
 
 function solve() {
-  const { k, size: s, source } = state, all = source === 'all';
-  const path = spread(D.A, D.B, k, s, source, ROUNDS), end = path.at(-1);
-  const direct = end.map((_, j) => D.B[k][j] * s + (all ? D.A[k][j] * s : 0));
+  const { k, size: s } = state, all = source() === 'all', m = imported(D.B, k);
+  const path = spread(D.A, D.B, k, s, source(), ROUNDS), end = path.at(-1);
+  const direct = end.map((_, j) => m[j] * s + (all ? D.A[k][j] * s : 0));
   // j'nin zammı hangi tedarikçiden geliyor? Şokun kendisi -1 ile gösterilir.
   const links = [];
   for (let j = 0; j < n; j++) {
@@ -89,7 +96,7 @@ function solve() {
     for (let i = 0; i < n; i++) if (i !== j && !(all && i === k)) links.push({ i, j, v: D.A[i][j] * end[i] });
   }
   links.sort((a, b) => b.v - a.v);
-  M = { path, end, direct, links, basket: path.map((p) => household(p, k, s, D.hd, D.hi, source)),
+  M = { path, end, direct, links, basket: path.map((p) => household(p, k, s, D.hd, D.hi, source())),
     ranked: end.map((_, j) => j).filter((j) => !(all && j === k)).sort((a, b) => end[b] - end[a]) };
 }
 
@@ -104,14 +111,20 @@ function picker(id, label, options, value, on) {
 const byName = names.map((t, i) => [i, t]).sort((a, b) => a[1].localeCompare(b[1], LANG));
 $('ask').append(...T.ask(
   picker('source', T.origin, Object.entries(T.sources), state.source, (v) => { state.source = v; }),
-  picker('product', T.product, byName, state.k, (v) => { state.k = Number(v); }),
+  picker('product', T.product, [[ALL, T.everything], ...byName], state.k, (v) => { state.k = Number(v); }),
   picker('size', T.size, [5, 10, 20, 50, 100].map((v) => [v, pct(v, (x) => num(x, 0))]), state.size, (v) => { state.size = Number(v); }),
 ));
+const [lead, presets] = T.presets;
+$('presets').append(lead, ...Object.entries(presets).flatMap(([code, t], i) => {
+  const b = el('button', { type: 'button', class: 'link' }, t);
+  b.addEventListener('click', () => { state.k = code === 'M' ? ALL : D.codes.indexOf(code); $('product').value = state.k; start(); });
+  return i ? [', ', b] : [b];
+}));
 $('ask').addEventListener('submit', (e) => e.preventDefault());
 
 // --- Harita: satırlar sektör grupları, yatay konum fiyat artışı -----------------
 let G; // çizim geometrisi
-const isSource = (j) => state.source === 'all' && j === state.k;
+const isSource = (j) => source() === 'all' && j === state.k;
 const color = (j) => (isSource(j) ? 'var(--ink)' : M.end[j] < 0.005 * state.size ? 'var(--idle)' : M.direct[j] >= M.end[j] / 2 ? 'var(--direct)' : 'var(--via)');
 
 function drawMap() {
@@ -152,7 +165,7 @@ function drawMap() {
     s.append(svg('text', { class: 'row name', x: left + 8, y: yy + 15 }, T.groups[g]));
   });
 
-  const src = { x: W - 24, y: isSource(state.k) ? y[state.k] : mid(D.group[state.k]) };
+  const src = { x: W - 24, y: state.k === ALL ? top + 2.5 * rowH : isSource(state.k) ? y[state.k] : mid(D.group[state.k]) };
   const shown = M.links.filter((l) => l.v > 0.004 * state.size).slice(0, small ? 26 : 44)
     .map((l) => ({ ...l, el: svg('path', { fill: 'none', stroke: l.i < 0 ? 'var(--direct)' : 'var(--via)', 'stroke-width': Math.max(0.8, 9 * Math.sqrt(l.v / state.size)), 'stroke-linecap': 'round' }) }));
   s.append(svg('g', { 'pointer-events': 'none' }, ...shown.map((l) => l.el)));
@@ -170,6 +183,7 @@ function drawMap() {
   const q = 11;
   s.append(svg('rect', { x: src.x - q, y: src.y - q, width: 2 * q, height: 2 * q, fill: 'var(--ink)', 'pointer-events': 'none' }));
   s.append(svg('text', { class: 'name', x: W, y: src.y - q - 6, 'text-anchor': 'end', 'font-weight': 700 }, `+${pct(state.size, (v) => num(v, 0))}`));
+  if (state.k === ALL) s.append(svg('text', { class: 'name', x: W, y: src.y + q + 17, 'text-anchor': 'end' }, T.fxLabel));
   if (isSource(state.k)) dots[state.k].setAttribute('visibility', 'hidden');
 
   // Etiketler: en çok etkilenenler, yer varsa
@@ -178,7 +192,7 @@ function drawMap() {
   const t = el('div', { class: 'tip', hidden: '' });
   box.replaceChildren(s, t);
   const taken = [...GROUPS.map((g, i) => ({ x: left, y: top + i * rowH, w: T.groups[g].length * 7.4 + 8, h: 19 })),
-    { x: W - 52, y: src.y - 34, w: 52, h: 48 }];
+    { x: W - 52, y: src.y - 34, w: 52, h: 66 }];
   const names_ = [];
   for (const j of M.ranked.slice(0, small ? 9 : 16)) {
     if (M.end[j] < 0.005 * state.size || names_.length >= (small ? 6 : 11)) break;
@@ -220,9 +234,13 @@ function paint(p, prev, first) {
 function tip(j) {
   const t = G.tip;
   if (j === null) { t.hidden = true; return; }
-  const p = M.end[j], from = M.links.filter((l) => l.j === j).slice(0, 3).map((l) => names[l.i < 0 ? state.k : l.i]);
+  const p = M.end[j], s = state.size;
+  // Kur şokunda "ithalat" tek kalem değil: hangi ithal girdiler olduğu ayrı ayrı sayılır
+  const from = (state.k === ALL
+    ? names.flatMap((t, i) => [{ t: T.imp(t), v: D.B[i][j] * s }, { t, v: i === j ? 0 : D.A[i][j] * M.end[i] }]).sort((a, b) => b.v - a.v)
+    : M.links.filter((l) => l.j === j).map((l) => ({ t: names[l.i < 0 ? state.k : l.i] }))).slice(0, 3).map((l) => l.t);
   t.replaceChildren(el('b', {}, names[j]), ...(isSource(j) ? [T.shocked] : [
-    `+${pct(p)}: ${num(M.direct[j])} ${T.direct}, ${num(p - M.direct[j])} ${T.via}. `, `${T.from}${[...new Set(from)].join(', ')}.`]));
+    `+${pct(p)}: ${num(M.direct[j])} ${T.direct}, ${num(p - M.direct[j])} ${T.via}. `, `${T.from}${[...new Set(from)].join('; ')}.`]));
   t.hidden = false;
   const x = Number(G.dots[j].getAttribute('cx')), w = t.offsetWidth, h = t.offsetHeight, yy = G.y[j] - G.R(j) - h - 8;
   t.style.left = `${Math.min(Math.max(0, x - w / 2), G.W - w)}px`;
@@ -296,8 +314,9 @@ function start(animate = true) {
   halt();
   solve();
   const h = M.basket.at(-1), exp = M.end.reduce((a, v, j) => a + v * D.ex[j], 0);
-  const tiny = h.total < 0.001 * state.size && state.source === 'imp';
-  $('answer').replaceChildren(T.answer(pct(h.total, num)), el('small', {}, ...(tiny ? [T.none] : [...rich(T.split(num(h.direct), num(h.total - h.direct))), T.exports(pct(exp, num))])));
+  const fx = state.k === ALL, tiny = h.total < 0.001 * state.size && source() === 'imp';
+  $('source').parentElement.hidden = fx;
+  $('answer').replaceChildren(T.answer(pct(h.total, num)), el('small', {}, ...(tiny ? [T.none] : [...rich((fx ? T.fxSplit : T.split)(num(h.direct), num(h.total - h.direct))), (fx ? T.fxExports : T.exports)(pct(exp, num))])));
   drawRounds(); drawMap(); drawList();
   if (animate && !calm) play(); else show(ROUNDS + 1);
 }

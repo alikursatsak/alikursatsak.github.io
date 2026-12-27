@@ -23,6 +23,9 @@ button, select { font: inherit; color: inherit; background: none; border: 0; bor
 .ask option { font: 400 16px system-ui, sans-serif; color: var(--ink); background: var(--bg); }
 .answer { font-weight: 800; margin-top: 6px; }
 .answer small { display: block; font: 400 18px/1.4 "Sofia Sans Semi Condensed", "Arial Narrow", sans-serif; letter-spacing: 0; margin-top: 8px; }
+[hidden] { display: none !important; }
+.presets { color: var(--muted); margin: 10px 0 0; }
+.presets .link { color: var(--ink); min-height: 32px; }
 /* Renk anahtarı: kelimenin altındaki kalın çizgi */
 .k-direct, .k-via { font-weight: 700; color: var(--ink); text-decoration: underline .2em; text-underline-offset: .16em; text-decoration-skip-ink: none; }
 .k-direct { text-decoration-color: var(--direct); } .k-via { text-decoration-color: var(--via); }

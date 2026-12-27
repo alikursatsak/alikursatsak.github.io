@@ -66,6 +66,14 @@ Yuvarlama nedeniyle parçaların toplamı sepetten 0,01 farklı çıkabilir. Met
 
 Elektrik ve gazda ilk sıradaki sektör şaşırtıcı: gayrimenkul hizmetleri, %2,1. Tabloya göre bu sektörün her 100 liralık üretiminde yaklaşık 20 lira elektrik ve gaz var. Bunun ne kadarı gerçekten tüketim, ne kadarı kayıt biçimi, tablodan anlaşılmıyor.
 
+## Peki ya kur?
+
+Döviz %10 pahalanır ve bu artış ithal malların lira fiyatına olduğu gibi yansırsa, tek bir kapı değil hepsi birden açılır. Grafikte "kur şoku" bağlantısı bunu gösteriyor. Hanehalkı sepetinin maliyeti %2,11 artıyor: 0,77 puanı ithal malları doğrudan satın almaktan, 1,34 puanı ithal girdiyle üretilen yerli ürünlerden.
+
+Artışın dörtte birinden azı enerjiden geliyor. En büyük kalemler ithal ham petrol, gaz, kömür ve madenler (0,27 puan), kimyasallar (0,23), otomotiv (0,22) ve rafine petrol ürünleri (0,20). Yerli üretimde en çok rafine petrol (%6,4), ana metaller (%5,1) ve kimyasallar (%4,6) pahalanıyor. İhraç edilen ürünlerin lira maliyeti de %2,75 artıyor, yani döviz pahalanınca ihracatçının kazandığı fiyat avantajının dörtte birinden fazlası ithal girdiye geri gidiyor.
+
+Bu hesap, kurdaki artışın yaklaşık beşte birinin fiyatlara geçtiği anlamına geliyor. Merkez Bankası iktisatçıları Kara, Öğünç, Özmen ve Sarıkaya (2017) bir yıllık birikimli geçişi ortalama %15 civarında veriyor ve bu oranın ekonominin canlı olduğu dönemlerde %25'e ulaştığını, soğuduğu dönemlerde %10'un altına inebildiğini yazıyor. İki sayı aynı şeyi ölçmüyor. Buradaki yalnızca maliyet aritmetiği. Gerçekte firmalar artışın bir kısmını üstlenebilir ya da beklentiler ve döviz borcu yüzünden daha fazlasını yansıtabilir. Ertuğ, Özlü, Özmen ve Yüncüler (2020) Türkiye'de kur geçişkenliğini genellikle ithal girdi payından yüksek buluyor.
+
 ## Hesap
 
 Arkada Leontief'in fiyat modeli var. $j$ ürününün fiyatındaki yüzde artış, girdilerindeki artışların maliyet paylarıyla ağırlıklı toplamıdır:
@@ -74,7 +82,7 @@ $$
 \Delta p_j = \sum_i a_{ij}\, \Delta p_i + \sum_i b_{ij}\, \Delta p^{\text{ithal}}_i
 $$
 
-Burada $a_{ij}$ ve $b_{ij}$, $j$ ürününün bir liralık üretiminde kullanılan yurt içi ve ithal $i$ girdisidir. Şokun başladığı ürünün fiyatı sabitlenir, geri kalan 63 fiyat birlikte çözülür. Grafikteki turlar aynı denklemi adım adım uygular: her üretici, bir önceki turda pahalanan girdilerini kendi fiyatına ekler. "Doğrudan" pay ilk turda, "başka ürünler üzerinden" gelen pay sonraki turlarda oluşur. Turların takvimde karşılığı yoktur, bir tur bir ay da olabilir bir yıl da.
+Burada $a_{ij}$ ve $b_{ij}$, $j$ ürününün bir liralık üretiminde kullanılan yurt içi ve ithal $i$ girdisidir. Şokun başladığı ürünün fiyatı sabitlenir, geri kalan 63 fiyat birlikte çözülür. Yalnızca ithalat pahalandığında, kur şoku dahil, yerli fiyatların 64'ü de çözülür. Grafikteki turlar aynı denklemi adım adım uygular: her üretici, bir önceki turda pahalanan girdilerini kendi fiyatına ekler. "Doğrudan" pay ilk turda, "başka ürünler üzerinden" gelen pay sonraki turlarda oluşur. Turların takvimde karşılığı yoktur, bir tur bir ay da olabilir bir yıl da.
 
 Hane sepeti, vergiler dahil 2023 tüketim harcamasıdır. Vergilerin lira olarak değişmediğini varsaydım. KDV gibi oransal vergiler etkiyi biraz büyütür.
 
@@ -95,6 +103,8 @@ Weber, Lara Jauregui, Teixeira ve Nassif Pires (2024) aynı yaklaşımla ABD iç
 - Baqaee, D. R. ve Farhi, E. (2019). The macroeconomic impact of microeconomic shocks: Beyond Hulten's theorem. *Econometrica*, 87(4), 1155–1203. [doi](https://doi.org/10.3982/ecta15202)
 - Berument, H. ve Taşçı, H. (2002). Inflationary effect of crude oil prices in Turkey. *Physica A*, 316(1–4), 568–580. [doi](https://doi.org/10.1016/s0378-4371(02)01025-7)
 - Chronopoulos, D., Gül, S., Kazdal, A., Wilson, J. O. S. ve Yılmaz, M. H. (2026). When global energy costs travel: Domestic trade network channel to firm-level inflation expectations. *Economia Internazionale / International Economics*, 79(4), 557–584. [doi](https://doi.org/10.65644/eiie.079.04.0557)
+- Ertuğ, D., Özlü, P., Özmen, M. U. ve Yüncüler, Ç. (2020). The role of imported inputs in pass-through dynamics. TCMB Çalışma Tebliği 20/03. [bağlantı](https://ideas.repec.org/p/tcb/wpaper/2003.html)
+- Kara, A. H., Öğünç, F., Özmen, M. U. ve Sarıkaya, Ç. (2017). Kurdan enflasyona geçiş. *Merkezin Güncesi*, 20 Ocak. [bağlantı](https://www.tcmb.gov.tr/wps/wcm/connect/blog/tr/main+menu/analizler/kurdan_enflasyona_gecis)
 - Orhan, Ö., Mert Coşkun, O. ve Demirel, Y. (2026). A matrix-algebraic framework and pairwise asymmetry multiplier for quantifying shock propagation in complex production networks. *Axioms*, 15(11), 832. [doi](https://doi.org/10.3390/axioms15110832)
 - Weber, I. M., Lara Jauregui, J., Teixeira, L. ve Nassif Pires, L. (2024). Inflation in times of overlapping emergencies: Systemically significant prices from an input–output perspective. *Industrial and Corporate Change*, 33(2), 297–341. [doi](https://doi.org/10.1093/icc/dtad080)
 

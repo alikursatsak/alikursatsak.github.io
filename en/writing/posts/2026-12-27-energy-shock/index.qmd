@@ -66,6 +66,14 @@ Because of rounding, the parts can differ from the basket by 0.01. Metals are th
 
 For electricity and gas, the sector at the top of the list is a surprise: real estate services, at 2.1%. According to the table, about 20 lira of every 100 lira of this sector's output is electricity and gas. The table does not say how much of that is actual use and how much is a matter of recording.
 
+## And the exchange rate?
+
+If foreign currency gets 10% dearer and the increase passes fully into the lira price of imports, every door opens at once. The "exchange-rate shock" link in the chart shows this. The household basket costs 2.11% more: 0.77 points from buying imported goods directly, and 1.34 points from domestic products made with imported inputs.
+
+Less than a quarter of the rise comes from energy. The largest items are imported crude oil, gas, coal and minerals (0.27 points), chemicals (0.23), motor vehicles (0.22) and refined petroleum (0.20). Among domestic products, refined petroleum (6.4%), basic metals (5.1%) and chemicals (4.6%) rise the most. Exported goods also cost 2.75% more to make in lira, so more than a quarter of the price advantage that exporters gain from dearer foreign currency goes back into imported inputs.
+
+In this calculation about a fifth of the exchange-rate increase reaches prices. The central bank economists Kara, Öğünç, Özmen and Sarıkaya (2017) put the cumulative pass-through after one year at about 15% on average. They write that it reaches 25% when the economy is running hot and can fall below 10% when it cools. The two numbers do not measure the same thing. Mine is cost arithmetic alone. In reality firms may absorb part of the increase, or pass on more because of expectations and foreign-currency debt. Ertuğ, Özlü, Özmen and Yüncüler (2020) find that exchange-rate pass-through in Türkiye is generally higher than the share of imported inputs.
+
 ## The arithmetic
 
 Behind the chart is Leontief's price model. The percentage increase in the price of product $j$ is the sum of the increases in its inputs, weighted by their cost shares:
@@ -74,7 +82,7 @@ $$
 \Delta p_j = \sum_i a_{ij}\, \Delta p_i + \sum_i b_{ij}\, \Delta p^{\text{imp}}_i
 $$
 
-Here $a_{ij}$ and $b_{ij}$ are the domestic and imported input $i$ used in one lira's worth of product $j$. The price of the product where the shock starts is held fixed, and the other 63 prices are solved together. The rounds in the chart apply the same equation step by step: each producer adds the previous round's input price increases to its own price. The "direct" part arises in the first round, and the part "through other products" in later ones. Rounds have no counterpart in the calendar. One could be a month or a year.
+Here $a_{ij}$ and $b_{ij}$ are the domestic and imported input $i$ used in one lira's worth of product $j$. The price of the product where the shock starts is held fixed, and the other 63 prices are solved together. When only imports get dearer, including in the exchange-rate shock, all 64 domestic prices are solved. The rounds in the chart apply the same equation step by step: each producer adds the previous round's input price increases to its own price. The "direct" part arises in the first round, and the part "through other products" in later ones. Rounds have no counterpart in the calendar. One could be a month or a year.
 
 The household basket is consumption spending in 2023, taxes included. I assume that taxes do not change in lira. Proportional taxes such as VAT would make the effect somewhat larger.
 
@@ -95,6 +103,8 @@ Weber, Lara Jauregui, Teixeira and Nassif Pires (2024) use the same approach to 
 - Baqaee, D. R., & Farhi, E. (2019). The macroeconomic impact of microeconomic shocks: Beyond Hulten's theorem. *Econometrica*, 87(4), 1155–1203. [doi](https://doi.org/10.3982/ecta15202)
 - Berument, H., & Taşçı, H. (2002). Inflationary effect of crude oil prices in Turkey. *Physica A*, 316(1–4), 568–580. [doi](https://doi.org/10.1016/s0378-4371(02)01025-7)
 - Chronopoulos, D., Gül, S., Kazdal, A., Wilson, J. O. S., & Yılmaz, M. H. (2026). When global energy costs travel: Domestic trade network channel to firm-level inflation expectations. *Economia Internazionale / International Economics*, 79(4), 557–584. [doi](https://doi.org/10.65644/eiie.079.04.0557)
+- Ertuğ, D., Özlü, P., Özmen, M. U., & Yüncüler, Ç. (2020). The role of imported inputs in pass-through dynamics. CBRT Working Paper 20/03. [link](https://ideas.repec.org/p/tcb/wpaper/2003.html)
+- Kara, A. H., Öğünç, F., Özmen, M. U., & Sarıkaya, Ç. (2017). Kurdan enflasyona geçiş [Pass-through from the exchange rate to inflation]. *Merkezin Güncesi*, 20 January. [link](https://www.tcmb.gov.tr/wps/wcm/connect/blog/tr/main+menu/analizler/kurdan_enflasyona_gecis)
 - Orhan, Ö., Mert Coşkun, O., & Demirel, Y. (2026). A matrix-algebraic framework and pairwise asymmetry multiplier for quantifying shock propagation in complex production networks. *Axioms*, 15(11), 832. [doi](https://doi.org/10.3390/axioms15110832)
 - Weber, I. M., Lara Jauregui, J., Teixeira, L., & Nassif Pires, L. (2024). Inflation in times of overlapping emergencies: Systemically significant prices from an input–output perspective. *Industrial and Corporate Change*, 33(2), 297–341. [doi](https://doi.org/10.1093/icc/dtad080)
 

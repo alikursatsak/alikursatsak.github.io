@@ -2,7 +2,7 @@
 import json, pathlib
 import numpy as np
 import xlrd
-from model import shock, rounds, household
+from model import ALL, shock, rounds, household
 from names import NAMES
 
 here = pathlib.Path(__file__).resolve().parent
@@ -63,6 +63,14 @@ for src in ("all", "imp"):
                 "household": h, "direct": own, "export": ex @ p,
                 "by_round": [household(r, k, 10, hd, hi, src)[0] for r in R],
                 "top": {codes[j]: [round(p[j], 3), round(d[j], 3)] for j in top}}
+p, d = shock(A, B, ALL, 10, "imp")
+h, own = household(p, ALL, 10, hd, hi, "imp")
+by_import = [household(shock(A, B, k, 10, "imp")[0], k, 10, hd, hi, "imp")[0] for k in range(N)]
+res["all_imports"] = {
+    "household": h, "direct": own, "export": ex @ p,
+    "by_round": [household(r, ALL, 10, hd, hi, "imp")[0] for r in rounds(A, B, ALL, 10, "imp")],
+    "top": {codes[j]: [round(p[j], 3), round(d[j], 3)] for j in np.argsort(-p)[:10]},
+    "household_by_imported_product": {codes[k]: round(by_import[k], 3) for k in np.argsort(by_import)[::-1][:10]}}
 res["ranking"].sort(key=lambda r: -r[1])
 (here / "results.json").write_text(json.dumps(res, ensure_ascii=False, indent=1))
 print(out.stat().st_size // 1024, "KB")
