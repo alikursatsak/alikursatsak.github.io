@@ -1,0 +1,120 @@
+---
+title: "Every effect is positive, the estimate is negative"
+date: 2026-12-30
+description: "Why does the classic difference-in-differences regression go wrong when a policy reaches districts in different years? Draw the effects yourself and watch the estimate break."
+categories: [causal inference, econometrics]
+toc: false
+format:
+  html:
+    html-math-method: mathml
+---
+
+Imagine a job-training programme. It starts in year four in some districts, in year eight in others, and in year twelve in the rest. How much did it raise employment? For a long time one regression answered this kind of question: district and year fixed effects, plus a variable for "has the programme started". It is known as TWFE, two-way fixed effects. Below you can fool this regression. Change the choices in the sentence, or drag the circles and draw the effects yourself.
+
+::: {.column-page}
+```{=html}
+<div class="viz-embed viz-auto">
+  <iframe id="fark" src="../../../../viz/fark-simulatoru/?lang=en&theme=light" title="Where difference-in-differences goes wrong: interactive chart" loading="lazy"></iframe>
+</div>
+<p class="viz-fullscreen"><a href="../../../../viz/fark-simulatoru/?lang=en" target="_blank" rel="noopener">Open full screen ↗</a></p>
+<script>
+(function () {
+  var frame = document.getElementById('fark');
+  function send() {
+    var dark = document.body.classList.contains('quarto-dark');
+    frame.contentWindow.postMessage({ type: 'set-theme', theme: dark ? 'dark' : 'light' }, window.location.origin);
+  }
+  frame.addEventListener('load', send);
+  new MutationObserver(send).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  window.addEventListener('message', function (e) {
+    if (e.source !== frame.contentWindow || !e.data) return;
+    if (e.data.type === 'viz-height') { frame.parentElement.style.height = (e.data.height + 2) + 'px'; send(); }
+  });
+})();
+</script>
+```
+:::
+
+## When the control group is in the programme
+
+With two groups and two periods, difference-in-differences is simple: take the change in the group that joins and subtract the change in the group that does not. When a programme rolls out in waves, TWFE no longer makes a single comparison. Goodman-Bacon (2021) showed that the coefficient is a weighted average of all possible two-group comparisons. The four groups here produce nine of them.
+
+Six are reasonable. In the other three, a wave that joins later is compared with a wave that is already in the programme. Borusyak, Jaravel and Spiess (2024) call these "forbidden comparisons". If the effect of the programme grows over the years, the early wave is still rising. TWFE mistakes that rise for the normal course of events and subtracts it from the gains of the newcomers.
+
+In the opening scenario the effect grows by half a point every year, and the true average is 2.6 points. TWFE finds 1.1. Comparing the third wave with the first gives −1.8 points, although the programme's effect on the third wave is never negative in any year.
+
+## Not only the forbidden comparisons
+
+If we threw out the forbidden comparisons and averaged the remaining six, the result would be 2.0, still not 2.6. The regression does not set its weights by how many districts spend how many years in the programme. It gives more weight to groups that start in the middle of the period.
+
+De Chaisemartin and D'Haultfœuille (2020) look at the same problem from another side: TWFE is a weighted sum of the effects in every group and year, and these weights can be negative. In this design the weights on the last four years of the first wave are negative. If the effect in those years were one point larger, the TWFE estimate would be 0.13 points smaller. The better the programme worked, the lower the estimate would be.
+
+Taken far enough, this flips the sign. When the effect grows every year, is stronger in the first wave, and every district eventually joins, TWFE finds −0.7 points. Every single effect is positive.
+
+::: {style="overflow-x: auto; margin-bottom: 1.75rem;"}
+| Scenario | True effect | TWFE | Callaway–Sant'Anna |
+|:--|--:|--:|--:|
+| Constant effect, same in every wave | 3.0 | 3.0 | 3.0 |
+| Constant effect, stronger in the first wave | 3.6 | 2.9 | 3.6 |
+| Effect grows every year | 2.6 | 1.1 | 2.6 |
+| Effect fades over time | 1.7 | 2.7 | 1.7 |
+| Grows, stronger in the first wave, every district joins | 3.4 | −0.7 | 2.8 |
+| Constant effect, but trends are not parallel | 3.0 | 3.6 | 4.2 |
+
+: {tbl-colwidths="[46,16,14,24]"}
+:::
+
+The numbers are percentage points of the employment rate, in expectation and without noise. The error has no fixed direction: TWFE finds too little when the effect grows and too much when it fades.
+
+## What do Callaway and Sant'Anna do?
+
+Callaway and Sant'Anna (2021) do not start from a single coefficient. They compute a separate effect for every wave $g$ and every year $t$, and compare only with districts that have not joined by that year:
+
+$$
+\text{ATT}(g,t) = \left(\bar{Y}_{g,t} - \bar{Y}_{g,g-1}\right) - \left(\bar{Y}_{C,t} - \bar{Y}_{C,g-1}\right)
+$$
+
+Here $g$ is the year the wave starts and $C$ is the set of districts still outside the programme in year $t$. These effects are then averaged, with weights chosen by the researcher and not by the regression. In the chart I give every district-year in the programme the same weight.
+
+## It is not free
+
+The method has three costs, and all three can be seen in the chart.
+
+The first is precision. If the effect is constant and the same everywhere, TWFE gets the average right and varies less. In this design the standard deviation of the Callaway–Sant'Anna estimates is 0.47, against 0.25 for TWFE.
+
+The second is coverage. If every district eventually joins, nobody is left to compare with in the final years. The method can then estimate only 12 of the 24 wave-years. That is why the table shows 2.8 and not 3.4: the true average of the part that can be estimated is 2.8.
+
+The third, and the most important, is the assumption. Both methods assume that the groups would have moved in parallel without the programme. If the early districts were growing faster anyway, both are wrong. In the last row of the table the error of Callaway–Sant'Anna is larger than that of TWFE. A new estimator does not repair a bad comparison group. Rambachan and Roth (2023) offer tools for testing how far parallel trends can fail before a result falls apart.
+
+## How much does it matter in practice?
+
+It depends on the field. Baker, Larcker and Wang (2022) re-examine published results in finance and accounting with the newer estimators, and find that in many cases the estimates or inferences differ substantially. Chiu, Lan, Liu and Xu (2026) see a calmer picture in 49 political science studies: the newer estimators give qualitatively similar but more variable results, but many of the studies show little support for parallel trends or have low statistical power. For a place to start, the practitioner's guide by Baker, Callaway, Cunningham, Goodman-Bacon and Sant'Anna (2026) is a good one.
+
+On your own data, a few lines are enough:
+
+```r
+library(fixest); library(bacondecomp); library(did)
+
+# d: id, year, y, treat (0/1), g (start year, 0 if never)
+feols(y ~ treat | id + year, d)                          # TWFE
+bacon(y ~ treat, d, id_var = "id", time_var = "year")    # the parts of TWFE
+
+gt <- att_gt("y", "year", "id", "g", data = d,
+             control_group = "notyettreated")            # Callaway–Sant'Anna
+aggte(gt, type = "simple", na.rm = TRUE)
+```
+
+This post claims no new finding. Similar simulators exist, for example [Cannon Cloud's app](https://cannoncloud.github.io/shiny-app) and [Carlos Mendez's interactive lab](https://carlos-mendez.rbind.io/post/r_did/web_app/). What this one adds is that you can draw the effects by hand and see each comparison inside the estimate. I checked the calculations in the chart against the R packages fixest, bacondecomp and did in twelve scenarios, and the results are the same.
+
+## References
+
+- Baker, A., Callaway, B., Cunningham, S., Goodman-Bacon, A., & Sant’Anna, P. H. C. (2026). Difference-in-differences designs: A practitioner's guide. *Journal of Economic Literature*, 64(2), 498–557. [doi](https://doi.org/10.1257/jel.20251650)
+- Baker, A. C., Larcker, D. F., & Wang, C. C. Y. (2022). How much should we trust staggered difference-in-differences estimates? *Journal of Financial Economics*, 144(2), 370–395. [doi](https://doi.org/10.1016/j.jfineco.2022.01.004)
+- Borusyak, K., Jaravel, X., & Spiess, J. (2024). Revisiting event-study designs: Robust and efficient estimation. *Review of Economic Studies*, 91(6), 3253–3285. [doi](https://doi.org/10.1093/restud/rdae007)
+- Callaway, B., & Sant’Anna, P. H. C. (2021). Difference-in-differences with multiple time periods. *Journal of Econometrics*, 225(2), 200–230. [doi](https://doi.org/10.1016/j.jeconom.2020.12.001)
+- Chiu, A., Lan, X., Liu, Z., & Xu, Y. (2026). Causal panel analysis under parallel trends: Lessons from a large reanalysis study. *American Political Science Review*, 120(1), 245–266. [doi](https://doi.org/10.1017/s0003055425000243)
+- de Chaisemartin, C., & D’Haultfœuille, X. (2020). Two-way fixed effects estimators with heterogeneous treatment effects. *American Economic Review*, 110(9), 2964–2996. [doi](https://doi.org/10.1257/aer.20181169)
+- Goodman-Bacon, A. (2021). Difference-in-differences with variation in treatment timing. *Journal of Econometrics*, 225(2), 254–277. [doi](https://doi.org/10.1016/j.jeconom.2021.03.014)
+- Rambachan, A., & Roth, J. (2023). A more credible approach to parallel trends. *Review of Economic Studies*, 90(5), 2555–2591. [doi](https://doi.org/10.1093/restud/rdad018)
+
+*Data:* Made up. Three waves and one group that never joins, 30 districts per group, 15 years.

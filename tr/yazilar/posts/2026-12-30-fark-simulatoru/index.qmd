@@ -1,0 +1,120 @@
+---
+title: "Bütün etkiler artı, tahmin eksi"
+date: 2026-12-30
+description: "Bir politika ilçelere farklı yıllarda ulaşırsa klasik fark-içinde-farklar regresyonu neden yanılır? Etkileri kendiniz çizin, tahminin nasıl bozulduğunu izleyin."
+categories: [nedensel çıkarım, ekonometri]
+toc: false
+format:
+  html:
+    html-math-method: mathml
+---
+
+Bir meslek eğitimi programı düşünün. Bazı ilçelerde dördüncü yılda, bazılarında sekizinci, bazılarında on ikinci yılda başlıyor. Program istihdamı ne kadar artırdı? Bu soruya uzun süre tek bir regresyonla cevap verildi: ilçe ve yıl sabit etkileri, bir de "program başladı mı" değişkeni. Kısa adı TWFE (iki yönlü sabit etkiler). Aşağıda bu regresyonu kandırabilirsiniz. Cümledeki seçimleri değiştirin ya da yuvarlakları sürükleyip etkileri kendiniz çizin.
+
+::: {.column-page}
+```{=html}
+<div class="viz-embed viz-auto">
+  <iframe id="fark" src="../../../../viz/fark-simulatoru/?lang=tr&theme=light" title="Fark-içinde-farklar nerede yanılır? Etkileşimli grafik" loading="lazy"></iframe>
+</div>
+<p class="viz-fullscreen"><a href="../../../../viz/fark-simulatoru/?lang=tr" target="_blank" rel="noopener">Tam ekranda aç ↗</a></p>
+<script>
+(function () {
+  var frame = document.getElementById('fark');
+  function send() {
+    var dark = document.body.classList.contains('quarto-dark');
+    frame.contentWindow.postMessage({ type: 'set-theme', theme: dark ? 'dark' : 'light' }, window.location.origin);
+  }
+  frame.addEventListener('load', send);
+  new MutationObserver(send).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  window.addEventListener('message', function (e) {
+    if (e.source !== frame.contentWindow || !e.data) return;
+    if (e.data.type === 'viz-height') { frame.parentElement.style.height = (e.data.height + 2) + 'px'; send(); }
+  });
+})();
+</script>
+```
+:::
+
+## Kontrol grubu programdaysa
+
+İki grup ve iki dönem olduğunda fark-içinde-farklar basittir: programa giren grubun değişiminden girmeyenin değişimi çıkarılır. Program dalga dalga yayıldığında ise TWFE tek bir karşılaştırma yapmaz. Goodman-Bacon (2021), katsayının mümkün olan bütün ikili karşılaştırmaların ağırlıklı ortalaması olduğunu gösterdi. Buradaki dört grupla dokuz karşılaştırma çıkıyor.
+
+Bunların altısı makul. Üçünde ise sonradan başlayan dalga, zaten programda olan bir dalgayla karşılaştırılıyor. Borusyak, Jaravel ve Spiess (2024) bunlara "yasak karşılaştırma" diyor. Programın etkisi yıllar içinde büyüyorsa erken başlayan dalga hâlâ yükselmektedir. TWFE bu yükselişi olağan gidişat sanıp yeni başlayanların kazancından düşer.
+
+Açılıştaki senaryoda etki her yıl yarım puan büyüyor ve gerçek ortalama 2,6 puan. TWFE 1,1 buluyor. Üçüncü dalganın birinciyle karşılaştırması −1,8 puan veriyor, oysa üçüncü dalgada programın etkisi hiçbir yıl eksi değil.
+
+## Yalnızca yasak karşılaştırmalar değil
+
+Yasak karşılaştırmaları atıp kalan altısının ortalamasını alsaydık sonuç 2,0 olurdu, yine 2,6 değil. Çünkü regresyon ağırlıkları, kaç ilçenin kaç yıl programda kaldığına bakarak dağıtmaz. Dönemin ortasında başlayan gruplara daha çok ağırlık verir.
+
+De Chaisemartin ve D'Haultfœuille (2020) aynı soruna başka bir yerden bakıyor: TWFE, her grubun her yıldaki etkisinin ağırlıklı toplamıdır ve bu ağırlıklar eksi olabilir. Buradaki düzende birinci dalganın son dört yılının ağırlığı eksi. O yıllardaki etki birer puan daha büyük olsaydı, TWFE tahmini 0,13 puan küçülürdü. Program daha iyi çalıştıkça tahmin düşerdi.
+
+Bunun ucu işaretin dönmesine varıyor. Etki her yıl büyüyor, ilk dalgada daha güçlü ve bütün ilçeler sonunda programa giriyorsa, TWFE −0,7 puan buluyor. Etkilerin hepsi artı.
+
+::: {style="overflow-x: auto; margin-bottom: 1.75rem;"}
+| Senaryo | Gerçek etki | TWFE | Callaway–Sant'Anna |
+|:--|--:|--:|--:|
+| Etki sabit, her dalgada aynı | 3,0 | 3,0 | 3,0 |
+| Etki sabit, ilk dalgada güçlü | 3,6 | 2,9 | 3,6 |
+| Etki her yıl büyüyor | 2,6 | 1,1 | 2,6 |
+| Etki zamanla sönüyor | 1,7 | 2,7 | 1,7 |
+| Büyüyor, ilk dalgada güçlü, programsız ilçe yok | 3,4 | −0,7 | 2,8 |
+| Etki sabit, ama eğilimler paralel değil | 3,0 | 3,6 | 4,2 |
+
+: {tbl-colwidths="[46,16,14,24]"}
+:::
+
+Sayılar istihdam oranında puan ve gürültüsüz beklenen değerler. Hatanın yönü sabit değil: büyüyen etkide TWFE eksik, sönen etkide fazla buluyor.
+
+## Callaway ve Sant'Anna ne yapıyor?
+
+Callaway ve Sant'Anna (2021) tek katsayıdan başlamıyor. Her dalga $g$ ve her yıl $t$ için ayrı bir etki hesaplıyor, karşılaştırmaya da yalnızca o yıl henüz programda olmayanları alıyor:
+
+$$
+\text{ATT}(g,t) = \left(\bar{Y}_{g,t} - \bar{Y}_{g,g-1}\right) - \left(\bar{Y}_{C,t} - \bar{Y}_{C,g-1}\right)
+$$
+
+Burada $g$ dalganın başladığı yıl, $C$ ise $t$ yılında hâlâ programa girmemiş ilçeler. Sonra bu etkilerin ortalaması alınıyor, ağırlıkları da regresyon değil araştırmacı seçiyor. Grafikte programdaki her ilçe-yıla eşit ağırlık verdim.
+
+## Bedava değil
+
+Yöntemin üç bedeli var, üçü de grafikte görülebiliyor.
+
+Birincisi kesinlik. Etki sabit ve her yerde aynıysa TWFE doğru ortalamayı bulur ve daha az oynar. Buradaki düzende Callaway–Sant'Anna tahminlerinin standart sapması 0,47, TWFE'ninki 0,25.
+
+İkincisi kapsam. Her ilçe sonunda programa giriyorsa son yıllarda karşılaştıracak kimse kalmaz. Yöntem o zaman 24 dalga-yılın yalnızca 12'sini hesaplayabiliyor. Tablodaki 2,8 bu yüzden 3,4 değil: hesaplanabilen kısmın gerçek ortalaması 2,8.
+
+Üçüncüsü ve en önemlisi varsayım. İki yöntem de program olmasaydı grupların paralel gideceğini varsayar. Erken başlayan ilçeler zaten daha hızlı büyüyorsa ikisi de yanılır. Tablonun son satırında Callaway–Sant'Anna'nın hatası TWFE'ninkinden büyük. Yeni tahminci kötü karşılaştırma grubunu düzeltmez. Rambachan ve Roth (2023), paralelliğin ne kadar bozulması halinde sonucun ayakta kalacağını sınamak için araçlar sunuyor.
+
+## Uygulamada ne kadar önemli?
+
+Cevap alana göre değişiyor. Baker, Larcker ve Wang (2022) finans ve muhasebede yayımlanmış sonuçları yeni tahmincilerle yeniden hesaplıyor ve birçok durumda tahminlerin ya da çıkarımların belirgin biçimde değiştiğini buluyor. Chiu, Lan, Liu ve Xu (2026) siyaset biliminden 49 çalışmada daha sakin bir tablo görüyor: yeni tahminciler nitelikçe benzer ama daha oynak sonuçlar veriyor, ancak birçok çalışmada paralel eğilim zayıf destekleniyor ve istatistiksel güç düşük. Nereden başlayacağını arayanlar için Baker, Callaway, Cunningham, Goodman-Bacon ve Sant'Anna'nın (2026) uygulama rehberi iyi bir adres.
+
+Kendi verinizde birkaç satır yeterli:
+
+```r
+library(fixest); library(bacondecomp); library(did)
+
+# d: id, year, y, treat (0/1), g (başlangıç yılı, hiç girmeyene 0)
+feols(y ~ treat | id + year, d)                          # TWFE
+bacon(y ~ treat, d, id_var = "id", time_var = "year")    # TWFE’nin parçaları
+
+gt <- att_gt("y", "year", "id", "g", data = d,
+             control_group = "notyettreated")            # Callaway–Sant'Anna
+aggte(gt, type = "simple", na.rm = TRUE)
+```
+
+Bu yazı yeni bir bulgu öne sürmüyor. Benzer simülatörler de var, örneğin [Cannon Cloud'un uygulaması](https://cannoncloud.github.io/shiny-app) ve [Carlos Mendez'in etkileşimli laboratuvarı](https://carlos-mendez.rbind.io/post/r_did/web_app/). Buradaki fark, etkileri elle çizebilmeniz ve tahminin içindeki her karşılaştırmayı tek tek görebilmeniz. Grafikteki hesapları on iki senaryoda R'daki fixest, bacondecomp ve did paketleriyle karşılaştırdım, sonuçlar aynı.
+
+## Kaynaklar
+
+- Baker, A., Callaway, B., Cunningham, S., Goodman-Bacon, A. ve Sant’Anna, P. H. C. (2026). Difference-in-differences designs: A practitioner's guide. *Journal of Economic Literature*, 64(2), 498–557. [doi](https://doi.org/10.1257/jel.20251650)
+- Baker, A. C., Larcker, D. F. ve Wang, C. C. Y. (2022). How much should we trust staggered difference-in-differences estimates? *Journal of Financial Economics*, 144(2), 370–395. [doi](https://doi.org/10.1016/j.jfineco.2022.01.004)
+- Borusyak, K., Jaravel, X. ve Spiess, J. (2024). Revisiting event-study designs: Robust and efficient estimation. *Review of Economic Studies*, 91(6), 3253–3285. [doi](https://doi.org/10.1093/restud/rdae007)
+- Callaway, B. ve Sant’Anna, P. H. C. (2021). Difference-in-differences with multiple time periods. *Journal of Econometrics*, 225(2), 200–230. [doi](https://doi.org/10.1016/j.jeconom.2020.12.001)
+- Chiu, A., Lan, X., Liu, Z. ve Xu, Y. (2026). Causal panel analysis under parallel trends: Lessons from a large reanalysis study. *American Political Science Review*, 120(1), 245–266. [doi](https://doi.org/10.1017/s0003055425000243)
+- de Chaisemartin, C. ve D’Haultfœuille, X. (2020). Two-way fixed effects estimators with heterogeneous treatment effects. *American Economic Review*, 110(9), 2964–2996. [doi](https://doi.org/10.1257/aer.20181169)
+- Goodman-Bacon, A. (2021). Difference-in-differences with variation in treatment timing. *Journal of Econometrics*, 225(2), 254–277. [doi](https://doi.org/10.1016/j.jeconom.2021.03.014)
+- Rambachan, A. ve Roth, J. (2023). A more credible approach to parallel trends. *Review of Economic Studies*, 90(5), 2555–2591. [doi](https://doi.org/10.1093/restud/rdad018)
+
+*Veri:* Uydurma. Üç dalga ve bir programsız grup, grup başına 30 ilçe, 15 yıl.
