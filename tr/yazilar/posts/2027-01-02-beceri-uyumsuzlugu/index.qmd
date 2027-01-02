@@ -1,0 +1,173 @@
+---
+title: "Yapay zekâ kimseyi kovmadan işsizliği nasıl artırır?"
+date: 2027-01-02
+description: "Yapay zekânın işgücü piyasasını ne kadar hızlı dönüştürdüğü, kaç işi etkilediği kadar önemli olabilir. Türkiye'ye göre ayarlanmış bir modelde kendiniz deneyin."
+categories: [yapay zekâ, işgücü piyasası]
+toc: false
+format:
+  html:
+    html-math-method: mathml
+---
+
+Bir çevirmen emekli oluyor. Çalıştığı büro, yapay zekâ sayesinde yerine kimseyi almıyor. Şehrin öbür ucunda bir veri merkezi elektrikçi arıyor. Ekonomideki toplam iş sayısı değişmiyor, kimse işten çıkarılmıyor. Yine de işsizlik artabiliyor, çünkü iş arayan bir çevirmen ertesi sabah elektrikçi olamaz.
+
+Türkiye'nin işgücü piyasasına göre ayarladığım bir modelde, işlerin %15'i beş yıl içinde başka beceriler istemeye başlar ve yeni beceriyi edinmek iki yıl sürerse işsizlik %9,3'ten %11,0'a çıkıyor. Üstelik yapay zekâ yüzünden tek bir çalışan bile işten çıkarılmadan. Peki teknoloji daha hızlı ilerlerse? Ya insanlar daha hızlı öğrenirse? İkisini de siz belirleyin.
+
+::: {.column-page}
+```{=html}
+<div class="viz-embed viz-auto">
+  <iframe id="beceri" src="../../../../viz/beceri-uyumsuzlugu/?lang=tr&theme=light" title="Beceriler yetişebilir mi? Etkileşimli grafik" loading="lazy"></iframe>
+</div>
+<p class="viz-fullscreen"><a href="../../../../viz/beceri-uyumsuzlugu/?lang=tr" target="_blank" rel="noopener">Tam ekranda aç ↗</a></p>
+<script>
+(function () {
+  var frame = document.getElementById('beceri');
+  function send() {
+    var dark = document.body.classList.contains('quarto-dark');
+    frame.contentWindow.postMessage({ type: 'set-theme', theme: dark ? 'dark' : 'light' }, window.location.origin);
+  }
+  frame.addEventListener('load', send);
+  new MutationObserver(send).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  window.addEventListener('message', function (e) {
+    if (e.source !== frame.contentWindow || !e.data) return;
+    if (e.data.type === 'viz-height') { frame.parentElement.style.height = (e.data.height + 2) + 'px'; send(); }
+  });
+})();
+</script>
+```
+:::
+
+Bu sayılar tahmin değil, varsayımların sonucu. En belirleyici varsayım, iki becerinin üretimde birbirinin yerini ne kadar tuttuğu. Açılış senaryosunun zirvesi buna göre %9,9 ile %13,8 arasında değişiyor, üst uçta işten çıkarmalar da başlıyor. Hızlı otomasyon senaryosunda aralık daha da geniş: %11,9 ile %23,2. Kimsenin çıkarılmaması da kıl payı, nedenini aşağıda anlatıyorum. Bu varsayımların hepsinde geçerli kalan bir sonuç var: aynı dönüşüm ne kadar kısa sürede olursa zirve o kadar yükseliyor.
+
+## Kimse kovulmadan
+
+İşler yapay zekâ olmadan da sürekli el değiştirir. Modelde her yıl işlerin yaklaşık %11'i emeklilik ya da olağan ayrılmalarla boşalıyor. Bir firma küçülmek istediğinde çoğu zaman kimseyi çıkarması gerekmez, gidenin yerini doldurmaması yeter. Kapıda bekleyenler işsiz kalır. İçeridekiler işini korur ama bedelsiz değil: modelde eski işlerin ücreti beşinci yıla doğru üçte birden fazla düşüyor.
+
+Bu tamponun bir sınırı var. Yüz işlik bir ekonomi düşünün ve yapay zekânın bunların 31'inde görevlerin önemli bir bölümünü yapabildiğini varsayın. Geçiş ilerledikçe bu işlerin daha azına ihtiyaç kalıyor.
+
+::: {style="overflow-x: auto; margin-bottom: 1.75rem;"}
+| Her 100 işten | Açılış senaryosu | Hızlı otomasyon |
+|:--|--:|--:|
+| Geçişin süresi | 5 yıl | 3 yıl |
+| Başlangıçtaki eski işler | 31 | 31 |
+| Geçiş bittiğinde ihtiyaç duyulan | 16 | 11 |
+| Hiç işe alım olmasa ayrılmalarla inilecek sayı | 17 | 22 |
+| Geçiş bittiğinde bu işlerde çalışan | 25 | 16 |
+| İşten çıkarılan | 0 | 11 |
+
+: İki geçişin karşılaştırması. İhtiyaç, eski işlerin başlangıçtaki değerini koruyacağı sayı {tbl-colwidths="[50,25,25]"}
+:::
+
+Açılış senaryosunda ayrılmalar neredeyse yetiyor. Firmalar işe alımı azaltıyor ama tümüyle kesmiyor, kalan fazlalık düşük ücretle birkaç yıl daha taşınıp eriyor. Hızlı otomasyonda ise işe alım tümüyle dursa bile yetmiyor. Dönüşüm yılda ortalama %6,7 ve %11'in altında görünüyor, ama ilk oran bütün işlere, ikincisi yalnızca o 31 işe uygulanıyor. Bu kadar fazlalık taşınamıyor ve çalışanların yaklaşık %11'i işten çıkarılıyor. Yeni beceri beş yılda ediniliyorsa işsizlik %20,7'ye fırlar. Aynı dönüşüm yirmi yıla yayıldığında kimse çıkarılmıyor ve zirve %11,9'da kalıyor.
+
+Başlıktaki sonuç ince bir çizginin üzerinde duruyor. Modelde bir iş, ürettiği değer işsizken elde edilenin altına düşünce kapanıyor. Bu eşiği başlangıçtaki değerin %60'ına koydum, açılış senaryosunda eski işlerin değeri %61'e kadar iniyor. Eşik %65 olsaydı çalışanların %0,9'u işten çıkarılır, zirve %11,9 olurdu. Geçiş beş yerine altı yıl sürseydi bu neredeyse sıfıra inerdi. Firmalar dönüşümü önceden görüp çalışanlarını elde tutuyorsa %71'lik bir eşikte bile kimse çıkarılmıyor. Yani kimse kovulmadan artan işsizlik mümkün, ama garanti değil: zamana, ücretlerin düşebilmesine ve firmaların ne kadar ileriyi gördüğüne bağlı.
+
+::: {style="overflow-x: auto; margin-bottom: 1.75rem;"}
+| Etkilenen işler | Öğrenme süresi | 3 yılda | 5 yılda | 10 yılda | 20 yılda |
+|:--|:--|--:|--:|--:|--:|
+| %15 | 6 ay | 10,1 | 9,3 | 9,3 | 9,3 |
+| %15 | 2 yıl | 12,3 | 11,0 | 10,2 | 9,7 |
+| %15 | 5 yıl | 13,4 | 12,2 | 11,2 | 10,3 |
+| %20 | 6 ay | 16,0 | 12,9 | 9,3 | 9,3 |
+| %20 | 2 yıl | 19,2 | 16,6 | 12,4 | 10,3 |
+| %20 | 5 yıl | 20,7 | 18,7 | 15,0 | 11,9 |
+
+: Geçiş süresine göre işsizliğin zirvesi, % {tbl-colwidths="[18,22,15,15,15,15]"}
+:::
+
+Sınır aşılınca küçük farklar büyüyor. Beş yıllık geçiş ve iki yıllık öğrenmede, etkilenen işlerin payı %15'ten %20'ye çıkınca işsizlikteki artış 1,7 puandan 7,3 puana, yani dört katından fazlasına çıkıyor.
+
+## Yanlış yerdeki işler
+
+Olağan bir durgunlukta işsizlik artarken açık işler azalır. Burada azalmıyor. Açılış senaryosunun zirvesinde açık işler başlangıçtakinden %3 fazla, ama çevirmenin bir ay içinde iş bulma olasılığı %9,5'ten %2,0'a inmiş. İş var, onun bildiği iş yok.
+
+Bu uyumsuzluk her işsizlik artışını açıklamaz. Büyük Durgunluk'ta ABD'de işsizliğin yükselişini inceleyen [bir çalışma](https://doi.org/10.1257/aer.104.11.3529), sektörler ve meslekler arası uyumsuzluğun payını en çok üçte bir olarak hesaplıyor.
+
+## İlk işaretler
+
+Yapay zekânın ilk götürdüğü iş, bir mezunun hiç giremediği iş olabilir.
+
+Türkiye'de sosyal güvenlik kayıtlarını inceleyen [bir araştırma](https://doi.org/10.1177/09717218261480259), 2023'ten beri yapay zekâya en açık mesleklerde istihdam artışının esas olarak kariyerinin başındakiler için zayıfladığını gösteriyor. Yazarlardan birinin [aktardığına göre](https://katmanportal.com/uretken-yapay-zeka-turkiyede-2-3-milyon-isi-tehdit-ediyor/) hizmetlerde bu mesleklerde çalışan 22–25 yaşındakilerin istihdamı genel eğilimin yaklaşık %9 altında kalmış. Otuz yaşın üstünde benzer bir kayıp yok. Araştırmacılar, işverenlerin deneyimsiz çalışanları daha az işe aldığını düşünüyor, ama başka etkenleri de dışlamıyor. Gençlerde işsizlik zaten %18,1, genel oranın neredeyse iki katı.
+
+[ABD bordro kayıtları](https://digitaleconomy.stanford.edu/app/uploads/2026/08/Canaries_August2026.pdf) da benzer bir tablo çiziyor, ama karşılaştırma grubu farklı olduğundan yüzdeler yan yana konamaz. En açık mesleklerdeki 22–25 yaş grubunun istihdamı, daha az açık mesleklerdeki yaşıtlarına ayak uydursaydı olacağı düzeyin %19 altında ve fark daha çok azalan işe alımlardan geliyor. Yazarlar bunu nedensel bir tahmin saymıyor. Ekonomi genelinde bir iş kaybı da görünmüyor. Danimarka'da ChatGPT'den sonraki iki yılı inceleyen [bir araştırma](https://doi.org/10.3386/w33777) ise kazançlarda ve çalışma saatlerinde kayda değer bir değişim bulamadı.
+
+## Bir elektrikçi yetiştirmek
+
+Teknolojinin hızını seçmek zor. Öğrenmeyi hızlandırmak daha kolay görünüyor, modelde işe de yarıyor: hızlı otomasyonda yeni beceri beş yıl yerine altı ayda edinilirse zirve %20,7'den %16,0'a iniyor. Yine de çalışanların %9'dan fazlası işini kaybediyor. Bu simülasyonda hızlı eğitim darbeyi yumuşatıyor. İşten çıkarmaları tümüyle önleyebilen ise daha yavaş bir geçiş.
+
+Gerçek hayatta bu kadarı bile kolay değil. ABD'nin yeniden eğitim programındaki 23 milyondan fazla kaydı tarayan [bir çalışma](https://arxiv.org/abs/2605.03767), katılanların otomasyona daha az açık işlere nadiren geçtiğini buluyor. En başarılı olanlar, çıraklık gibi işverenin yürüttüğü programlar.
+
+Ekonomiler yeni teknolojilere eninde sonunda uyum sağlar, ama bunu her zaman çalışanların yeni beceriler edinmesiyle yapmazlar. Yeni işler eskilerinden çok farklıysa uyumun yükünü [daha çok yeni kuşaklar taşır](https://doi.org/10.1086/730223): eski mesleklerin mensupları emekli olur, gençler başka mesleklere girer.
+
+Açılış senaryosunda yirmi yıl sonra işsizlik yeniden %9,3. Çevirmenin elektrikçi olduğu ne malum?
+
+<details class="tech">
+<summary>Teknik not: model, varsayımlar ve sınamalar</summary>
+
+**Model.** İki beceri var ve herkes yalnızca kendi becerisinin piyasasında iş arıyor. Firmalar kârlı olduğu sürece ilan açıyor, ücret pazarlıkla belirleniyor. İşsizler, öbür tarafta iş bulmak kolaylaştıkça beceri değiştirmeye başlıyor. Ücretler her ay yeniden belirleniyor ve serbestçe düşebiliyor. Üretimi işsizlikteki gelirin altına düşen işler kapanıyor. Toplam iş sayısını değiştiren bir etki koymadım. İşsizliğin uzun dönemde başa dönmesi bu yüzden bir bulgu değil, varsayımın sonucu. Model işgücünden çıkışı ve kayıt dışı çalışmayı da içermiyor. İkisi de ölçülen işsizliği düşük gösterip maliyeti başka yere taşıyabilir.
+
+**Yapay zekâya açık işlerin payı (%31).** Dünya Bankası'nın LinkedIn verisine dayanan hesabı (Fatima, Nas Özen ve Raju, 2026) istihdamın %31,4'ünü, temel görevlerinin önemli bir bölümünü üretken yapay zekânın teknik olarak yapabildiği mesleklerde sayıyor. Bu, mesleğin bütünüyle devralınacağı ya da başka bir beceriye dönüşeceği anlamına gelmez. LinkedIn eğitimli çalışanları fazla temsil ediyor. Türkiye'nin sosyal güvenlik kayıtlarında en açık %20'lik dilimdeki mesleklerin payı ise %17 (Gürcihan, Beyhan ve Akçomak, 2026). İki sayı farklı tanımlara dayandığı için birbirinin yerine geçmez. Pay küçüldükçe aynı büyüklükteki dönüşüm daha sert vuruyor: %25 olsaydı açılış senaryosunun zirvesi %13,7 olurdu.
+
+**Aylık işsizlikten çıkış oranı (%9,5).** Şengül'ün (2014) 2006–2011 ortalaması. Daha yeni ve karşılaştırılabilir bir tahmin bulamadım. Sonuç buna az duyarlı: oran %7 olsaydı zirve %10,9, %15 olsaydı %11,4 çıkardı.
+
+**Öğrenme süresi (2 yıl).** Ölçüm değil, örnek bir varsayım. Haritada altı ay ile on yıl arasında değiştirebilmeniz bu yüzden.
+
+**Kapanma eşiği (%60).** Bu, ayrı seçilmiş bir eşik değil. Modelde bir iş, ürettiği değer işsizlikte elde edilenin altına düşünce kapanıyor, çünkü o noktada ayrılmak iki tarafın da yararına. İşsizlikte elde edilen, ödeneği olduğu kadar boş zamanın ve evdeki işin değerini de kapsıyor. Düzeyi için Türkiye'ye ait bir tahmin bulamadım. ABD literatüründe %40 da %71 de kullanılıyor, [bu değeri ölçen bir çalışma](https://doi.org/10.3386/w19678) hesaba göre %47 ile %96 arasında sonuçlar buluyor (Chodorow-Reich ve Karabarbounis, 2013). %60 bu aralığın içinden bir seçim, ölçüm değil. Açılış senaryosunda sonuç şöyle değişiyor:
+
+::: {style="overflow-x: auto; margin-bottom: 1.25rem;"}
+| Kapanma eşiği | %40 | %55 | %60 | %65 | %71 |
+|:--|--:|--:|--:|--:|--:|
+| İşsizliğin zirvesi | 10,1 | 10,6 | 11,0 | 11,9 | 13,0 |
+| İşten çıkarılanlar | 0 | 0 | 0 | 0,9 | 2,4 |
+| İşten çıkarılanlar, firmalar geleceği görüyorsa | 0 | 0 | 0 | 0 | 0 |
+
+: Açılış senaryosu, %. İşten çıkarılanlar çalışanların yüzdesi {tbl-colwidths="[40,12,12,12,12,12]"}
+:::
+
+Geleceği gören firmalar, ayrılmaların fazlalığı eriteceğini bildiği için kötü yıllarda çalışanlarını elde tutuyor.
+
+**İkame esnekliği (1).** Türkiye için bir tahmin bulamadım. 16 Avrupa ülkesi için görevler arası bir tahmin 1,07 (Goos, Manning ve Salomons, 2010), yazarlar verilerinin bu hesap için ideal olmadığını da ekliyor.
+
+::: {style="overflow-x: auto; margin-bottom: 1.25rem;"}
+| Varsayım | Açılış | Hızlı otomasyon | Aynı dönüşüm, 20 yılda |
+|:--|--:|--:|--:|
+| Grafikteki değerler | 11,0 | 20,7 | 11,9 |
+| İkame esnekliği 0,5 | 13,8 | 23,2 | 12,4 |
+| İkame esnekliği 2 | 9,9 | 11,9 | 10,6 |
+| Kapanma eşiği %40 (grafikte %60) | 10,1 | 14,0 | 10,8 |
+| Kapanma eşiği %75 | 13,6 | 22,9 | 12,4 |
+| Firmalar geleceği görüyor | 10,4 | 17,8 | 11,5 |
+
+: İşsizliğin zirvesi, % {tbl-colwidths="[43,15,20,22]"}
+:::
+
+Grafikte firmalar o günkü koşullara bakıyor. Dönüşümü baştan bilen firmalar daha erken uyum sağlıyor, bu yüzden hızlı senaryoların sayılarını yüksek uçta okumak gerekir. %20,7 dayanıklı bir sayı değil. Hızlı geçişin yavaş geçişten pahalı olması ise tablonun her satırında geçerli.
+
+**Uyumsuzluk endeksi.** Grafiğin Beveridge bölümündeki kayıp, Şahin, Song, Topa ve Violante'nin (2014) endeksi. $i$ becerisindeki açık işler $v_i$, işsizler $u_i$ ise ve $\alpha = 0{,}5$ alınırsa, gerçekleşmeyen işe alımların payı:
+
+$$
+M = 1 - \sum_i \left(\frac{v_i}{v}\right)^{\alpha} \left(\frac{u_i}{u}\right)^{1-\alpha}
+$$
+
+**Benzer çalışmalar.** Hız ile öğrenme arasındaki yarış yeni bir fikir değil. Levy Yeyati (2026) onu eğitim kapasitesinin sınırlı olduğu bir modelde, Restrepo (2016) yapısal değişim ve durgunluklar üzerinden, Wang ve Wong (2025) yapay zekâlı bir arama modelinde inceliyor.
+
+</details>
+
+## Kaynaklar
+
+- Adão, R., Beraja, M. ve Pandalai-Nayar, N. (2024). Fast and slow technological transitions. *Journal of Political Economy Macroeconomics*, 2(2), 183–227. [doi](https://doi.org/10.1086/730223)
+- Akçomak, İ. S. (2026). Üretken yapay zekâ Türkiye'de 2,3 milyon işi tehdit ediyor. Katman Portal, 22 Haziran. [bağlantı](https://katmanportal.com/uretken-yapay-zeka-turkiyede-2-3-milyon-isi-tehdit-ediyor/)
+- Brynjolfsson, E., Chandar, B. ve Chen, R. (2026). Canaries in the coal mine? Six facts about the recent employment effects of artificial intelligence. Stanford Digital Economy Lab. [pdf](https://digitaleconomy.stanford.edu/app/uploads/2026/08/Canaries_August2026.pdf)
+- Chodorow-Reich, G. ve Karabarbounis, L. (2013). The cyclicality of the opportunity cost of employment. NBER Working Paper 19678. [doi](https://doi.org/10.3386/w19678)
+- Fatima, F., Nas Özen, E. ve Raju, D. (2026). Benchmarking Türkiye's AI workforce readiness: A multidimensional global comparison using LinkedIn data. World Bank Social Policy & Labor Discussion Paper 2625. [pdf](https://documents1.worldbank.org/curated/en/099627204282614604/pdf/IDU-d9a4bac6-a0ac-44d9-91f0-3e19f23984b2.pdf)
+- Goos, M., Manning, A. ve Salomons, A. (2010). Explaining job polarization in Europe: The roles of technology, globalization and institutions. CEP Discussion Paper 1026. [pdf](https://cep.lse.ac.uk/pubs/download/dp1026.pdf)
+- Gürcihan, B., Beyhan, B. ve Akçomak, İ. S. (2026). Labour market implications of generative AI in an emerging economy: The case of Türkiye. *Science, Technology and Society*, 31(4), 671–693. [doi](https://doi.org/10.1177/09717218261480259)
+- Humlum, A. ve Vestergaard, E. (2025). Still waters, rapid currents: Early labor market transformation under generative AI. NBER Working Paper 33777. [doi](https://doi.org/10.3386/w33777)
+- Jacobs, J. ve Canedy, J. (2026). Did US worker retraining reduce participant automation exposure? arXiv:2605.03767. [arXiv](https://arxiv.org/abs/2605.03767)
+- Levy Yeyati, E. (2026). Too fast to adjust: AI adoption speed and finite adjustment capacity. arXiv:2611.38254. [arXiv](https://arxiv.org/abs/2611.38254)
+- Restrepo, P. (2016). Technology and labor markets. Doktora tezi, MIT. [bağlantı](https://dspace.mit.edu/handle/1721.1/104488)
+- Şahin, A., Song, J., Topa, G. ve Violante, G. L. (2014). Mismatch unemployment. *American Economic Review*, 104(11), 3529–3564. [doi](https://doi.org/10.1257/aer.104.11.3529)
+- Şengül, G. (2014). Ins and outs of unemployment in Turkey. *Emerging Markets Finance and Trade*, 50(3), 28–44. [doi](https://doi.org/10.2753/ree1540-496x500302)
+- Wang, P. ve Wong, T.-N. (2025). Artificial intelligence and technological unemployment. NBER Working Paper 33867. [doi](https://doi.org/10.3386/w33867)
+
+*Veri:* İşsizlik oranı %9,3 ve genç işsizliği (15–24 yaş) %18,1: [TÜİK, İşgücü İstatistikleri, Kasım 2026](https://veriportali.tuik.gov.tr/tr/press/57990), mevsim etkisinden arındırılmış.

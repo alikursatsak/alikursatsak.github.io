@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beceriler yetişebilir mi?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@700;800&family=Sofia+Sans+Semi+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main id="app">
+    <form class="ask" id="ask"></form>
+    <div class="answer" aria-live="polite"><p id="answer"></p><p id="laid"></p></div>
+    <p class="presets" id="presets"></p>
+
+    <figure>
+      <figcaption><b data-t="mapTitle"></b> <span data-t="mapSub"></span></figcaption>
+      <div class="chart" id="map"></div>
+    </figure>
+
+    <figure>
+      <figcaption><b data-t="pathTitle"></b> <span id="path-sub"></span></figcaption>
+      <div class="chart" id="path"></div>
+      <p class="reading" id="reading"></p>
+    </figure>
+
+    <p class="range" id="range"></p>
+
+    <details id="more">
+      <summary data-t="more"></summary>
+      <p><b data-t="bevTitle"></b> <span data-t="bevSub"></span></p>
+      <div class="chart" id="bev"></div>
+      <p class="reading" id="bev-reading"></p>
+    </details>
+
+    <p class="source" data-t="source"></p>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

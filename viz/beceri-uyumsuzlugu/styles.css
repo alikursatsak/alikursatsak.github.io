@@ -1,0 +1,70 @@
+:root {
+  color-scheme: light;
+  --bg: #ffffff; --ink: #12161a; --muted: #5a6168; --rule: #c9ced2; --idle: #b4babf;
+  --new: #0b6b3a; --old: #c98500;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #18191b; --ink: #ecebe7; --muted: #a9adb1; --rule: #3d4146; --idle: #63686d;
+  --new: #1f8a52; --old: #c98500;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.35 "Sofia Sans Semi Condensed", "Arial Narrow", system-ui, sans-serif; }
+main { max-width: 1040px; margin: 0 auto; padding: 4px 0 8px; }
+button, select { font: inherit; color: inherit; background: none; border: 0; border-radius: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+/* Soru cümlesi: seçimler cümlenin içinde */
+.ask, .answer { font-family: "Sofia Sans Extra Condensed", "Arial Narrow", sans-serif; font-size: clamp(29px, 4.6vw, 44px); line-height: 1.12; letter-spacing: -.005em; margin: 0; }
+.ask { font-weight: 700; color: var(--muted); }
+.ask select { appearance: none; max-width: 100%; field-sizing: content; text-overflow: ellipsis; color: var(--ink); min-height: 44px; padding: 0 .62em 0 0; border-bottom: 2px solid var(--ink); }
+.ask .pick { position: relative; display: inline-block; max-width: 100%; }
+.ask .pick::after { content: ""; position: absolute; right: 2px; top: 50%; border: 6px solid transparent; border-top-color: var(--ink); border-bottom: 0; pointer-events: none; }
+.ask option { font: 400 16px system-ui, sans-serif; color: var(--ink); background: var(--bg); }
+.answer { font-weight: 800; font-size: clamp(29px, 4vw, 40px); margin-top: 10px; display: grid; grid-template-columns: 1.16fr 1fr; gap: 10px 32px; }
+.answer p { margin: 0; }
+@media (max-width: 620px) { .answer { grid-template-columns: 1fr; } }
+.answer small { display: block; font: 400 18px/1.4 "Sofia Sans Semi Condensed", "Arial Narrow", sans-serif; letter-spacing: 0; margin-top: 8px; }
+[hidden] { display: none !important; }
+.presets { color: var(--muted); margin: 10px 0 0; }
+.presets .link { color: var(--ink); min-height: 32px; }
+/* Renk anahtarı: kelimenin altındaki kalın çizgi */
+.k-new, .k-old { font-weight: 700; color: var(--ink); text-decoration: underline .2em; text-underline-offset: .16em; text-decoration-skip-ink: none; }
+.k-new { text-decoration-color: var(--new); } .k-old { text-decoration-color: var(--old); }
+
+
+figure { margin: 24px 0 0; }
+figcaption { border-top: 1px solid var(--ink); padding-top: 7px; }
+figcaption span { color: var(--muted); }
+figcaption span span { color: var(--ink); }
+.chart { position: relative; }
+.chart svg { display: block; width: 100%; overflow: visible; }
+.chart text { fill: var(--ink); font-size: 15px; }
+.chart .tick { fill: var(--muted); font-size: 14px; }
+.chart .b { font-weight: 700; }
+.chart .halo { paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; }
+
+/* Hız ve öğrenme haritası */
+.chart .big { font-weight: 700; font-size: 17px; }
+.band { fill: var(--old); }
+/* İşten çıkarmaların başladığı sınır */
+.limit { fill: none; stroke: var(--ink); stroke-width: 3; stroke-dasharray: 9 5; }
+.contour { fill: none; stroke: var(--ink); stroke-width: 1; }
+#map svg { cursor: crosshair; touch-action: pan-y; }
+.handle { cursor: grab; touch-action: none; }
+.handle circle { fill: var(--bg); stroke: var(--ink); stroke-width: 3; }
+.handle .hit { fill: transparent; stroke: none; }
+
+/* Zaman yolu ve Beveridge eğrisi */
+.static { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 2 4; }
+.loop { fill: none; stroke: var(--ink); stroke-width: 2.5; }
+#path svg { touch-action: pan-y; }
+.reading { margin: 12px 0 0; min-height: 1.4em; max-width: 52em; }
+.range { margin: 18px 0 0; border-top: 1px solid var(--ink); padding-top: 7px; }
+details { margin: 18px 0 0; border-block: 1px solid var(--rule); }
+summary { cursor: pointer; min-height: 44px; line-height: 44px; font-weight: 700; }
+details p { margin: 0 0 10px; }
+details span { color: var(--muted); }
+#bev { max-width: 620px; }
+.link { text-decoration: underline; text-underline-offset: 4px; }
+.source { color: var(--muted); font-size: 15px; margin: 18px 0 0; }

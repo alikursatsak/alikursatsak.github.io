@@ -1,0 +1,173 @@
+---
+title: "How can AI raise unemployment without firing anyone?"
+date: 2027-01-02
+description: "How fast AI transforms the labour market may matter as much as how many jobs it affects. Try it yourself in a model calibrated to Türkiye."
+categories: [artificial intelligence, labour market]
+toc: false
+format:
+  html:
+    html-math-method: mathml
+---
+
+A translator retires. Thanks to AI, the agency does not hire a replacement. Across town, a data centre is looking for an electrician. The total number of jobs in the economy has not changed, and nobody has been laid off. Unemployment can still rise, because a translator looking for work cannot become an electrician by the next morning.
+
+Take a model calibrated to Türkiye's labour market. Suppose AI changes the skills required for 15% of jobs within five years, and learning the new skill takes two years. Unemployment then rises from 9.3% to 11.0%, without a single worker being laid off because of AI. What if the technology moves faster? What if people learn faster? You decide both.
+
+::: {.column-page}
+```{=html}
+<div class="viz-embed viz-auto">
+  <iframe id="beceri" src="../../../../viz/beceri-uyumsuzlugu/?lang=en&theme=light" title="Can skills keep up? Interactive chart" loading="lazy"></iframe>
+</div>
+<p class="viz-fullscreen"><a href="../../../../viz/beceri-uyumsuzlugu/?lang=en" target="_blank" rel="noopener">Open full screen ↗</a></p>
+<script>
+(function () {
+  var frame = document.getElementById('beceri');
+  function send() {
+    var dark = document.body.classList.contains('quarto-dark');
+    frame.contentWindow.postMessage({ type: 'set-theme', theme: dark ? 'dark' : 'light' }, window.location.origin);
+  }
+  frame.addEventListener('load', send);
+  new MutationObserver(send).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  window.addEventListener('message', function (e) {
+    if (e.source !== frame.contentWindow || !e.data) return;
+    if (e.data.type === 'viz-height') { frame.parentElement.style.height = (e.data.height + 2) + 'px'; send(); }
+  });
+})();
+</script>
+```
+:::
+
+These numbers are not forecasts but the result of assumptions. The one that matters most is how easily one skill can replace the other in production. Depending on it, the peak in the opening scenario lies between 9.9% and 13.8%, and at the upper end layoffs begin too. In the fast automation scenario the range is wider still, from 11.9% to 23.2%. That nobody is laid off is also a close call, as I explain below. One result holds across all these assumptions: the less time the same shift takes, the higher the peak.
+
+## Without firing anyone
+
+Jobs change hands all the time, with or without AI. In the model about 11% of jobs fall vacant every year through retirement and routine departures. A firm that wants to shrink often does not need to dismiss anyone. It only has to stop replacing those who leave. The people waiting at the door stay out of work. Those inside keep their jobs, but not for free: in the model, wages in the old jobs fall by more than a third as year five approaches.
+
+This buffer has a limit. Picture an economy with 100 jobs, and suppose AI can perform many of the tasks involved in 31 of them. As the transition proceeds, fewer of these jobs are needed.
+
+::: {style="overflow-x: auto; margin-bottom: 1.75rem;"}
+| Out of every 100 jobs | Opening scenario | Fast automation |
+|:--|--:|--:|
+| Length of the transition | 5 years | 3 years |
+| Old jobs at the start | 31 | 31 |
+| Needed when the transition ends | 16 | 11 |
+| Left by departures alone if nobody were hired | 17 | 22 |
+| People still in these jobs when it ends | 25 | 16 |
+| Laid off | 0 | 11 |
+
+: Two transitions compared. "Needed" is the number at which the old jobs would keep their starting value {tbl-colwidths="[50,25,25]"}
+:::
+
+In the opening scenario departures are almost enough. Firms cut hiring without stopping it, and the remaining surplus is carried for a few more years at lower pay and dwindles as workers leave. Under fast automation even a complete hiring freeze would not do. The shift averages 6.7% a year, which looks lower than 11%, but the first rate applies to all jobs and the second only to those 31. That much surplus cannot be carried, and about 11% of workers are laid off. If the new skill takes five years to learn, unemployment shoots up to 20.7%. Spread the same shift over twenty years and nobody is laid off, and the peak stays at 11.9%.
+
+The result in the title walks a fine line. In the model a job closes when what it produces is worth less than what a person has while out of work. I set that threshold at 60% of a job's starting value, and in the opening scenario the value of the old jobs falls as low as 61%. With a threshold of 65%, 0.9% of workers would be laid off and the peak would be 11.9%. A transition of six years instead of five would bring those layoffs down to almost zero. If firms see the shift coming and hold on to their workers, nobody is laid off even at a threshold of 71%. Unemployment can rise without anyone being fired, then, but nothing guarantees it. It depends on time, on wages being able to fall, and on how far ahead firms look.
+
+::: {style="overflow-x: auto; margin-bottom: 1.75rem;"}
+| Jobs affected | Learning time | 3 years | 5 years | 10 years | 20 years |
+|:--|:--|--:|--:|--:|--:|
+| 15% | 6 months | 10.1 | 9.3 | 9.3 | 9.3 |
+| 15% | 2 years | 12.3 | 11.0 | 10.2 | 9.7 |
+| 15% | 5 years | 13.4 | 12.2 | 11.2 | 10.3 |
+| 20% | 6 months | 16.0 | 12.9 | 9.3 | 9.3 |
+| 20% | 2 years | 19.2 | 16.6 | 12.4 | 10.3 |
+| 20% | 5 years | 20.7 | 18.7 | 15.0 | 11.9 |
+
+: Peak unemployment by length of the transition, % {tbl-colwidths="[18,22,15,15,15,15]"}
+:::
+
+Past the limit, small differences grow. With a five-year transition and two years of learning, raising the share of jobs affected from 15% to 20% lifts the increase in unemployment from 1.7 points to 7.3, more than four times as much.
+
+## Jobs in the wrong place
+
+In an ordinary recession vacancies fall as unemployment rises. Here they do not. At the peak of the opening scenario there are 3% more vacancies than at the start, yet the translator's chance of finding a job within a month has dropped from 9.5% to 2.0%. There are jobs, just not the ones the translator knows how to do.
+
+This mismatch does not explain every rise in unemployment. [A study](https://doi.org/10.1257/aer.104.11.3529) of the increase in US unemployment during the Great Recession puts the contribution of mismatch across industries and occupations at one third at most.
+
+## First signs
+
+The first casualty of AI may be a job that a graduate never gets.
+
+In Türkiye, [research](https://doi.org/10.1177/09717218261480259) using social security records shows that since 2023 job growth in the occupations most exposed to AI has weakened mainly for people at the start of their careers. In services, employment of 22 to 25-year-olds in those occupations has fallen about 9% behind the general trend, [one of the authors reports](https://katmanportal.com/uretken-yapay-zeka-turkiyede-2-3-milyon-isi-tehdit-ediyor/). Workers over 30 show no comparable setback. The researchers suspect that employers are hiring fewer inexperienced workers, though they do not rule out other causes. Youth unemployment is already 18.1%, almost twice the overall rate.
+
+[US payroll records](https://digitaleconomy.stanford.edu/app/uploads/2026/08/Canaries_August2026.pdf) tell a similar story, though the comparison group differs and the percentages cannot be set side by side. Employment of 22 to 25-year-olds in the most exposed occupations is 19% below where it would be had it kept pace with their peers in less exposed ones, and the gap comes more from reduced hiring. The authors do not treat this as a causal estimate, and there is no sign of job loss across the whole economy. In Denmark, [a study](https://doi.org/10.3386/w33777) of the two years after ChatGPT found no notable change in earnings or hours worked.
+
+## Training an electrician
+
+The speed of technology is hard to choose. Faster learning looks easier, and in the model it helps: under fast automation, learning the new skill in six months instead of five years lowers the peak from 20.7% to 16.0%. Yet more than 9% of workers still lose their jobs. In this simulation, faster retraining softens the blow. A slower transition can avert layoffs altogether.
+
+In real life even that much is hard. [A study](https://arxiv.org/abs/2605.03767) of more than 23 million records from the US retraining programme finds that participants rarely move into work less exposed to automation. The programmes that do best are run by employers, such as apprenticeships.
+
+Economies adapt to new technologies in the end, but not always because workers learn new skills. When the new jobs are very different from the old ones, [new generations carry more of the adjustment](https://doi.org/10.1086/730223): people in the old occupations retire, and the young enter other ones.
+
+In the opening scenario, twenty years later, unemployment is back at 9.3%. That hardly means the translator has become an electrician.
+
+<details class="tech">
+<summary>Technical note: model, assumptions and checks</summary>
+
+**Model.** There are two skills, and everyone looks for work only in the market for their own skill. Firms post vacancies as long as it pays, and wages are set by bargaining. They are reset every month and can fall freely. The unemployed start to change skills as jobs become easier to find on the other side. Jobs that produce less than the income available in unemployment close. I did not include any effect that changes the total number of jobs. That unemployment returns to its starting point in the long run is therefore a consequence of this assumption, not a finding. The model also leaves out exit from the labour force and informal work. Both can make measured unemployment look lower while moving the cost elsewhere.
+
+**Share of jobs exposed to AI (31%).** A World Bank calculation based on LinkedIn data (Fatima, Nas Özen and Raju, 2026) places 31.4% of employment in occupations where generative AI could technically perform a substantial share of the core tasks. That does not mean the whole occupation will be taken over or will come to need another skill, and LinkedIn over-represents educated workers. In Türkiye's social security records, occupations in the top 20% of exposure account for 17% of employment (Gürcihan, Beyhan and Akçomak, 2026). The two figures rest on different definitions and are not interchangeable. The smaller the share, the harder a shift of the same size hits: at 25% the peak in the opening scenario would be 13.7%.
+
+**Monthly exit rate from unemployment (9.5%).** The average for 2006–2011 from Şengül (2014). I could not find a more recent comparable estimate. The result is not very sensitive to it: the peak would be 10.9% with a rate of 7% and 11.4% with a rate of 15%.
+
+**Learning time (2 years).** This is an illustrative assumption, not a measurement. That is why you can set it anywhere between six months and ten years on the map.
+
+**Closing threshold (60%).** This is not a separately chosen cut-off. In the model a job closes when what it produces is worth less than what a person has while out of work, because at that point both sides gain from parting. What a person has while out of work includes benefits, but also the value of free time and work at home. I could not find an estimate of its level for Türkiye. The US literature uses values as far apart as 40% and 71%, and [a study that measures it](https://doi.org/10.3386/w19678) gets anything from 47% to 96% depending on the method (Chodorow-Reich and Karabarbounis, 2013). My 60% is a choice from within that range, not a measurement. This is how the opening scenario changes with it:
+
+::: {style="overflow-x: auto; margin-bottom: 1.25rem;"}
+| Closing threshold | 40% | 55% | 60% | 65% | 71% |
+|:--|--:|--:|--:|--:|--:|
+| Peak unemployment | 10.1 | 10.6 | 11.0 | 11.9 | 13.0 |
+| Laid off | 0 | 0 | 0 | 0.9 | 2.4 |
+| Laid off if firms see the future | 0 | 0 | 0 | 0 | 0 |
+
+: Opening scenario, %. Layoffs are a percentage of workers {tbl-colwidths="[40,12,12,12,12,12]"}
+:::
+
+Firms that see the future know that departures will absorb the surplus, so they hold on to their workers through the bad years.
+
+**Elasticity of substitution (1).** I could not find an estimate for Türkiye. One estimate between tasks for 16 European countries is 1.07 (Goos, Manning and Salomons, 2010), and the authors add that their data are not ideal for this calculation.
+
+::: {style="overflow-x: auto; margin-bottom: 1.25rem;"}
+| Assumption | Opening | Fast automation | Same shift, 20 years |
+|:--|--:|--:|--:|
+| Values in the chart | 11.0 | 20.7 | 11.9 |
+| Elasticity of substitution 0.5 | 13.8 | 23.2 | 12.4 |
+| Elasticity of substitution 2 | 9.9 | 11.9 | 10.6 |
+| Closing threshold 40% (60% in the chart) | 10.1 | 14.0 | 10.8 |
+| Closing threshold 75% | 13.6 | 22.9 | 12.4 |
+| Firms see the future | 10.4 | 17.8 | 11.5 |
+
+: Peak unemployment, % {tbl-colwidths="[43,15,20,22]"}
+:::
+
+In the chart, firms look at current conditions. Firms that know the shift in advance adjust earlier, so the numbers for fast scenarios are best read as being at the high end. The 20.7% is not a robust number. That a fast transition costs more than a slow one holds in every row of the table.
+
+**Mismatch index.** The loss in the Beveridge section of the chart is the index of Şahin, Song, Topa and Violante (2014). With $v_i$ vacancies and $u_i$ unemployed workers in skill $i$, and $\alpha = 0.5$, the share of hires that do not happen is:
+
+$$
+M = 1 - \sum_i \left(\frac{v_i}{v}\right)^{\alpha} \left(\frac{u_i}{u}\right)^{1-\alpha}
+$$
+
+**Related work.** The race between speed and learning is not a new idea. Levy Yeyati (2026) studies it in a model with limited training capacity, Restrepo (2016) through structural change and recessions, and Wang and Wong (2025) in a search model with AI.
+
+</details>
+
+## References
+
+- Adão, R., Beraja, M. & Pandalai-Nayar, N. (2024). Fast and slow technological transitions. *Journal of Political Economy Macroeconomics*, 2(2), 183–227. [doi](https://doi.org/10.1086/730223)
+- Akçomak, İ. S. (2026). Üretken yapay zekâ Türkiye'de 2,3 milyon işi tehdit ediyor [Generative AI threatens 2.3 million jobs in Türkiye]. Katman Portal, 22 June. [link](https://katmanportal.com/uretken-yapay-zeka-turkiyede-2-3-milyon-isi-tehdit-ediyor/)
+- Brynjolfsson, E., Chandar, B. & Chen, R. (2026). Canaries in the coal mine? Six facts about the recent employment effects of artificial intelligence. Stanford Digital Economy Lab. [pdf](https://digitaleconomy.stanford.edu/app/uploads/2026/08/Canaries_August2026.pdf)
+- Chodorow-Reich, G. & Karabarbounis, L. (2013). The cyclicality of the opportunity cost of employment. NBER Working Paper 19678. [doi](https://doi.org/10.3386/w19678)
+- Fatima, F., Nas Özen, E. & Raju, D. (2026). Benchmarking Türkiye's AI workforce readiness: A multidimensional global comparison using LinkedIn data. World Bank Social Policy & Labor Discussion Paper 2625. [pdf](https://documents1.worldbank.org/curated/en/099627204282614604/pdf/IDU-d9a4bac6-a0ac-44d9-91f0-3e19f23984b2.pdf)
+- Goos, M., Manning, A. & Salomons, A. (2010). Explaining job polarization in Europe: The roles of technology, globalization and institutions. CEP Discussion Paper 1026. [pdf](https://cep.lse.ac.uk/pubs/download/dp1026.pdf)
+- Gürcihan, B., Beyhan, B. & Akçomak, İ. S. (2026). Labour market implications of generative AI in an emerging economy: The case of Türkiye. *Science, Technology and Society*, 31(4), 671–693. [doi](https://doi.org/10.1177/09717218261480259)
+- Humlum, A. & Vestergaard, E. (2025). Still waters, rapid currents: Early labor market transformation under generative AI. NBER Working Paper 33777. [doi](https://doi.org/10.3386/w33777)
+- Jacobs, J. & Canedy, J. (2026). Did US worker retraining reduce participant automation exposure? arXiv:2605.03767. [arXiv](https://arxiv.org/abs/2605.03767)
+- Levy Yeyati, E. (2026). Too fast to adjust: AI adoption speed and finite adjustment capacity. arXiv:2611.38254. [arXiv](https://arxiv.org/abs/2611.38254)
+- Restrepo, P. (2016). Technology and labor markets. PhD thesis, MIT. [link](https://dspace.mit.edu/handle/1721.1/104488)
+- Şahin, A., Song, J., Topa, G. & Violante, G. L. (2014). Mismatch unemployment. *American Economic Review*, 104(11), 3529–3564. [doi](https://doi.org/10.1257/aer.104.11.3529)
+- Şengül, G. (2014). Ins and outs of unemployment in Turkey. *Emerging Markets Finance and Trade*, 50(3), 28–44. [doi](https://doi.org/10.2753/ree1540-496x500302)
+- Wang, P. & Wong, T.-N. (2025). Artificial intelligence and technological unemployment. NBER Working Paper 33867. [doi](https://doi.org/10.3386/w33867)
+
+*Data:* Unemployment rate of 9.3% and youth unemployment rate (ages 15–24) of 18.1%: [TurkStat, Labour Force Statistics, November 2026](https://veriportali.tuik.gov.tr/tr/press/57990), seasonally adjusted.
