@@ -1,28 +1,29 @@
 ---
-title: "What if Türkiye had not cut rates? A synthetic control"
+title: "The Türkiye that never was"
 date: 2026-12-24
-description: "The effect of the rate cuts that began in September 2021 on inflation and the lira: four synthetic control methods, 17 donor countries and a chart that lets you test the result yourself."
+date-modified: 2027-01-02
+description: "Four ways of reconstructing Türkiye's economy suggest that inflation pulled roughly 16 percentage points further ahead of its peers in just four months. After that, the estimates diverge."
 categories: [causal inference, macroeconomics]
-toc: true
+toc: false
 format:
   html:
     html-math-method: mathml
 ---
 
-The Central Bank of the Republic of Türkiye cut its policy rate from 19% to 18% on [23 September 2021](https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/PPK/PPK+Toplanti+Kararlari/DUY2021-42), and to 14% by [16 December](https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/PPK/PPK+Toplanti+Kararlari/DUY2021-59). Annual inflation was 19.3% in August 2021 and reached 85.5% in October 2022. Inflation rose across the world over the same period. How much of Türkiye's increase came from interest rate policy?
+In September 2021, with annual inflation already above 19%, Türkiye's central bank decided that borrowing should become cheaper. Over the next three months it [cut](https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/PPK/PPK+Toplanti+Kararlari/DUY2021-42) its policy rate by [five percentage points](https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/PPK/PPK+Toplanti+Kararlari/DUY2021-59). By October 2022 inflation had reached 85.5%.
 
-The answer depends on a country we cannot observe: a Türkiye that did not cut. Synthetic control builds that country as a weighted average of others.
+It was an extraordinary rise. But these were extraordinary times. Prices were climbing across the world, supply chains were strained and Russia's invasion of Ukraine would soon send energy prices soaring. How much of Türkiye's inflation was of its own making?
 
-**Short answer:** After the cuts, the exchange rate and inflation clearly broke away from those of comparable countries. In December 2021 the gap has the same sign in all four methods I tried. Its size varies a lot with the method and the choice of donors, especially from the second half of 2022.
+To answer that question, I built four alternative Türkiyes from the economic histories of 17 other countries.
+
+The four disagree about many things. They agree remarkably closely on what happened first.
 
 ## Try it yourself
-
-Change the method, the donor countries and the intervention date. Your browser re-estimates the model each time.
 
 ::: {.column-page}
 ```{=html}
 <div class="viz-embed viz-auto">
-  <iframe id="sentetik" src="../../../../viz/faiz-sentetik/?lang=en&theme=light" title="Synthetic Türkiye: interactive chart" loading="lazy"></iframe>
+  <iframe id="sentetik" src="../../../../viz/faiz-sentetik/?lang=en&theme=light" title="The Türkiye that never was: interactive chart" loading="lazy"></iframe>
 </div>
 <p class="viz-fullscreen"><a href="../../../../viz/faiz-sentetik/?lang=en" target="_blank" rel="noopener">Open full screen ↗</a></p>
 <script>
@@ -43,30 +44,82 @@ Change the method, the donor countries and the intervention date. Your browser r
 ```
 :::
 
-## Setup
+## Four months of agreement
 
-- **Data:** Monthly consumer price and US dollar exchange rate series from the BIS, January 2015 to May 2023. The sample stops before June 2023, when monetary policy tightened again.
-- **Intervention:** September 2021. The weights use only the 80 months up to August 2021.
-- **Donors:** Brazil, Chile, Colombia, Czechia, Hungary, India, Indonesia, Israel, Malaysia, Mexico, Peru, the Philippines, Poland, Romania, South Africa, South Korea and Thailand. Russia is left out because of the 2022 war and sanctions. I also leave out Argentina, which was going through its own inflation and currency crisis. Below I test how much that choice changes the result.
-- **Outcomes:** Annual inflation and the dollar exchange rate. For the exchange rate I model monthly percentage changes and then convert them to levels.
+The idea behind [synthetic control](https://doi.org/10.1198/jasa.2009.ap08746) is simple. No other country is Türkiye, but a mixture of countries may behave like it. Find the mixture that moved with Türkiye before September 2021, let it run on, and compare. The four methods differ in how strictly they require the mixture to match, and they start from very different places. In August 2021, before a single cut, one already puts Türkiye 11 points above its synthetic twin and another puts it a point below.
 
-Classic synthetic control (Abadie, Diamond & Hainmueller 2010) looks for the mix that comes closest to Türkiye's series before the intervention:
+What they say about the next four months is almost the same.
+
+::: {style="overflow-x: auto; margin-bottom: 1.75rem;"}
+
+| Method | Gap, Aug 2021 | Gap, Dec 2021 | Change by Dec 2021 | Change by Oct 2022 |
+|:--|--:|--:|--:|--:|
+| Classic synthetic control | 11.3 | 27.1 | **15.9** | 67.0 |
+| Demeaned synthetic control | 4.3 | 20.1 | **15.7** | 59.2 |
+| Synthetic DiD | 3.6 | 19.3 | **15.7** | 58.6 |
+| Augmented synthetic control | −1.3 | 14.1 | **15.4** | 33.6 |
+
+: The gap between Türkiye's annual inflation and its synthetic twin's, in percentage points. The two change columns subtract the gap in August 2021. {tbl-colwidths="[32,17,17,17,17]"}
+:::
+
+This is less of a coincidence than it looks. Türkiye's own inflation jumped by 16.8 points in those four months. In the 17 donor countries the change ranged from a fall of 1.3 points to a rise of 3.4. Whichever way you mix them, the synthetic Türkiye moves by only about one point. So these are not four independent confirmations. They are four calculations that run into the same fact: nothing like this happened anywhere else in the pool.
+
+The lines stay close together until the middle of 2022. Then one of them breaks away. By October three methods put the widening between 59 and 67 points, and the fourth at 34.
+
+Subtracting the starting gap shows when Türkiye pulled away. It does not show why. For that, the order of events is a better clue.
+
+## First the lira, then prices
+
+The dollar moved before prices did. In November 2021 it was already 19% more expensive in Türkiye than in the demeaned synthetic, and by December 48%. The other three methods put the December figure between 47% and 55%. The inflation gap, meanwhile, grew by less than one point between August and November. Nearly all of the jump came in December.
+
+That order fits a familiar story, in which lower rates weaken the currency and the weaker currency raises prices. Others have argued that the lira's path that autumn was [what standard theory would predict](https://doi.org/10.1093/epolic/eiad020). The sequence is consistent with that story, but it is not proof of it.
+
+## A little bit Romanian, a little bit Filipino
+
+Give the algorithm 17 countries from which to construct an alternative Türkiye and, for inflation, it chooses just two. Romania accounts for 56% of the mix and the Philippines for the rest. Ask it to reproduce the behaviour of the lira and it assembles an entirely different economy: India and Brazil with 22% each, Indonesia with 21%, South Africa with 14%, Malaysia with 11% and Romania with 9%.
+
+Neither recipe describes what Türkiye is. Each describes whose numbers happened to move like Türkiye's before 2021. And because there are two recipes, there are two imaginary countries here, one for prices and one for the lira. They cannot be put together into a single economy with its own consistent history. These are the weights of the demeaned method. Pick any other method in the chart and the recipe changes again.
+
+## When the models fall apart
+
+Türkiye makes an awkward subject. Between 2015 and August 2021 its inflation averaged 12.3%, while the highest average among the donors, Brazil's, was 5.5%. The classic method can only average, so no mixture can climb that high. That is where its 11-point gap before the first cut comes from. It is misfit, not policy.
+
+The [augmented method](https://doi.org/10.1080/01621459.2021.1929245) solves this by allowing negative weights. It gives South Korea −2.9 and Hungary +2.5, and follows Türkiye before 2021 better than any of the others. Then donor inflation rises in 2022, and the same weights send the imaginary country soaring. By May 2023 it has 59% inflation, against 40% in the real one. The best copy of the past turned out to be the least believable guide to what came next.
+
+Adding Argentina removes one obvious obstacle. Türkiye's average pre-intervention inflation now falls within the range of donor-country averages. Matching its month-by-month trajectory remains difficult: the classic method's error falls from 8.9 points to 3.0, not to zero. The four estimates do move closer together, to a widening of 53 to 57 points by October 2022. But Argentina brings its own crisis along. With inflation there at 116% in May 2023, the synthetic Türkiye heats up as well, and the gap shrinks to between 2 and 10 points.
+
+## Could it have happened anyway?
+
+Suppose the rate cuts had begun in July 2018. They did not. But that summer the lira went through a crisis, and the method sees it: over the following four months the dollar was on average 20% more expensive than in the demeaned synthetic. The same measure after September 2021 is 18%. Inflation also pulled away in 2018, by 10 points in four months.
+
+A second test gives every donor country the same treatment and asks how unusual Türkiye looks. Over the first four months after September 2021, its exchange rate ranks first of 18 in all four methods. That sounds impressive until you run the test on the imaginary date in 2018, where it also ranks first in all four. For inflation the rank depends on the method, from first to seventh.
+
+So the lira can break away from its peers without these rate cuts. What sets 2021 apart is that the break did not heal. A year after the imaginary date the dollar was 9% more expensive than in the synthetic. A year after the real one it was 73%.
+
+## The limits of an imaginary country
+
+The synthetic Türkiye is not a Türkiye whose policy rate stayed at 19%. It is one that behaved like its peers, and its peers were tightening. All 17 donors raised their rates between August 2021 and May 2023. Brazil went from 5.25% to 13.75% while Türkiye went from 19% to 8.5%.
+
+Nor is the gap the effect of the rate cuts alone. A scheme protecting lira deposits against depreciation (KKM) was [announced on 20 December 2021](https://medyascope.tv/2021/12/21/hazine-ve-maliye-bakanligi-dovize-endeksli-turk-lirasi-mevduat-duzenlemesinin-detaylarini-acikladi/), and other measures followed. The war in Ukraine hit everyone, but not equally. If Türkiye was more exposed to energy prices than the donors, part of the 2022 gap belongs to the war. And if something else specific to Türkiye happened that autumn, these methods [cannot tell it apart from policy](https://doi.org/10.3982/qe1596). This is why I trust the first four months more than anything that follows.
+
+Other studies reach the question by other roads. One, using annual data and a synthetic Türkiye made mostly of Poland and Argentina, concludes that the rise was [largely driven by policy](https://doi.org/10.18267/j.polek.1527). Another shows in a model how [pressure for low rates](https://doi.org/10.3386/w34287) feeds inflation and depreciation.
+
+An imaginary Türkiye can tell us only so much. By December 2021, the gap between Turkish inflation and its synthetic counterpart had widened by roughly 16 percentage points since August, whichever of the four methods was used. By the following October, the most cautious estimate was half the size of the boldest.
+
+Türkiye ran a remarkable monetary experiment. The trouble is that it ran it only once.
+
+<details class="tech">
+<summary>Technical note: data, methods and checks</summary>
+
+**Data and sample.** Monthly consumer prices and US dollar exchange rates from the BIS, January 2015 to May 2023. The sample stops before June 2023, when policy tightened again. The donors are Brazil, Chile, Colombia, Czechia, Hungary, India, Indonesia, Israel, Malaysia, Mexico, Peru, the Philippines, Poland, Romania, South Africa, South Korea and Thailand. Russia is left out because of the war and sanctions, Argentina because of its own inflation and currency crisis (it is tested separately). For the exchange rate I model monthly log changes and convert them to levels, with August 2021 = 100.
+
+**Estimation.** Classic synthetic control looks for the mixture closest to Türkiye in the $T_0 = 80$ months up to August 2021:
 
 $$
 \hat{w} = \arg\min_{w} \sum_{t \le T_0} \Big( y_{t} - \sum_j w_j\, Y_{jt} \Big)^2, \qquad w_j \ge 0,\ \ \sum_j w_j = 1
 $$
 
-## The first obstacle: Türkiye lies outside the donors
-
-Türkiye's inflation averaged 12.3% between 2015 and August 2021. The highest donor average, Brazil's, was 5.5%. Because the weights stay between zero and one, no mix can reach Türkiye. The classic method finds an "effect" of 11 points in August 2021, before any cut. That gap is misfit, not policy. Abadie, Diamond & Hainmueller (2010) themselves advise against using the method when the fit is poor.
-
-So I use three more methods:
-
-- **Demeaned SC** allows a constant level difference and matches only the movements (Ferman & Pinto 2021).
-- **Synthetic DiD** also allows a level difference, spreads the donor weights over more countries and weights the months before the intervention (Arkhangelsky et al. 2021).
-- **Augmented SC** corrects the remaining misfit with a ridge regression (Ben-Michael, Feller & Rothstein 2021).
-
-Demeaning takes only a few lines:
+The [demeaned version](https://doi.org/10.3982/qe1596) first subtracts each country's own pre-intervention average, so it allows a constant difference in levels:
 
 ```python
 def dsc(y, Y, T0):
@@ -76,60 +129,49 @@ def dsc(y, Y, T0):
     return my + (Y - mY) @ w, w                # synthetic series, weights
 ```
 
-## Results
+[Synthetic DiD](https://doi.org/10.1257/aer.20190159) also allows a level difference, spreads the country weights more widely and weights the months before the intervention. The [augmented version](https://doi.org/10.1080/01621459.2021.1929245) corrects the remaining misfit with a ridge regression, whose penalty is chosen by leaving out blocks of pre-intervention months.
 
-The tables show the gap between the actual and the synthetic value. The ranges are the 5th to 95th percentile of the gaps from 500 random draws of the donor pool. They are not confidence intervals. They measure sensitivity to the choice of donors.
+**Which data the weights see.** Country weights are fitted using pre-intervention outcomes. Synthetic DiD additionally uses post-intervention outcomes in the donor countries to determine its time weights. Its December 2021 figure therefore depends on where the sample ends. If the data stopped in December 2021, its inflation gap would be 15.9 points instead of 19.3, and the dollar would be 51% more expensive than in the synthetic instead of 47%. The change in the gap since August barely moves, from 15.7 to 15.8. The other three methods give the same December figures either way.
 
-**Gap in annual inflation (percentage points)**
+**Full results.** The ranges are the 5th to 95th percentile across 500 random draws of the donor pool. They measure sensitivity to the choice of donors and are not confidence intervals.
 
-| Method | Prior error | Dec 2021 | Oct 2022 | Oct 2022, 500 donor sets |
+::: {style="overflow-x: auto; margin-bottom: 1.75rem;"}
+
+| Method | Prior error | Inflation gap, Oct 2022 | Range | Dollar, Dec 2021 | Dollar, Oct 2022 | Range |
+|:--|--:|--:|--:|--:|--:|--:|
+| Classic SC | 8.9 | 78.2 | 77.1–78.9 | 55% | 101% | 85–105% |
+| Demeaned SC | 3.2 | 63.5 | 54.4–68.2 | 48% | 67% | 52–71% |
+| Synthetic DiD | 3.3 | 62.2 | 54.1–66.6 | 47% | 55% | 32–69% |
+| Augmented SC | 1.4 | 32.3 | 24.7–74.7 | 54% | 100% | 84–105% |
+
+: Inflation gaps in percentage points. The dollar columns show how much more expensive it is than in the synthetic. Prior error is the root mean squared inflation gap before the intervention. {tbl-colwidths="[22,11,15,14,12,12,14]"}
+:::
+
+**How firm is "roughly 16"?** Across the same 500 pools, the widening from August to December 2021 lies between 15 and 16 points with the classic method, 14 and 18 with the demeaned method and synthetic DiD, and 10 and 23 with the augmented method. If the starting point is the average of the previous 3, 6 or 12 months instead of August alone, the four methods together span 14.4–16.2, 13.9–16.6 and 14.1–17.9 points.
+
+**Placebo countries.** The ranking divides the size of the gap after the intervention by the error before it. For the first four months I use only data up to December 2021.
+
+::: {style="overflow-x: auto; margin-bottom: 1.75rem;"}
+
+| Method | Inflation, 4 months | Inflation, 21 months | Dollar, 4 months | Dollar, 21 months |
 |:--|--:|--:|--:|--:|
-| Classic SC | 8.9 | 27.1 | 78.2 | 77.1 – 78.9 |
-| Demeaned SC | 3.2 | 20.1 | 63.5 | 54.4 – 68.2 |
-| Synthetic DiD | 3.3 | 19.3 | 62.2 | 54.1 – 66.6 |
-| Augmented SC | 1.4 | 14.1 | 32.3 | 24.7 – 74.7 |
+| Classic SC | 7 | 4 | 1 | 2 |
+| Demeaned SC | 1 | 1 | 1 | 3 |
+| Synthetic DiD | 4 | 1 | 1 | 1 |
+| Augmented SC | 2 | 2 | 1 | 2 |
 
-**How much more expensive the dollar is than in the synthetic (%)**
+: Türkiye's rank among 18 countries. {tbl-colwidths="[28,18,18,18,18]"}
+:::
 
-| Method | Dec 2021 | Oct 2022 | Oct 2022, 500 donor sets |
-|:--|--:|--:|--:|
-| Classic SC | 55 | 101 | 85 – 105 |
-| Demeaned SC | 48 | 67 | 52 – 71 |
-| Synthetic DiD | 47 | 55 | 32 – 69 |
-| Augmented SC | 54 | 100 | 84 – 105 |
+With 17 donors, first place corresponds to a placebo p-value of 1/18 ≈ 0.056, the smallest this test can give. It has a meaning only if the countries are interchangeable, which is doubtful when Türkiye's history looks so different from the others. The first place for inflation is also a narrow one: with the demeaned method Türkiye's ratio is 3.4, followed by Indonesia's 3.3 and Chile's 3.2.
 
-**The exchange rate moves first, then inflation.** With demeaned SC, the dollar is 19% more expensive than in the synthetic in November 2021 and 48% in December. The inflation gap only goes from 4.3 points in August to 5.3 in November, and the jump comes in December. That order fits an explanation in which the effect runs through the exchange rate, but it does not prove it.
+**Fake dates.** I moved the intervention to every month from March 2017 to September 2020. With the demeaned method the largest inflation gap after one year is 16 points, against 59 at the real date. The largest four-month widening is 12.5 points, for a start in June 2018. Four-month exchange rate figures are simple averages of the monthly percentage gaps. A fake date in autumn 2017 reaches 58% after one year, but by then the 2018 crisis has begun.
 
-**The best fit is not the best counterfactual.** Augmented SC tracks the months before the intervention with the smallest error. It does so with weights such as −2.9 on South Korea and +2.5 on Hungary. When donor inflation rises in 2022, those weights send the synthetic series soaring too: in May 2023 synthetic Türkiye has 59% inflation, against an actual 40%. Ben-Michael, Feller & Rothstein (2021), who proposed the method, also warn about overfitting when the data are noisy. With the default donor pool, I do not trust this method's inflation results after mid-2022.
+**Other checks.** Leaving out one donor at a time keeps the October 2022 inflation gap of the demeaned method between 59 and 66 points. The dismissal of the central bank governor in March 2021 may have [set the stage](https://doi.org/10.3386/w34287) for the cuts. Starting the intervention then leaves the inflation gap almost unchanged, at 21 points in December 2021 and 65 in October 2022, but the dollar is already 12% more expensive than in the synthetic in August and 64% in December. The exchange rate figures in the post therefore cover only the part of the policy shift that came after August 2021.
 
-## Tests
+**Earlier work.** The study with [annual data](https://doi.org/10.18267/j.polek.1527) gives Poland a weight of 0.68 and Argentina 0.25, and finds cumulative inflation in 2021–2023 about 45 points above its synthetic. Frequency and measure differ, so that number cannot be compared directly with the ones here.
 
-**Placebo countries.** I applied the same analysis to every donor as if it had made the cuts. Over the first four months, Türkiye ranks first of 18 countries by its gap relative to prior error, for both inflation and the exchange rate, with demeaned SC and with synthetic DiD. That is a placebo p-value of 1/18 ≈ 0.056, the smallest that 17 donors allow. With classic SC, Türkiye ranks only seventh for inflation, because the initial fit is poor.
-
-**Fake dates.** I moved the intervention to every month from March 2017 to September 2020. For inflation, the largest fake gap after one year is 16 points, against 59 at the real date. The exchange rate is less clear-cut: a fake date just before the 2018 currency crisis produces an average gap of 19% over the first four months. The same measure is 17% at the real date. So the lira can break sharply from its peers without these rate cuts. What sets 2021 apart is that the gap did not close: the fake 2018 gap falls to 9% after a year, while the real one grows to 73%.
-
-**Leaving out one donor at a time.** With demeaned SC, the October 2022 inflation gap stays between 59 and 66 points.
-
-**Adding Argentina.** Argentina's inflation was higher than Türkiye's before 2021, so once it joins the pool Türkiye no longer lies outside the donors. The prior error of classic SC falls from 8.9 to 3.0 and the four methods move closer together: the inflation gap is 17–21 points in December 2021 and 55–60 in October 2022. This comes at a price. Argentina's inflation reaches 116% in May 2023, which pulls up synthetic Türkiye's inflation and shrinks the gap to 2–10 points. So Argentina improves the fit for 2021 and 2022, but for 2023 it carries its own crisis into the counterfactual.
-
-**Starting the intervention in March 2021.** Kara & Simsek (2025) write that the dismissal of the central bank governor in March 2021 set the stage for the rate cuts. If so, policy may already have affected the months before September. When I start demeaned SC in March 2021, the inflation gap barely changes: 21 points in December 2021 and 65 in October 2022. The exchange rate gap grows: the dollar is 12% more expensive than in the synthetic in August 2021 and 64% in December. So the exchange rate gaps in the table measure only the part of the policy shift that came after August 2021, not all of it.
-
-## What do these numbers measure?
-
-1. **Not "if the rate had stayed at 19%" but "if Türkiye had behaved like its peers".** Policy rates rose in all 17 donors between August 2021 and May 2023: from 5.25% to 13.75% in Brazil and from 1.5% to 13% in Hungary. In Türkiye the rate fell from 19% to 8.5%.
-2. **A policy package, not a single decision.** The FX-protected deposit scheme (KKM) was [announced on 20 December 2021](https://medyascope.tv/2021/12/21/hazine-ve-maliye-bakanligi-dovize-endeksli-turk-lirasi-mevduat-duzenlemesinin-detaylarini-acikladi/). In later months the effect of interest rates cannot be separated from KKM and other measures. The cleanest window is September to December 2021.
-3. **The war in Ukraine is a shared shock, but not an equal one.** If Türkiye is more sensitive to energy prices than the donors, part of the 2022 gap may come from the war.
-4. **One country, one event.** If another shock specific to Türkiye coincided with the intervention, synthetic control cannot separate it from policy. Ferman & Pinto (2021) show that demeaned SC also stays biased when the intervention is related to unobserved factors that change over time.
-
-For these reasons I trust the December 2021 figures more than the October 2022 ones.
-
-## Earlier work
-
-I am not the first to ask this question. Tetik & Ciğeroğlu (2026) study the same policy shift with classic synthetic control and annual data. Most of the weight in their synthetic Türkiye comes from Poland (0.68) and Argentina (0.25). They find cumulative inflation in 2021–2023 about 45 points above the synthetic and conclude that the rise was largely policy-induced. Because the data frequency and the measure differ, that number cannot be compared directly with the ones here.
-
-Gürkaynak, Kısacıkoğlu & Lee (2023) argue that standard economic theory explains the path of the lira and inflation in Türkiye, and that the exchange rate behaved as expected in autumn 2021. Kara & Simsek (2025) use a model to show how pressure for low rates feeds inflation, the current account deficit and depreciation. In that model KKM partly calms markets, but it shifts exchange rate risk to the government and leaves the country open to new currency and debt crises.
-
-This post does not add a new finding. It shows openly how far the result depends on the method and the choice of donors.
+</details>
 
 ## References
 

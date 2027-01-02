@@ -3,44 +3,44 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sentetik Türkiye</title>
+  <title>Hiç yaşanmamış bir Türkiye</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@700;800&family=Sofia+Sans+Semi+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
   <main id="app">
-    <form class="controls" id="controls">
-      <label><span data-t="outcome"></span><select id="outcome"></select></label>
-      <label><span data-t="method"></span><select id="method"></select></label>
-      <label><span data-t="date"></span><select id="date"></select></label>
-      <label class="check"><input type="checkbox" id="placebo"><span data-t="placebo"></span></label>
-    </form>
-    <p class="hint" id="method-hint"></p>
-    <dl class="stats" id="stats" aria-live="polite"></dl>
+    <form class="ask" id="ask"></form>
+    <div class="answer" aria-live="polite"><p id="answer"></p></div>
+    <p class="presets" id="presets"></p>
+
     <figure>
-      <figcaption id="cap-level"></figcaption>
-      <div class="legend" id="legend"></div>
-      <div class="chart" id="chart-level"></div>
+      <figcaption><b id="level-title"></b> <span id="level-sub"></span></figcaption>
+      <p class="legend" id="legend"></p>
+      <div class="chart" id="level"></div>
     </figure>
+
     <figure>
-      <figcaption id="cap-gap"></figcaption>
-      <div class="chart" id="chart-gap"></div>
+      <figcaption><b id="gap-title"></b> <span id="gap-sub"></span></figcaption>
+      <p class="switch" id="views" role="group"></p>
+      <div class="chart" id="gap"></div>
     </figure>
-    <section class="donors">
-      <div class="donors-head">
-        <h2 id="donor-title"></h2>
-        <span>
-          <button type="button" id="all" data-t="all"></button>
-          <button type="button" id="random" data-t="random"></button>
-        </span>
-      </div>
-      <p class="hint" data-t="donorHint"></p>
-      <div class="chips" id="chips"></div>
-    </section>
-    <details><summary data-t="table"></summary><div class="table-wrap"><table id="table"></table></div></details>
-    <p class="hint" data-t="source"></p>
+
+    <figure>
+      <figcaption><b id="donor-title"></b> <span id="donor-sub"></span></figcaption>
+      <p class="switch"><button type="button" class="link" id="all" data-t="all"></button><button type="button" class="link" id="random" data-t="random"></button></p>
+      <div class="donors" id="donors"></div>
+    </figure>
+
+    <figure>
+      <figcaption><b data-t="rankTitle"></b> <span data-t="rankSub"></span></figcaption>
+      <div class="table-wrap"><table class="rank" id="rank"></table></div>
+      <p class="note" data-t="rankNote"></p>
+    </figure>
+
+    <details><summary data-t="table"></summary><div class="table-wrap tall"><table id="table"></table></div></details>
+    <p class="source" data-t="source"></p>
   </main>
   <script type="module" src="./app.js"></script>
 </body>

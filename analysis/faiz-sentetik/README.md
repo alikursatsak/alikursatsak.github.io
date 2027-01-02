@@ -1,3 +1,3 @@
 # Sentetik Türkiye
 
-"Faiz indirilmeseydi ne olurdu?" yazısının analizi. 
+"Hiç yaşanmamış bir Türkiye" yazısının analizi. 
